@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#141414">
+<meta name="description" content="GearLink: rent camera gear and hire videographers across Uganda.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>GearLink</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap">
+<style>
+/* Layout: phone-shaped app on desktop, full-bleed on phones. Charcoal surfaces, single orange accent. */
+:root{--bg:#141414;--card:#1F1F1F;--card2:#2A2A2A;--line:#363636;--fg:#F4F1EC;--muted:#A19B92;--or:#E8772E;--ink:#1B0E04;--ok:#5CD08F;--warn:#F2B35C;--bad:#FF7B6E;--gl:max(16px,env(safe-area-inset-left,0px));--gr:max(16px,env(safe-area-inset-right,0px));--f:'Outfit',system-ui,-apple-system,'Segoe UI',sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--f);font-size:15px;line-height:1.45}
+h1,h2,h3,p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+.phone{position:relative;display:flex;flex-direction:column;height:100%;background:var(--bg);overflow:hidden}
+@media(min-width:600px){body{display:flex;align-items:center;justify-content:center;background:#8E8A85}.phone{width:392px;height:min(836px,94%);border:9px solid #070707;border-radius:48px;box-shadow:0 20px 50px rgba(0,0,0,.35)}}
+.screen{flex:1;min-height:0;overflow-y:auto;padding-bottom:18px}
+.pad{padding-left:var(--gl);padding-right:var(--gr)}
+.ic{width:20px;height:20px;flex:none}
+.muted{color:var(--muted)}.small{font-size:13px}.tiny{font-size:12px}
+.off{background:var(--warn);color:var(--ink);font-size:12px;text-align:center;padding:4px var(--gr) 4px var(--gl);font-weight:500}
+.hdr{display:flex;align-items:center;gap:12px;padding-top:14px}
+.av{width:44px;height:44px;border-radius:50%;background:var(--card2);display:flex;align-items:center;justify-content:center;color:var(--or)}
+.who{flex:1;min-width:0}.who b{font-weight:500;display:block}
+.loc{color:var(--or);display:flex;align-items:center;gap:2px;font-size:14px}.loc .ic{width:16px;height:16px}
+.ibtn{position:relative;width:44px;height:44px;border-radius:50%;background:var(--card2);display:flex;align-items:center;justify-content:center;flex:none}
+.ibtn .dot{position:absolute;top:10px;right:11px;width:8px;height:8px;border-radius:50%;background:var(--or)}
+.big{font-size:30px;font-weight:400;line-height:1.1;margin:18px 0 14px;text-wrap:balance}
+.search{display:flex;align-items:center;gap:8px;background:var(--card);border-radius:16px;padding:0 14px;height:48px;color:var(--muted)}
+.search input{flex:1;background:none;border:0;outline:0;min-width:0}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 4px}
+.quick button{background:var(--card);border-radius:16px;padding:12px 4px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px}
+.quick .ic{color:var(--or)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 4px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;background:var(--card);border-radius:999px;padding:7px 14px;font-size:13px}
+.chip.on{background:var(--or);color:var(--ink);font-weight:500}
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:18px 0 10px}.sec h2{font-size:20px;font-weight:400}
+.gc{background:var(--card);border-radius:20px;padding:12px;display:flex;gap:12px;margin-bottom:12px;cursor:pointer}
+.gt{width:72px;height:72px;border-radius:14px;background:var(--card2);color:var(--or);display:flex;align-items:center;justify-content:center;font-weight:600;letter-spacing:.08em;flex:none}
+.gb{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.gb h3{font-size:16px;font-weight:500}
+.price{font-weight:500;font-size:16px}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:var(--card2);color:var(--muted)}
+.tag.or{background:var(--or);color:var(--ink);font-weight:500}.tag.ok{background:#17301F;color:var(--ok)}.tag.warn{background:#3A2B10;color:var(--warn)}.tag.bad{background:#3B1C18;color:var(--bad)}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--or);color:var(--ink);font-weight:500;border-radius:16px;height:50px;padding:0 18px;width:100%}
+.btn.sm{height:38px;width:auto;font-size:14px;border-radius:12px;padding:0 14px}
+.btn.g{background:var(--card2);color:var(--fg)}
+.btn.o{background:none;border:1px solid var(--or);color:var(--or)}
+.btn[disabled]{opacity:.45}
+.row{display:flex;gap:10px;align-items:center}.row>*{min-width:0}.grow{flex:1}
+.bar{display:flex;align-items:center;gap:12px;padding:14px var(--gr) 8px var(--gl)}.bar b{flex:1;text-align:center;font-weight:500;margin-right:44px}
+.panel{background:var(--card);border-radius:20px;padding:14px;margin-bottom:12px}
+.panel h3{font-size:16px;font-weight:500;margin-bottom:8px}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:6px 0;font-size:14px;border-top:1px solid var(--line)}.kv:first-of-type{border-top:0}.kv span:first-child{color:var(--muted)}
+.kv.t{font-weight:500;font-size:16px}.kv.t span:first-child{color:var(--fg)}
+.hero{height:170px;border-radius:0 0 28px 28px;background:linear-gradient(160deg,#6b3414,#2a1a10 60%,#1b1b1b);display:flex;align-items:flex-end;padding:16px var(--gr) 16px var(--gl);position:relative}
+.hero .code{position:absolute;right:20px;top:60px;font-size:54px;font-weight:600;color:rgba(232,119,46,.35);letter-spacing:.08em}
+.hero h1{font-size:26px;font-weight:400;line-height:1.1;position:relative}
+.heroNav{position:absolute;top:12px;left:var(--gl);right:var(--gr);display:flex;justify-content:space-between}
+.sticky{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px var(--gr) 12px var(--gl);display:flex;gap:12px;align-items:center}
+.days{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}
+.day{flex:none;width:46px;border-radius:12px;background:var(--card2);padding:6px 0;text-align:center;font-size:12px}
+.day b{display:block;font-size:16px;font-weight:500}
+.day.bk{opacity:.35;text-decoration:line-through}.day.sel{background:var(--or);color:var(--ink)}
+.note{border-radius:14px;padding:10px 12px;font-size:13px;margin-bottom:10px;background:var(--card2)}
+.note.warn{background:#3A2B10;color:var(--warn)}.note.bad{background:#3B1C18;color:var(--bad)}.note.ok{background:#17301F;color:var(--ok)}
+.note .btn{margin-top:8px}
+.stepper{display:flex;align-items:center;gap:14px}.stepper button{width:38px;height:38px;border-radius:12px;background:var(--card2);font-size:20px}
+.sw{width:46px;height:26px;border-radius:999px;background:var(--card2);position:relative;flex:none}.sw:after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--muted)}
+.sw.on{background:var(--or)}.sw.on:after{left:23px;background:var(--ink)}
+.opt{display:flex;gap:10px;align-items:center;background:var(--card2);border-radius:14px;padding:11px 12px;margin-bottom:8px;width:100%;text-align:left}
+.opt.on{outline:2px solid var(--or)}.opt .grow b{font-weight:500;display:block;font-size:14px}
+.inp{width:100%;background:var(--card2);border:0;border-radius:12px;padding:11px 12px;outline:0}
+.inp:focus{outline:2px solid var(--or)}
+label.l{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
+.prog{display:flex;justify-content:space-between;position:relative;margin:12px 0 2px}
+.prog:before{content:"";position:absolute;left:12%;right:12%;top:5px;border-top:2px dashed var(--line)}
+.st{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;width:25%;text-align:center;color:var(--muted)}
+.st i{width:12px;height:12px;border-radius:50%;background:var(--card2);border:2px solid var(--line)}
+.st.d i{background:var(--or);border-color:var(--or)}.st.d{color:var(--fg)}
+.bc{background:var(--card);border-radius:22px;padding:16px;margin-bottom:12px;cursor:pointer}
+.bc.done{background:var(--or);color:var(--ink)}.bc.done .muted{color:#4a2a10}.bc.done .st,.bc.done .st.d{color:var(--ink)}.bc.done .st i{background:var(--ink);border-color:var(--ink)}
+.bc h3{font-weight:400;font-size:19px}
+.nav{margin:0 var(--gr) 8px var(--gl);background:var(--card);border-radius:24px;display:grid;grid-template-columns:1fr 1fr 70px 1fr 1fr;align-items:center;padding:6px 4px}
+.nb{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--muted);padding:6px 0}.nb.on{color:var(--or)}
+.fab{width:56px;height:56px;border-radius:50%;background:var(--or);color:var(--ink);display:flex;align-items:center;justify-content:center;margin:-26px auto 0;position:relative;border:5px solid var(--bg)}
+.fab .cnt{position:absolute;top:-6px;right:-6px;background:var(--fg);color:var(--ink);font-size:11px;font-style:normal;min-width:18px;height:18px;border-radius:9px;display:flex;align-items:center;justify-content:center}
+.layer{position:absolute;inset:0;background:rgba(0,0,0,.62);display:flex;align-items:flex-end;z-index:30}
+.sheet{background:var(--card);width:100%;max-height:90%;overflow-y:auto;border-radius:26px 26px 0 0;padding:10px var(--gr) 22px var(--gl)}
+.sheet h2{font-weight:400;font-size:22px;margin-bottom:8px}
+.grab{width:40px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 12px}
+.toast{position:absolute;left:var(--gl);right:var(--gr);bottom:92px;background:var(--fg);color:var(--ink);border-radius:14px;padding:10px 14px;font-size:14px;z-index:40;text-align:center}
+.splash{display:flex;flex-direction:column;min-height:100%}
+.splash .art{flex:1;min-height:320px}
+.dots{display:flex;gap:5px;margin:8px 0 14px}.dots i{width:7px;height:7px;border-radius:50%;background:var(--line)}.dots i.on{width:20px;border-radius:4px;background:var(--or)}
+.splash h1{font-size:36px;font-weight:400;line-height:1.05}
+.slide{display:flex;align-items:center;background:var(--card);border-radius:999px;padding:6px;width:100%;margin:18px 0 20px}
+.slide .knob{width:52px;height:52px;border-radius:50%;background:var(--or);color:var(--ink);display:flex;align-items:center;justify-content:center}
+.slide .sl{flex:1;text-align:center;font-size:14px}.slide .ch{color:var(--muted);display:flex;padding-right:14px}
+.ring{position:relative;width:120px;height:120px;margin:0 auto}.ring b{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:30px;font-weight:500}.ring b small{font-size:12px;font-weight:400;color:var(--muted)}
+.bar2{height:8px;border-radius:4px;background:var(--card2);overflow:hidden;margin-top:4px}.bar2 i{display:block;height:100%;background:var(--or)}
+.msg{max-width:80%;padding:9px 12px;border-radius:16px;margin-bottom:8px;font-size:14px;background:var(--card2)}.msg.me{background:var(--or);color:var(--ink);margin-left:auto}
+.pin{font-weight:600;letter-spacing:.14em;background:var(--card2);padding:2px 10px;border-radius:8px;color:var(--or)}
+.tile{background:var(--card2);border-radius:14px;padding:10px;margin-bottom:8px}
+.qr{background:#fff;border-radius:14px;padding:10px;width:170px;margin:8px auto}.qr svg{display:block;width:100%;height:auto}
+.hero.ph{background-size:cover;background-position:center}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.4),rgba(0,0,0,.05) 40%,rgba(20,20,20,.88))}
+.hero h1{max-width:60%}
+.heroArt{position:absolute;right:20px;top:56px;width:104px;height:104px;color:rgba(232,119,46,.6)}
+.camBtn{position:absolute;right:var(--gr);bottom:14px;z-index:2;width:auto}
+.gt.ph{background-size:cover;background-position:center}
+.avp{width:84px;height:84px;border-radius:50%;background:var(--card2) center/cover;display:flex;align-items:center;justify-content:center;color:var(--or);margin:0 auto 8px;font-size:30px;font-weight:500}
+.slide{position:relative;overflow:hidden}.knob{touch-action:none;cursor:grab;position:relative;z-index:2}.slide .sl{pointer-events:none}
+.segs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px}.seg{background:var(--card);border-radius:18px;padding:14px;text-align:left;display:flex;flex-direction:column;gap:6px;min-width:0}.seg b{font-weight:500;font-size:16px}.seg span{font-size:12px;color:var(--muted)}.seg.on{background:var(--or);color:var(--ink)}.seg.on span{color:#4a2a10}.seg .ic{width:24px;height:24px}
+.hero{overflow:hidden}.hero .shade{pointer-events:none}.hero h1{pointer-events:none}
+.gal{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.gal::-webkit-scrollbar{display:none}.gal img{flex:none;width:100%;height:100%;object-fit:cover;scroll-snap-align:start}
+.mode{display:flex;background:var(--card);border-radius:999px;padding:4px;margin-top:12px}.mode button{flex:1;padding:8px;border-radius:999px;font-size:14px;color:var(--muted)}.mode button.on{background:var(--or);color:var(--ink);font-weight:500}
+.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.thumbs img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px}
+.cnt2{font-style:normal;background:var(--or);color:var(--ink);border-radius:8px;padding:0 5px;font-size:11px}
+.wm{font-weight:600;font-size:22px;letter-spacing:-.01em;color:var(--fg);line-height:1}.wm b{color:var(--or);font-weight:600}.wm.big{font-size:44px}.brandbar{display:flex;align-items:center;gap:9px;padding-top:12px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+html{padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}
+</style>
+
+</head>
+<body>
+<div class="phone" id="phone">
+  <div class="off" id="offBar" hidden>Offline mode. Showing cached contracts, QR codes and serial numbers.</div>
+  <div class="screen" id="screen"></div>
+  <nav class="nav" id="nav" hidden></nav>
+  <div class="layer" id="layer" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+  <div class="toast" id="toast" hidden></div>
+  <input type="file" id="fileIn" accept="image/*" hidden>
+</div>
+<script>
+const REGIONS=['All Uganda','Kampala','Entebbe','Jinja','Mbarara','Gulu','Mbale','Fort Portal','Arua','Masaka'];
+const SUB={Central:['Kampala','Entebbe','Masaka'],Eastern:['Jinja','Mbale'],Western:['Mbarara','Fort Portal'],Northern:['Gulu','Arua']};
+const HUBS=['Kampala','Entebbe','Jinja','Mbarara','Fort Portal','Gulu','Mbale','Arua'];
+const CATS=['All','Cameras','Lenses','Lighting','Audio','Drones','Support','Accessories'];
+const ROLES=['All','Videographer','DP','Drone Pilot','Sound Recordist','Gaffer','Editor','Colorist','Grip'];
+const RATE=3700;
+const G=(id,name,cat,region,owner,price,dep,rating,n,x)=>Object.assign({id,name,cat,region,owner,price,dep,rating,n,ver:true,code:cat.slice(0,3).toUpperCase(),serial:'SN-'+(10000+id*137)},x||{});
+const GEAR=[
+G(1,'Sony A7 III body','Cameras','Kampala','Studio Nakawa',80000,400000,4.9,36,{mount:'Sony E',media:'SD',battery:'NP-FZ100'}),
+G(2,'Canon R6 body','Cameras','Entebbe','Lakeview Visuals',95000,500000,4.8,21,{mount:'Canon RF',media:'SD',battery:'LP-E6NH'}),
+G(3,'Blackmagic Pocket 6K Pro','Cameras','Jinja','Nile Films',110000,600000,4.7,14,{mount:'Canon EF',media:'SD',battery:'LP-E6NH'}),
+G(4,'RED Komodo cinema rig','Cameras','Kampala','Pearl Cine Hire',450000,3000000,4.9,12,{mount:'Canon RF',media:'CFast',battery:'V-mount',highRisk:1,highValue:1,tracker:1}),
+G(5,'Sigma 35mm f/1.4 Art','Lenses','Kampala','Peter K.',35000,250000,4.6,18,{mount:'Sony E'}),
+G(6,'Canon RF 24-70mm f/2.8','Lenses','Entebbe','Lakeview Visuals',70000,450000,4.8,15,{mount:'Canon RF'}),
+G(7,'Tamron 70-200mm f/2.8','Lenses','Fort Portal','Rwenzori Frames',60000,400000,4.7,11,{mount:'Sony E'}),
+G(8,'Aputure 300d light kit','Lighting','Mbarara','Western Lens Hire',70000,350000,4.8,9),
+G(9,'Godox LED panels x2','Lighting','Masaka','Masaka Events Tech',45000,250000,4.3,5,{ver:false}),
+G(10,'Rode Wireless Go II pair','Audio','Gulu','Acholi Media',25000,150000,4.5,7),
+G(11,'Zoom F6 field recorder','Audio','Kampala','SoundWorks UG',50000,300000,4.7,10),
+G(12,'DJI Mavic 3 Pro drone','Drones','Kampala','SkyUG',150000,900000,4.9,27,{highRisk:1,highValue:1,tracker:1}),
+G(13,'DJI RS 3 gimbal','Support','Mbale','Elgon Studio',40000,300000,4.4,6,{highRisk:1,ver:false}),
+G(14,'SD V90 128GB x2','Accessories','Kampala','Studio Nakawa',10000,0,4.8,40,{fits:{media:'SD'}}),
+G(15,'NP-FZ100 batteries x4','Accessories','Kampala','Studio Nakawa',15000,0,4.8,33,{fits:{battery:'NP-FZ100'}}),
+G(16,'LP-E6NH batteries x4','Accessories','Entebbe','Lakeview Visuals',15000,0,4.8,22,{fits:{battery:'LP-E6NH'}}),
+G(17,'CFast 2.0 256GB x2','Accessories','Kampala','Pearl Cine Hire',30000,0,4.9,12,{fits:{media:'CFast'}}),
+G(18,'V-mount batteries x2','Accessories','Kampala','Pearl Cine Hire',30000,0,4.9,12,{fits:{battery:'V-mount'}})];
+const C=(id,name,role,region,rate,rating,n,bio,port,x)=>Object.assign({id,name,role,region,rate,rating,n,bio,port,ver:true},x||{});
+const CREW=[
+C(101,'Brian Ssemakula','Videographer','Kampala',250000,4.9,48,'Weddings and events with a cinematic, unhurried style.',[['Namugongo wedding film',['Sony A7 III','Sigma 35mm f/1.4 Art']],['Corporate gala recap',['Canon R6 body']],['Festival aftermovie',['DJI RS 3 gimbal']]]),
+C(102,'Grace Akello','DP','Gulu',320000,4.8,23,'Documentary and NGO work across Northern Uganda.',[['Health campaign film',['Blackmagic Pocket 6K Pro']],['Water project doc',['Sony A7 III']],['Community radio promo',['Rode Wireless Go II pair']]]),
+C(103,'Moses Tumusiime','Videographer','Mbarara',300000,4.7,31,'Music videos and brand stories from the west.',[['Artist music video',['Canon R6 body','Aputure 300d light kit']],['Dairy brand story',['Sony A7 III']],['Campus documentary',['Tamron 70-200mm f/2.8']]]),
+C(104,'Esther Namatovu','Drone Pilot','Entebbe',280000,4.9,40,'Corporate and real estate aerials.',[['Lakeside resort reveal',['DJI Mavic 3 Pro drone']],['Estate survey',['DJI Mavic 3 Pro drone']],['Road project progress',['DJI Mavic 3 Pro drone']]],{ucaa:true}),
+C(105,'Isaac Wanyama','Drone Pilot','Jinja',220000,4.6,17,'Tourism and adventure aerials.',[['Rapids promo',['DJI Mavic 3 Pro drone']],['Hotel flyover',['DJI Mavic 3 Pro drone']],['Boat tour edit',['DJI RS 3 gimbal']]],{ucaa:false,ver:false}),
+C(106,'Ritah Nansubuga','Sound Recordist','Kampala',150000,4.8,26,'Location sound for film and TV.',[['Short film sound',['Zoom F6 field recorder']],['Panel interview',['Rode Wireless Go II pair']],['Radio drama',['Zoom F6 field recorder']]]),
+C(107,'Joel Okello','Gaffer','Kampala',130000,4.7,19,'Lighting for interviews and music videos.',[['Studio interview set',['Aputure 300d light kit']],['Night shoot',['Godox LED panels x2']],['Fashion lookbook',['Aputure 300d light kit']]]),
+C(108,'Amina Kato','Editor','Kampala',180000,4.9,52,'Same-day edits and long-form cuts.',[['Same-day wedding edit',['Sony A7 III']],['Series trailer',['Canon R6 body']],['NGO impact reel',['Blackmagic Pocket 6K Pro']]]),
+C(109,'Daniel Byaruhanga','Colorist','Fort Portal',200000,4.6,14,'Colour grading for commercials and shorts.',[['Tea estate commercial',['Blackmagic Pocket 6K Pro']],['Short film grade',['RED Komodo cinema rig']],['Travel series',['Canon R6 body']]]),
+C(110,'Samuel Opio','Grip','Gulu',90000,4.5,12,'Rigging, tracks and gimbal support.',[['Feature rig day',['DJI RS 3 gimbal']],['Music video dolly',['RED Komodo cinema rig']],['Ad shoot',['Sony A7 III']]]),
+C(111,'Patience Aber','Drone Pilot','Kampala',300000,4.8,29,'Cinema drone operator for film crews.',[['Feature aerial unit',['DJI Mavic 3 Pro drone']],['Car commercial',['DJI Mavic 3 Pro drone']],['Docu aerials',['DJI Mavic 3 Pro drone']]],{ucaa:true}),
+C(112,'Kevin Mugisha','DP','Kampala',350000,4.9,34,'Cinema DP for RED and mirrorless rigs.',[['Feature teaser',['RED Komodo cinema rig']],['Beer commercial',['RED Komodo cinema rig','Canon RF 24-70mm f/2.8']],['Fashion film',['Canon R6 body']]])];
+const ADDONS=[
+{id:1,name:'Green-screen studio, Kampala',kind:'Studio and location',per:'day',price:300000,owner:'Nakawa Studios'},
+{id:2,name:'Lakeshore villa location, Entebbe',kind:'Studio and location',per:'day',price:450000,owner:'Lakeshore Villas'},
+{id:3,name:'Interview and podcast studio, Jinja',kind:'Studio and location',per:'day',price:180000,owner:'Nile Sound Room'},
+{id:4,name:'Same-day wedding edit',kind:'Post-production',per:'flat',price:400000,owner:'Amina Kato'},
+{id:5,name:'Colour grading, per shoot day',kind:'Post-production',per:'flat',price:250000,owner:'Daniel Byaruhanga'},
+{id:6,name:'Raw data offload and backup station',kind:'Post-production',per:'flat',price:80000,owner:'Backup Point Kampala'}];
+const BLACKLIST=['STOLEN-0001','SN-STOLEN-77'];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const P={home:'M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10',users:'M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8M22 21v-2a4 4 0 00-3-3.9M16 3.1a4 4 0 010 7.8',plus:'M12 5v14M5 12h14',box:'M21 8l-9-5-9 5v8l9 5 9-5V8zM3 8l9 5 9-5M12 13v8',user:'M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 11a4 4 0 100-8 4 4 0 000 8',search:'M11 19a8 8 0 100-16 8 8 0 000 16M21 21l-4.3-4.3',back:'M15 18l-6-6 6-6',down:'M6 9l6 6 6-6',chat:'M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z',phone:'M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2',lock:'M5 11h14v10H5zM8 11V7a4 4 0 118 0v4',shield:'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10zM9 12l2 2 4-4',map:'M1 6v16l7-4 8 4 7-4V2l-7 4-8-4zM8 2v16M16 6v16',camera:'M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2zM12 17a4 4 0 100-8 4 4 0 000 8',check:'M20 6L9 17l-5-5',star:'M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.3-6.2 3.3L7 14.2 2 9.3l6.9-1z',sos:'M12 9v4M12 17h.01M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z',chev:'M9 6l6 6-6 6',x:'M18 6L6 18M6 6l12 12',layers:'M12 2l10 5-10 5L2 7zM2 17l10 5 10-5M2 12l10 5 10-5',receipt:'M5 2h14v20l-3-2-2 2-2-2-2 2-2-2-3 2zM9 7h6M9 11h6'};
+const ic=n=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${P[n]}"/></svg>`;
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const parse=s=>new Date(s+'T00:00:00');
+const addDays=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return iso(d)};
+const fmtD=s=>parse(s).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
+const isWk=s=>{const d=parse(s).getDay();return d===0||d===6};
+const S={route:'splash',param:null,stack:[],lastKey:'',region:'All Uganda',cat:'All',role:'All',q:'',sub:'All',cur:'UGX',offline:false,pro:false,nextB:1,nextG:200,nextD:1041,
+trust:{nin:false,live:false,kin:false,vouches:0,ninMask:'',kinPhone:''},otp:null,
+cart:{items:[],start:addDays(iso(new Date()),3),days:1,prep:false,ins:false,transport:'hub',permit1:false,permit2:false,signed:false,pay:'MTN MoMo',phone:'',otpIn:''},
+bookings:[],photos:{},user:{name:'',phone:'',photo:''},draftPhotos:[],photoTarget:'',seen:false,authed:false,acct:'',auth:{stage:'email',email:'',fails:0,until:0},mode:'rent',requests:[],nextR:1,rescue:{needs:[],stage:'pick'},
+threads:[{id:1,key:'support',name:'GearLink Support',role:'Support',last3:'000',unread:1,msgs:[{me:0,text:'Welcome to GearLink. Ask us anything about bookings, escrow or verification.'}]}]};
+const M=n=>S.cur==='USD'?'USD '+(n/RATE).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):'UGX '+Math.round(n).toLocaleString('en-US');
+const gearById=id=>GEAR.find(g=>g.id===id);
+const crewById=id=>CREW.find(c=>c.id===id);
+const addonById=id=>ADDONS.find(a=>a.id===id);
+const bookingById=id=>S.bookings.find(b=>b.id===id);
+const shootRegion=()=>S.region!=='All Uganda'?S.region:'Kampala';
+function trustScore(){const t=S.trust,d=S.bookings.filter(b=>b.stage===3).length;return Math.min(100,20+(t.nin?25:0)+(t.live?20:0)+(t.kin?15:0)+Math.min(t.vouches,3)*5+Math.min(d,5)*3)}
+const tier=s=>s>=85?'Elite':s>=60?'Verified':'New';
+const unlocked=()=>S.trust.nin&&S.trust.live&&S.trust.vouches>=2;
+const lockedFor=g=>!!g.highValue&&!unlocked();
+function isBooked(kind,id,d){const n=Math.floor(parse(d).getTime()/86400000);if((id*37+n*11)%9===0)return true;return S.bookings.some(b=>b.items.some(i=>i.k===kind&&i.id===id)&&d>=b.start&&d<=addDays(b.start,b.days-1))}
+function rentalFor(base,start,days){let gross=0;for(let i=0;i<days;i++)gross+=base*(isWk(addDays(start,i))?1.2:1);const pct=days>=7?.2:days>=3?.1:0;return{gross,pct,disc:Math.round(gross*pct),net:Math.round(gross*(1-pct))}}
+function resolve(it){
+ if(it.k==='gear'){const g=gearById(it.id);return{type:'gear',name:g.name,base:g.price,dep:g.dep,owner:g.owner,key:'o:'+g.owner,g}}
+ if(it.k==='crew'){const c=crewById(it.id);return{type:'crew',name:c.name+' ('+c.role+')',base:c.rate,dep:0,owner:c.name,key:'c:'+c.id,c}}
+ if(it.k==='addon'){const a=addonById(it.id);return{type:'addon',name:a.name,base:a.price,dep:0,owner:a.owner,key:'o:'+a.owner,flat:a.per==='flat'}}
+ return{type:'rescue',name:it.name,base:it.price,dep:0,owner:it.owner,key:'o:'+it.owner,flat:true}}
+function lineFor(it){const r=resolve(it),c=S.cart;let amt=r.flat?r.base:rentalFor(r.base,c.start,c.days).net;if(r.type==='gear'&&c.prep)amt+=r.base;return{r,amt}}
+function totals(){const c=S.cart,lines=c.items.map(lineFor);let gear=0,other=0,dep=0,gday=0;
+ lines.forEach(l=>{if(l.r.type==='gear'){gear+=l.amt;dep+=l.r.dep;gday+=l.r.base}else other+=l.amt});
+ const ins=c.ins?Math.round(gear*.05):0,ship=c.transport==='courier'?15000:c.transport==='bus'?35000:0;
+ const waived=S.pro&&trustScore()>=80&&dep>0,depDue=waived?0:dep,sub=gear+other+ins+ship;
+ return{lines,gear,other,ins,ship,dep,depDue,waived,gday,sub,total:sub+depDue,vat:Math.round(sub*18/118)}}
+function payees(T){const m={};T.lines.forEach(l=>{m[l.r.owner]=(m[l.r.owner]||0)+l.amt});
+ return Object.keys(m).map(n=>({name:n,amt:m[n],fee:Math.round(m[n]*.1),net:m[n]-Math.round(m[n]*.1)}))}
+const accFor=(k,v)=>GEAR.find(g=>g.cat==='Accessories'&&g.fits&&g.fits[k]===v);
+const opRoles=g=>g.cat==='Drones'?['Drone Pilot']:['DP','Videographer'];
+function issues(){const c=S.cart,out=[],rs=c.items.map(resolve);
+ c.items.forEach(it=>{if(it.k!=='gear'&&it.k!=='crew')return;const r=resolve(it);
+  for(let i=0;i<c.days;i++){const d=addDays(c.start,i);if(isBooked(it.k,it.id,d)){out.push({sev:'block',text:r.name+' is booked on '+fmtD(d)+'. Pick other dates.',fix:['Change dates','go','bundle']});break}}});
+ const cams=rs.filter(r=>r.g&&r.g.cat==='Cameras');
+ rs.filter(r=>r.g&&r.g.cat==='Lenses').forEach(l=>{
+  if(cams.length&&!cams.some(x=>x.g.mount===l.g.mount))out.push({sev:'warn',text:l.name+' is '+l.g.mount+' mount but your camera is '+cams[0].g.mount+'. Swap one or add an adapter.'});
+  else if(!cams.length)out.push({sev:'info',text:l.name+' fits '+l.g.mount+' cameras. Add a body, or bring your own.'})});
+ cams.forEach(x=>{[['media','memory card'],['battery','battery']].forEach(([k,lbl])=>{
+  const need=x.g[k],has=rs.some(r=>r.g&&r.g.fits&&r.g.fits[k]===need);
+  if(!has){const a=accFor(k,need);out.push({sev:'warn',text:x.name+' needs a '+need+' '+lbl+'.',fix:a?['Add '+a.name,'addGear',a.id]:null})}})});
+ rs.filter(r=>r.g&&r.g.highRisk).forEach(r=>{const roles=opRoles(r.g),isD=r.g.cat==='Drones';
+  const ok=c.items.some(it=>{if(it.k!=='crew')return false;const cr=crewById(it.id);return roles.includes(cr.role)&&(!isD||cr.ucaa)});
+  if(!ok)out.push({sev:'block',text:r.name+' is high-risk gear and ships with an operator. Add '+(isD?'a UCAA-verified drone pilot':'a DP or videographer')+'.',fix:['Find operator','findOp',isD?'Drone Pilot':'DP']})});
+ return out}
+const qrSvg=seed=>{let h=0;for(const ch of seed)h=(h*31+ch.charCodeAt(0))>>>0;const N=21,k=8;let r='';
+ for(let y=0;y<N;y++)for(let x=0;x<N;x++){let on;const fx=x<7||x>=N-7,fy=y<7||y>=N-7;
+  if((x<7&&y<7)||(x>=N-7&&y<7)||(x<7&&y>=N-7)){const lx=fx&&x>=N-7?x-(N-7):x,ly=fy&&y>=N-7?y-(N-7):y;on=lx===0||ly===0||lx===6||ly===6||(lx>=2&&lx<=4&&ly>=2&&ly<=4)}
+  else{h=(Math.imul(h,1103515245)+12345)>>>0;on=((h>>>16)&1)===1}
+  if(on)r+=`<rect x="${x*k}" y="${y*k}" width="${k}" height="${k}"/>`}
+ return `<div class="qr"><svg viewBox="0 0 ${N*k} ${N*k}" fill="#111" role="img" aria-label="Demo QR code">${r}</svg></div>`};
+const bar=(t,r)=>`<div class="bar"><button class="ibtn" data-a="back" aria-label="Back">${ic('back')}</button><b>${t}</b>${r||''}</div>`;
+const verTag=v=>v?'<span class="tag ok">ID verified</span>':'<span class="tag warn">Verification pending</span>';
+const unread=()=>S.threads.reduce((a,t)=>a+(t.unread||0),0);
+const V={};
+V.splash=()=>`<div class="splash"><div class="art" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;background:radial-gradient(circle at 50% 42%,#2b1a10,#141414 68%)">${logoMark(150)}<div class="wm big">Gear<b>Link</b></div></div>
+<div class="pad"><p class="muted" style="text-align:center;margin-top:8px">Rent verified gear and book trusted crew anywhere in Uganda, with escrow on every booking.</p>
+<div class="slide" id="slide"><button class="knob" id="knob" aria-label="Swipe right to get started">${ic('camera')}</button><span class="sl">Swipe to get started</span><span class="ch">${ic('chev')}${ic('chev')}</span></div></div></div>`;
+function gearCard(g){const lk=lockedFor(g);return `<article class="gc" role="button" tabindex="0" data-a="gear" data-v="${g.id}"><div class="gt ${pics(g)[0]?'ph':''}" ${pics(g)[0]?`style="background-image:url('${pics(g)[0]}')"`:''}>${pics(g)[0]?'':g.code}</div><div class="gb"><h3>${esc(g.name)}</h3><p class="muted small">${esc(g.region)} · ${esc(g.owner)}</p><div class="tags">${verTag(g.ver)}${g.owner==='You'?'<span class="tag or">Your listing</span>':''}${lk?'<span class="tag warn">Verify to unlock</span>':''}${g.highRisk?'<span class="tag">With operator</span>':''}</div><p class="price">${M(g.price)} <span class="muted small" style="font-weight:300">/ day</span></p></div></article>`}
+function homeList(){const q=S.q.trim().toLowerCase();
+ const l=GEAR.filter(g=>(S.region==='All Uganda'||g.region===S.region)&&(S.cat==='All'||g.cat===S.cat)&&(!q||g.name.toLowerCase().includes(q)));
+ if(S.offline)return '<div class="note warn">Offline. Showing cached listings. Reconnect to book.</div>'+l.map(gearCard).join('');
+ return l.length?l.map(gearCard).join(''):`<div class="panel" style="text-align:center"><h3>No gear in ${esc(S.region)} yet</h3><p class="muted small">Try another region, or list your own kit.</p></div>`}
+const seg=w=>`<div class="segs"><button class="seg ${w==='home'?'on':''}" data-a="tab" data-v="home">${ic('camera')}<b>Rent gear</b><span>Cameras, lenses, lights, drones</span></button><button class="seg ${w==='crew'?'on':''}" data-a="tab" data-v="crew">${ic('users')}<b>Hire a videographer</b><span>Videographers, pilots, editors</span></button></div>`;
+V.home=()=>`${modeSw()}<div class="pad"><div class="hdr"><button class="av" data-a="tab" data-v="me" aria-label="Your profile" ${S.user.photo?`style="background:url('${S.user.photo}') center/cover"`:''}>${S.user.photo?'':ic('user')}</button><div class="who"><b>Hi ${esc((S.user.name||'there').split(' ')[0])},</b><button class="loc" data-a="regionSheet">${esc(S.region)}${ic('down')}</button></div><button class="ibtn" data-a="go" data-v="messages" aria-label="Messages">${ic('chat')}${unread()?'<i class="dot"></i>':''}</button></div>
+<h1 class="big">What do you need for your shoot?</h1>${seg('home')}
+<label class="search">${ic('search')}<input id="q" type="search" placeholder="Search gear" value="${esc(S.q)}" aria-label="Search gear"></label>
+<div class="quick"><button data-a="rescue">${ic('sos')}Shoot Rescue</button><button data-a="go" data-v="bundle">${ic('layers')}Bundle</button><button data-a="go" data-v="map">${ic('map')}Radar</button><button data-a="go" data-v="addons">${ic('camera')}Add-ons</button></div>
+<div class="chips">${CATS.map(c=>`<button class="chip ${S.cat===c?'on':''}" data-a="cat" data-v="${c}">${c}</button>`).join('')}</div>
+<div class="sec"><h2>Gear near you</h2></div><div id="list">${homeList()}</div></div>`;
+V.gear=id=>{const g=gearById(+id),lk=lockedFor(g),c=S.cart,ph=pics(g);
+ const strip=Array.from({length:14},(_,i)=>{const d=addDays(iso(new Date()),i+1),bk=isBooked('gear',g.id,d),sel=d>=c.start&&d<=addDays(c.start,c.days-1);
+  return `<button class="day ${bk?'bk':''} ${sel?'sel':''}" ${bk?'disabled':`data-a="pickDate" data-v="${d}"`}>${parse(d).toLocaleDateString('en-GB',{weekday:'short'})}<b>${parse(d).getDate()}</b></button>`}).join('');
+ return `<div class="hero"><div class="gal">${ph.map(u=>`<img src="${u}" alt="${esc(g.name)} photo">`).join('')}</div><div class="shade"></div><div class="heroNav"><button class="ibtn" data-a="back" aria-label="Back">${ic('back')}</button></div>${ph.length?'':gearArt(g.cat)}<h1>${esc(g.name)}</h1>${g.owner==='You'?`<button class="btn sm camBtn" data-a="photo" data-v="g:${g.id}">${ic('camera')}${ph.length?'Add more':'Add photos'}</button>`:(ph.length>1?`<span class="tag camBtn">${ph.length} photos, swipe</span>`:'')}</div>
+<div class="pad" style="padding-top:14px"><div class="row" style="margin-bottom:10px"><div class="av">${esc(g.owner[0])}</div><div class="grow"><b style="font-weight:500">${esc(g.owner)}</b><p class="muted small">${esc(g.region)} · ${g.n?`<span style="color:var(--warn)">${g.rating.toFixed(1)}</span> (${g.n})`:'New listing'}</p></div><button class="ibtn" data-a="msgOwner" data-v="${g.id}" aria-label="Message owner">${ic('chat')}</button></div>
+<div class="tags" style="margin-bottom:12px">${verTag(g.ver)}<span class="tag ok">Serial logged ••${g.serial.slice(-4)}</span><span class="tag">Not on theft registry</span>${g.highValue?'<span class="tag warn">High-value</span>':''}${g.tracker?'<span class="tag">Tracker pairing</span>':''}</div>
+${g.highRisk?`<div class="note warn">Gear + Operator is required for this item. Add a ${g.cat==='Drones'?'UCAA-verified drone pilot':'DP or videographer'} to your bundle.</div>`:''}
+${lk?'<div class="note bad">High-value gear unlocks after ID, selfie and 2 peer vouches.<button class="btn sm" data-a="go" data-v="trust">Open verification</button></div>':''}
+${g.id<200?'<div class="note">Sample listing. Real owners upload their own photos when they list.</div>':(ph.length?'':'<div class="note warn">The owner has not added photos yet. Message them for photos before you book.</div>')}<div class="panel"><h3>Specs and compatibility</h3>${g.mount?`<div class="kv"><span>Mount</span><span>${g.mount}</span></div>`:''}${g.media?`<div class="kv"><span>Media</span><span>${g.media}</span></div>`:''}${g.battery?`<div class="kv"><span>Battery</span><span>${g.battery}</span></div>`:''}<div class="kv"><span>Deposit</span><span>${M(g.dep)}</span></div></div>
+<div class="panel"><h3>Availability</h3><div class="days">${strip}</div><p class="muted tiny">Struck-through days are booked. Tap a day to set your shoot start.</p></div>
+<div class="panel"><h3>Shoot-day pricing</h3><div class="kv"><span>Weekday</span><span>${M(g.price)}</span></div><div class="kv"><span>Weekend</span><span>${M(g.price*1.2)}</span></div><div class="kv"><span>3+ days</span><span>10% off</span></div><div class="kv"><span>7+ days</span><span>20% off</span></div><div class="kv"><span>Prep and wrap</span><span>2 half days</span></div></div></div>
+<div class="sticky"><div><p class="muted tiny">From</p><b style="font-weight:500">${M(g.price)}</b></div><div class="grow">${g.owner==='You'?'<button class="btn g" data-a="manageGear">Manage in My gear</button>':lk?'<button class="btn" data-a="go" data-v="trust">Verify to unlock</button>':`<button class="btn" data-a="addGear" data-v="${g.id}">Add to bundle</button>`}</div></div>`};
+V.crew=()=>{const l=CREW.filter(c=>(S.region==='All Uganda'||c.region===S.region)&&(S.role==='All'||c.role===S.role));
+ return `<div class="pad"><div class="hdr"><div class="who"><h1 style="font-size:28px;font-weight:400">Crew directory</h1><button class="loc" data-a="regionSheet">${esc(S.region)}${ic('down')}</button></div></div>
+${seg('crew')}<div class="chips">${ROLES.map(r=>`<button class="chip ${S.role===r?'on':''}" data-a="role" data-v="${r}">${r}</button>`).join('')}</div><div style="margin-top:10px">
+${l.length?l.map(c=>`<article class="gc" role="button" tabindex="0" data-a="crewp" data-v="${c.id}"><div class="gt">${c.name.split(' ').map(w=>w[0]).join('')}</div><div class="gb"><h3>${esc(c.name)}</h3><p class="muted small">${c.role} · ${esc(c.region)}</p><div class="tags">${verTag(c.ver)}${c.role==='Drone Pilot'?(c.ucaa?'<span class="tag ok">UCAA licence verified</span>':'<span class="tag bad">UCAA not verified</span>'):''}</div><p class="price">${M(c.rate)} <span class="muted small" style="font-weight:300">/ day</span></p></div></article>`).join(''):'<div class="panel" style="text-align:center"><h3>No crew here yet</h3><p class="muted small">Try All Uganda to see crew who travel.</p></div>'}</div></div>`};
+V.crewp=id=>{const c=crewById(+id);
+ return `<div class="hero" style="height:190px"><div class="heroNav"><button class="ibtn" data-a="back" aria-label="Back">${ic('back')}</button></div><div style="position:relative"><p class="small" style="opacity:.8">${esc(c.region).toUpperCase()}</p><h1>${c.role}</h1></div></div>
+<div class="pad" style="padding-top:14px"><div class="panel"><div class="row"><div class="av" style="width:56px;height:56px">${c.name.split(' ').map(w=>w[0]).join('')}</div><div class="grow"><b style="font-weight:500">${esc(c.name)}</b><p class="muted small">Available for travel</p><p class="small"><span style="color:var(--warn)">${'★'.repeat(5)}</span> ${c.rating.toFixed(1)} (${c.n})</p></div></div>
+<p style="margin-top:10px">${esc(c.bio)}</p><div class="tags" style="margin-top:8px">${verTag(c.ver)}${c.role==='Drone Pilot'?(c.ucaa?'<span class="tag ok">UCAA licence verified</span>':'<span class="tag bad">UCAA not verified</span>'):''}<span class="tag">${c.n}+ sessions booked</span></div></div>
+<div class="sec" style="margin-top:6px"><h2>Portfolio</h2><span class="muted tiny">Verified gear-used tags</span></div>
+${c.port.map(p=>`<div class="tile"><b style="font-weight:500">${esc(p[0])}</b><div class="tags" style="margin-top:6px">${p[1].map(t=>`<span class="tag ok">Shot on ${esc(t)}</span>`).join('')}</div></div>`).join('')}
+<button class="btn g" data-a="msgCrew" data-v="${c.id}" style="margin-top:6px">${ic('chat')}Message ${esc(c.name.split(' ')[0])}</button></div>
+<div class="sticky"><div class="grow"><button class="btn" data-a="addCrew" data-v="${c.id}">Book now</button><p class="muted tiny" style="text-align:center;margin-top:4px">You won't be charged yet</p></div></div>`};
+V.addons=()=>{const kinds=['Studio and location','Post-production'];
+ return bar('Add-ons')+`<div class="pad">`+kinds.map(k=>`<div class="sec"><h2>${k}</h2></div>`+ADDONS.filter(a=>a.kind===k).map(a=>`<div class="panel"><div class="row"><div class="grow"><b style="font-weight:500">${esc(a.name)}</b><p class="muted small">${esc(a.owner)} · ${M(a.price)} ${a.per==='day'?'per day':'flat'}</p></div><button class="btn sm" data-a="addAddon" data-v="${a.id}">Add</button></div></div>`).join('')).join('')+'</div>'};
+V.map=()=>{const pos={Arua:[60,60],Gulu:[145,78],Mbale:[268,118],Jinja:[225,165],Kampala:[170,188],Entebbe:[190,214],Masaka:[130,232],Mbarara:[88,262],'Fort Portal':[52,182]};
+ const cnt=r=>GEAR.filter(g=>g.region===r).length+CREW.filter(c=>c.region===r).length;
+ const keep=r=>S.sub==='All'||SUB[S.sub].includes(r);
+ const nodes=Object.keys(pos).filter(keep).map(r=>{const[x,y]=pos[r],n=cnt(r);return `<g data-a="mapPick" data-v="${r}" style="cursor:pointer" role="button" tabindex="0"><circle cx="${x}" cy="${y}" r="${10+n*2}" fill="#E8772E" opacity=".25"/><circle cx="${x}" cy="${y}" r="7" fill="#E8772E"/><text x="${x}" y="${y-14-n}" text-anchor="middle" fill="#F4F1EC" font-size="11">${r} (${n})</text></g>`}).join('');
+ return bar('Gear and crew radar')+`<div class="pad"><div class="chips">${['All',...Object.keys(SUB)].map(s=>`<button class="chip ${S.sub===s?'on':''}" data-a="sub" data-v="${s}">${s}</button>`).join('')}</div>
+<div class="panel"><svg viewBox="0 0 320 300" style="width:100%;height:auto" role="img" aria-label="Schematic map of Uganda regions"><polygon points="30,40 110,20 200,35 290,60 305,150 255,235 170,288 60,292 28,205" fill="#1b1b1b" stroke="#363636" stroke-width="2"/>${nodes}</svg><p class="muted tiny">Schematic map, not to scale. Tap a region to see what is listed there.</p></div></div>`};
+const sw=(on,a,v)=>`<button class="sw ${on?'on':''}" role="switch" aria-checked="${on}" data-a="${a}" ${v?`data-v="${v}"`:''}></button>`;
+V.bundle=()=>{const c=S.cart,T=totals(),iss=issues(),reg=shootRegion();
+ const far=c.items.some(i=>i.k==='gear'&&gearById(i.id).region!==reg);
+ const items=T.lines.length?T.lines.map((l,i)=>`<div class="kv"><span>${esc(l.r.name)}${c.prep&&l.r.type==='gear'?' + prep/wrap':''}</span><span class="row"><span style="color:var(--fg)">${M(l.amt)}</span><button class="ibtn" style="width:30px;height:30px" data-a="rm" data-v="${i}" aria-label="Remove">${ic('x')}</button></span></div>`).join(''):`<p class="muted small">Nothing here yet. Add gear, crew or add-ons and they build into one cart.</p><div class="row" style="margin-top:10px"><button class="btn sm g" data-a="tab" data-v="home">Browse gear</button><button class="btn sm g" data-a="tab" data-v="crew">Browse crew</button></div>`;
+ const opt=(k,t,s,fee)=>`<button class="opt ${c.transport===k?'on':''}" data-a="transport" data-v="${k}"><span class="grow"><b>${t}</b><span class="muted tiny">${s}</span></span><span class="small">${fee?M(fee):'Free'}</span></button>`;
+ return bar('Production bundle')+`<div class="pad">
+<div class="panel"><h3>Shoot setup</h3><label class="l" for="sd">Start date</label><input class="inp" type="date" id="sd" value="${c.start}" min="${addDays(iso(new Date()),1)}">
+<div class="row" style="margin-top:12px"><span class="grow">Days</span><div class="stepper"><button data-a="days" data-v="-1" aria-label="Fewer days">-</button><b>${c.days}</b><button data-a="days" data-v="1" aria-label="More days">+</button></div></div>
+<div class="row" style="margin-top:12px"><span class="grow">Prep and wrap days<br><span class="muted tiny">2 half-rate days on gear</span></span>${sw(c.prep,'prep')}</div>
+<p class="muted tiny" style="margin-top:8px">Shoot location: ${esc(reg)}. Weekends cost 20% more, 3+ days 10% off, 7+ days 20% off.</p></div>
+<div class="panel"><h3>Your cart</h3>${items}</div>
+${iss.map(x=>`<div class="note ${x.sev==='block'?'bad':x.sev==='warn'?'warn':''}">${esc(x.text)}${x.fix?`<br><button class="btn sm g" data-a="${x.fix[1]}" data-v="${x.fix[2]}">${esc(x.fix[0])}</button>`:''}</div>`).join('')}
+${c.items.length?`<div class="panel"><h3>Pickup and delivery</h3>${opt('hub','Safe-handover hub','Partner studio in '+(HUBS.includes(reg)?esc(reg):'a nearby city')+(HUBS.includes(reg)?'':'. No hub in '+esc(reg)+' yet.'),0)}${opt('courier','Courier within the city','Insured courier dispatch (planned partners: SafeBoda, Faras)',15000)}${opt('bus','Tracked bus cargo','Upcountry shoots via Link, YY or Swift (planned partners)',35000)}${far?'<p class="note warn" style="margin-top:6px">Some gear is outside '+esc(reg)+'. Bus cargo is the usual route.</p>':''}
+<div class="row" style="margin-top:8px"><span class="grow">Damage and loss cover<br><span class="muted tiny">5% of gear rental</span></span>${sw(c.ins,'ins')}</div></div>
+<div class="panel"><h3>Price</h3>${T.lines.map(l=>`<div class="kv"><span>${esc(l.r.name)}</span><span>${M(l.amt)}</span></div>`).join('')}${T.ins?`<div class="kv"><span>Cover</span><span>${M(T.ins)}</span></div>`:''}${T.ship?`<div class="kv"><span>Delivery</span><span>${M(T.ship)}</span></div>`:''}<div class="kv"><span>Refundable deposit</span><span>${T.waived?'Waived (Pro)':M(T.dep)}</span></div><div class="kv t"><span>Total today</span><span>${M(T.total)}</span></div></div>
+${iss.some(x=>x.sev==='block')?'<button class="btn" disabled>Fix the red items to check out</button>':'<button class="btn" data-a="checkout">Checkout</button>'}<button class="btn g" style="margin-top:8px" data-a="clearCart">Clear cart</button>`:''}</div>`};
+const stageNames=b=>b.hasGear?['Booked','Handover','In use','Returned']:['Booked','Confirmed','Shoot day','Done'];
+const prog=b=>`<div class="prog">${stageNames(b).map((n,i)=>`<div class="st ${b.stage>=i?'d':''}"><i></i>${n}</div>`).join('')}</div>`;
+V.bookings=()=>{const l=S.bookings.slice().reverse();
+ return `<div class="pad"><div class="hdr"><h1 style="font-size:30px;font-weight:400">Bookings</h1></div>
+${S.offline?'<div class="note warn" style="margin-top:12px">Offline. Contracts, QR codes, serial numbers and emergency contacts are cached.</div>':''}
+<div style="margin-top:14px">${l.length?l.map(b=>`<article class="bc ${b.stage===3?'done':''}" role="button" tabindex="0" data-a="booking" data-v="${b.id}"><div class="row"><h3 class="grow">${esc(b.title)}</h3><span class="tag ${b.stage===3?'':'or'}">${stageNames(b)[b.stage]}</span></div><p class="muted small">${fmtD(b.start)} · ${b.days} ${b.days>1?'days':'day'} · ${M(b.total)}</p>${prog(b)}</article>`).join(''):`<div class="panel" style="text-align:center"><h3>No bookings yet</h3><p class="muted small" style="margin-bottom:10px">Build a bundle and pay into escrow. Handover steps will show up here.</p><button class="btn sm" data-a="go" data-v="bundle">Build a bundle</button></div>`}</div></div>`};
+const mask=t=>'+256 7•• ••• '+t.last3;
+V.booking=id=>{const b=bookingById(+id),end=addDays(b.start,b.days-1),pen=b.late*Math.round(b.gearDay*.25),refund=Math.max(0,b.dep-pen);
+ let act='',demo='';
+ if(b.hasGear){
+  if(b.stage===0)act=`<p class="muted small">Step 1. Scan the gear together before it leaves.</p><button class="btn" data-a="scan" data-v="${b.id}:pre">Start condition scan</button>`;
+  else if(b.stage===1){act=`<p class="muted small">Step 2. Show this code. The owner scans it to hand over.</p>${qrSvg('PICK'+b.id+b.pin)}<p style="text-align:center" class="small">Handover code <span class="pin">${b.pin}</span></p>`;demo=`<button class="btn sm g" data-a="qrOut" data-v="${b.id}">Owner scans code</button>`}
+  else if(b.stage===2){act=`<p class="small">Return due <b>${fmtD(end)}</b>. Late days cost 25% of the daily rate, taken from your deposit.</p>${b.late?`<div class="note bad">${b.late} late ${b.late>1?'days':'day'}: penalty ${M(pen)}.</div>`:''}${b.scanPost?qrSvg('RET'+b.id+b.pin):`<button class="btn" data-a="scan" data-v="${b.id}:post">Start return scan</button>`}`;demo=(b.scanPost?`<button class="btn sm g" data-a="qrIn" data-v="${b.id}">Owner scans return</button>`:'')+`<button class="btn sm g" data-a="late" data-v="${b.id}">Simulate late return</button>`}
+  else act=`<div class="note ok">Returned. Deposit refunded: ${M(refund)}${pen?' (after '+M(pen)+' late penalty)':''}. Owner paid.</div>`}
+ else{
+  if(b.stage===3)act='<div class="note ok">Job complete. Payment released to the crew.</div>';
+  else if(b.stage===2)act=`<button class="btn" data-a="crewStep" data-v="${b.id}">Mark job complete</button>`;
+  else{act=`<p class="muted small">${['Waiting for the crew to confirm.','Confirmed. Shoot day is coming up.'][b.stage]}</p>`;demo=`<button class="btn sm g" data-a="crewStep" data-v="${b.id}">${['Crew confirms','Start shoot day'][b.stage]}</button>`}}
+ return bar('Booking')+`<div class="pad"><div class="panel"><h3>${esc(b.title)}</h3><p class="muted small">${fmtD(b.start)} to ${fmtD(end)}</p>${prog(b)}</div>
+${b.items.filter(i=>i.type==='gear').length?`<div class="panel"><h3>Gear you're hiring</h3>${b.items.filter(i=>i.type==='gear').map(i=>{const g=gearById(i.id),p=g?pics(g):[];return `<button class="row" style="width:100%;text-align:left;margin-bottom:8px" data-a="gear" data-v="${i.id}"><div class="gt ${p[0]?'ph':''}" style="width:64px;height:64px;${p[0]?`background-image:url('${p[0]}')`:''}">${p[0]?'':(g?g.code:'')}</div><div class="grow"><b style="font-weight:500">${esc(i.name)}</b><p class="muted small">From ${esc(i.owner)} · ${i.serial}</p></div>${ic('chev')}</button>`}).join('')}</div>`:''}<div class="panel"><h3>Handover</h3>${act}${b.hasGear&&b.items.some(i=>i.tracker)&&b.stage<3?`<div class="row" style="margin-top:10px"><span class="grow">Smart tracker paired<br><span class="muted tiny">AirTag or similar in the gear case</span></span>${sw(b.tracker,'tracker',b.id)}</div>`:''}</div>
+${demo?`<div class="panel"><h3>Demo controls</h3><p class="muted tiny" style="margin-bottom:8px">For testing only. In the real app the owner, carrier or crew does these.</p><div class="row" style="flex-wrap:wrap">${demo}</div></div>`:''}<div class="panel"><h3>Escrow</h3><div class="kv"><span>${b.stage===3?'Released':'Held in escrow'}</span><span>${M(b.total)}</span></div>${b.depWaived?'<div class="kv"><span>Deposit</span><span>Waived (Pro)</span></div>':''}${b.payees.map(p=>`<div class="kv"><span>${esc(p.name)}</span><span>${M(p.net)}</span></div>`).join('')}<p class="muted tiny">Payouts are split automatically after a 10% GearLink fee.</p></div>
+<div class="panel"><h3>Contract and records</h3><div class="kv"><span>Rental contract</span><span>Signed in app</span></div>${b.items.filter(i=>i.serial).map(i=>`<div class="kv"><span>${esc(i.name)}</span><span>${i.serial}</span></div>`).join('')}<div class="kv"><span>Emergency</span><span>Police 999 · 112</span></div></div>
+<div class="row" style="flex-wrap:wrap">${b.tracker||b.transport!=='hub'?`<button class="btn sm g" data-a="track" data-v="${b.id}">Live tracking</button>`:''}<button class="btn sm g" data-a="receipt" data-v="${b.id}">Invoice</button><button class="btn sm g" data-a="dispute" data-v="${b.id}">${b.dispute?'Case '+b.dispute:'Open dispute'}</button></div></div>`};
+V.track=id=>{const b=bookingById(+id),who=b.transport==='bus'?'Bus cargo (Link, YY or Swift)':b.transport==='courier'?'City courier':'Smart tracker in gear case',rt='M30,165 C80,155 90,95 140,100 S215,45 285,48';
+ return bar('Tracking')+`<div class="pad"><div class="panel"><svg viewBox="0 0 320 200" style="width:100%;height:auto;border-radius:14px" role="img" aria-label="Map with live route"><rect width="320" height="200" fill="#191919"/><g stroke="#2a2a2a" stroke-width="6" fill="none"><path d="M0 60H320M0 130H320M60 0V200M150 0V200M240 0V200"/></g><path d="${rt}" fill="none" stroke="#E8772E" stroke-width="3" stroke-dasharray="6 5"/><circle cx="30" cy="165" r="6" fill="#A19B92"/><circle cx="285" cy="48" r="6" fill="#E8772E"/><circle r="8" fill="#F4F1EC" stroke="#E8772E" stroke-width="3"><animateMotion dur="9s" repeatCount="indefinite" path="${rt}"/></circle></svg>
+<span class="tag or" style="margin-top:8px">In transit</span><h3 style="margin-top:6px">${esc(b.title)}</h3><div class="kv"><span>From</span><span>Owner hub</span></div><div class="kv"><span>To</span><span>${esc(b.shootRegion)}</span></div><div class="kv"><span>Carrier</span><span>${who}</span></div><p class="muted tiny">Demo movement. A real build reads the tracker or carrier feed.</p></div></div>`};
+V.receipt=id=>{const b=bookingById(+id);
+ return bar('Tax invoice')+`<div class="pad"><div class="panel"><h3>${b.invoice}</h3><p class="muted tiny" style="margin-bottom:8px">EFRIS-ready layout. Demo only, not submitted to URA.</p>${b.items.map(i=>`<div class="kv"><span>${esc(i.name)}</span><span>${esc(i.owner)}</span></div>`).join('')}<div class="kv"><span>Subtotal</span><span>${M(b.sub)}</span></div><div class="kv"><span>VAT 18% included</span><span>${M(b.vat)}</span></div><div class="kv"><span>Refundable deposit</span><span>${M(b.dep)}</span></div><div class="kv t"><span>Paid via ${esc(b.pay)}</span><span>${M(b.total)}</span></div></div></div>`};
+V.messages=()=>bar('Messages')+`<div class="pad">${S.threads.map(t=>`<article class="gc" role="button" tabindex="0" data-a="chat" data-v="${t.id}"><div class="gt">${esc(t.name[0])}</div><div class="gb"><h3>${esc(t.name)}${t.unread?` <span class="tag or">${t.unread}</span>`:''}</h3><p class="muted small">${esc(t.msgs[t.msgs.length-1].text.slice(0,60))}</p></div></article>`).join('')}</div>`;
+const confirmed=t=>t.key==='support'||S.bookings.some(b=>b.people.includes(t.key));
+V.chat=id=>{const t=S.threads.find(x=>x.id===+id);t.unread=0;
+ return bar(esc(t.name),`<button class="ibtn" data-a="call" data-v="${t.id}" aria-label="Call">${ic('phone')}</button>`)+`<div class="pad"><p class="muted tiny" style="text-align:center;margin-bottom:10px">${confirmed(t)?'Booking confirmed. Calls go through a GearLink masked line: '+mask(t):'Phone numbers stay hidden until a booking is confirmed.'}</p>${t.msgs.map(m=>`<div class="msg ${m.me?'me':''}">${esc(m.text)}</div>`).join('')}<div class="row" style="margin-top:10px"><input class="inp" id="cm" placeholder="Message" aria-label="Message"><button class="btn sm" data-a="send" data-v="${t.id}">Send</button></div></div>`};
+V.me=()=>{const s=trustScore(),circ=2*Math.PI*52;
+ return `${modeSw()}<div class="pad"><div class="hdr"><h1 style="font-size:30px;font-weight:400">Profile</h1></div><div class="panel" style="margin-top:14px;text-align:center"><div class="avp" ${S.user.photo?`style="background-image:url('${S.user.photo}')"`:''}>${S.user.photo?'':(S.user.name?esc(S.user.name[0].toUpperCase()):ic('user'))}</div><b style="font-weight:500;font-size:20px;display:block">${esc(S.user.name||'Add your name')}</b><p class="muted small">${esc(S.user.email)}</p><button class="btn sm g" style="margin-top:10px" data-a="editProfile">Edit profile</button></div>
+<div class="panel"><h3>Contact</h3><div class="kv"><span>Email</span><span>${esc(S.user.email)}</span></div><div class="kv"><span>Phone</span><span>${S.user.phone?esc(S.user.phone):'<span class="tag warn">Not added</span>'}</span></div><p class="muted tiny" style="margin-top:6px">Owners and crew only see your phone after a booking is confirmed. Before that, chats and calls stay masked.</p><button class="btn sm g" style="margin-top:8px" data-a="editProfile">${S.user.phone?'Edit contact':'Add phone number'}</button></div>
+<div class="panel"><h3 style="display:flex;align-items:center;gap:8px">${ic('lock')} Pay safely in GearLink</h3><p class="small muted">Your payment goes into escrow and is released only after the gear comes back or the job is done. GearLink never asks for your mobile money PIN. Never pay or send money outside the app.</p></div>
+<div class="panel" style="text-align:center"><div class="ring"><svg viewBox="0 0 120 120" width="120" height="120"><circle cx="60" cy="60" r="52" fill="none" stroke="#2A2A2A" stroke-width="9"/><circle cx="60" cy="60" r="52" fill="none" stroke="#E8772E" stroke-width="9" stroke-linecap="round" stroke-dasharray="${circ*s/100} ${circ}" transform="rotate(-90 60 60)"/></svg><b>${s}<small>${tier(s)}</small></b></div><button class="btn sm" style="margin-top:12px" data-a="go" data-v="trust">Improve trust score</button></div>
+<div class="panel"><div class="row"><span class="grow">Currency<br><span class="muted tiny">1 USD = UGX ${RATE.toLocaleString('en-US')} (demo rate)</span></span><button class="chip ${S.cur==='UGX'?'on':''}" data-a="cur" data-v="UGX">UGX</button><button class="chip ${S.cur==='USD'?'on':''}" data-a="cur" data-v="USD">USD</button></div></div>
+<div class="panel"><div class="row"><span class="grow">Offline mode<br><span class="muted tiny">Cached contracts, QR codes, serials</span></span>${sw(S.offline,'offline')}</div></div>
+<div class="panel"><div class="row"><span class="grow">GearLink Pro (demo)<br><span class="muted tiny">Deposit waiver at trust score 80+</span></span>${sw(S.pro,'pro')}</div></div>
+<button class="opt" data-a="go" data-v="listgear"><span class="grow"><b>List your gear</b><span class="muted tiny">Serial check against theft registry</span></span>${ic('chev')}</button>
+<button class="opt" data-a="go" data-v="messages"><span class="grow"><b>Messages</b></span>${ic('chev')}</button>
+<button class="opt" data-a="signout"><span class="grow"><b>Sign out</b><span class="muted tiny">${esc(S.user.email)}</span></span>${ic('chev')}</button>
+<button class="opt" data-a="reset"><span class="grow"><b>Reset demo data</b><span class="muted tiny">Deletes this account's saved data and signs you out</span></span>${ic('chev')}</button>
+<div class="panel"><h3>Emergency contacts</h3><div class="kv"><span>Police</span><span>999</span></div><div class="kv"><span>General emergency</span><span>112</span></div><div class="kv"><span>Next of kin</span><span>${S.trust.kin?esc(S.trust.kinPhone):'Add in verification'}</span></div></div></div>`};
+V.trust=()=>{const t=S.trust,s=trustScore(),step=(done,title,sub,a)=>`<div class="panel"><div class="row"><div class="grow"><b style="font-weight:500">${title}</b><p class="muted small">${sub}</p></div>${done?'<span class="tag ok">Done</span>':`<button class="btn sm" data-a="${a}">Start</button>`}</div></div>`;
+ return bar('Trust and verification')+`<div class="pad"><div class="panel"><div class="row"><b style="font-size:28px;font-weight:500">${s}</b><span class="tag or">${tier(s)}</span></div><div class="bar2"><i style="width:${s}%"></i></div><p class="muted tiny" style="margin-top:6px">Higher scores unlock high-value gear and the Pro deposit waiver. Steps below are simulated in this prototype.</p></div>
+${step(t.nin,'National ID scan',t.nin?'Read '+esc(t.ninMask):'OCR scan of your NIN card','nin')}${step(t.live,'Live face check','Blink and turn your head to match your ID','live')}${step(t.kin,'Next of kin',t.kin?esc(t.kinPhone)+' saved':'Add a guarantor','kin')}
+<div class="panel"><div class="row"><div class="grow"><b style="font-weight:500">Peer vouching</b><p class="muted small">${t.vouches} of 2 vouches. Two unlock high-value cinema gear.</p></div><button class="btn sm" data-a="vouch">Request</button></div></div></div>`};
+const SAMPLE=[['Canon C70 body',2150000,68,11],['Aputure 600d',1480000,52,8],['DJI Ronin 4D',760000,31,4]];
+V.owner=()=>{const mine=GEAR.filter(g=>g.owner==='You'),rows=SAMPLE.map(r=>({n:r[0],e:r[1],u:r[2],b:r[3],ex:1})).concat(mine.map(g=>({n:g.name,e:g.earn||0,u:g.util||0,b:g.bk||0,id:g.id}))),tot=rows.reduce((a,r)=>a+r.e,0),mx=Math.max(1,...rows.map(r=>r.e)),sc=Math.min(850,480+trustScore()*2+Math.round(tot/20000));
+ return (S.mode==='lend'?modeSw()+'<div class="pad"><div class="hdr"><h1 style="font-size:30px;font-weight:400">Earnings</h1></div></div>':bar('Owner dashboard'))+`<div class="pad"><div class="panel"><p class="muted small">Total earned</p><b style="font-size:28px;font-weight:500">${M(tot)}</b><p class="muted tiny">${rows.reduce((a,r)=>a+r.b,0)} bookings across ${rows.length} items. Rows tagged Example are sample data.</p></div>
+<div class="panel"><h3>Earnings per item</h3>${rows.map(r=>`<div style="margin-bottom:12px"><div class="row"><span class="grow small">${esc(r.n)} ${r.ex?'<span class="tag">Example</span>':''}</span><span class="small">${M(r.e)}</span></div><div class="bar2"><i style="width:${Math.round(r.e/mx*100)}%"></i></div><div class="row"><p class="muted tiny grow">${r.u}% utilised · ${r.b} bookings</p></div></div>`).join('')}${mine.length?'':'<p class="muted small">List your gear and it appears here with live totals.</p>'}</div>
+<div class="panel"><h3>Gear finance (concept)</h3><div class="kv"><span>Gear credit score</span><span>${sc}</span></div><div class="kv"><span>Pre-qualified for</span><span>${M(Math.round(tot*.5/100000)*100000)}</span></div><p class="muted tiny">Idea: buy gear against rental history, then rent-to-own. Not a real loan offer.</p><button class="btn sm g" style="margin-top:8px" data-a="rto">See rent-to-own</button></div></div>`};
+V.listgear=()=>bar('List your gear')+`<div class="pad"><div class="panel"><label class="l" for="lN" style="margin-top:0">Gear name</label><input class="inp" id="lN" placeholder="Sony FX3 cinema camera"><label class="l" for="lC">Category</label><select class="inp" id="lC">${CATS.slice(1).map(c=>`<option>${c}</option>`).join('')}</select><label class="l" for="lR">Region</label><select class="inp" id="lR">${REGIONS.slice(1).map(c=>`<option>${c}</option>`).join('')}</select><label class="l" for="lP">Price per day (UGX)</label><input class="inp" id="lP" type="number" inputmode="numeric" placeholder="90000"><label class="l" for="lD">Deposit (UGX)</label><input class="inp" id="lD" type="number" inputmode="numeric" placeholder="450000"><label class="l" for="lS">Serial number</label><input class="inp" id="lS" placeholder="Printed on the body">
+<label class="l" for="lM">Mount (optional)</label><select class="inp" id="lM">${['','Sony E','Canon RF','Canon EF','Nikon Z','L-mount','Micro Four Thirds'].map(m=>`<option value="${m}">${m||'Not applicable'}</option>`).join('')}</select>
+<label class="l" for="lMe">Memory card type (optional)</label><select class="inp" id="lMe">${['','SD','CFast','CFexpress'].map(m=>`<option value="${m}">${m||'Not applicable'}</option>`).join('')}</select>
+<label class="l" for="lB">Battery type (optional)</label><input class="inp" id="lB" placeholder="NP-FZ100">
+<label class="row" style="margin-top:14px"><span class="grow">Needs an operator<br><span class="muted tiny">High-risk gear is only hired with a DP or pilot</span></span><input type="checkbox" id="lH" style="width:22px;height:22px;accent-color:#E8772E"></label>
+<span class="l" style="display:block;margin-top:14px;font-size:13px;color:var(--muted)">Photos for renters to see (up to 5)</span><div class="tile" id="lPrev">${prevHtml(S.draftPhotos)}</div><button class="btn sm g" data-a="photo" data-v="new">${ic('camera')}Add photos</button>
+<p class="note bad" id="lE" hidden style="margin-top:10px"></p><button class="btn" style="margin-top:14px" data-a="submitGear">Submit listing</button><p class="muted tiny" style="margin-top:8px">Serials are checked against a theft registry before listing.</p></div></div>`;
+let LID=0;
+function logoMark(h,body,link){body=body||'#F4F1EC';link=link||'#E8772E';const i='lg'+(++LID),T='translate(122 96) rotate(-45) scale(1.1)';
+ const A='<rect x="-26" y="-13" width="52" height="26" rx="13"',B='<rect x="5" y="-26" width="26" height="52" rx="13"';
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 174 148" height="${h}" role="img" aria-label="GearLink logo" style="display:block;flex:none"><defs><mask id="${i}m" maskUnits="userSpaceOnUse" x="0" y="0" width="174" height="148"><rect width="174" height="148" fill="#fff"/><circle cx="50" cy="82" r="28" fill="#000"/><circle cx="24" cy="54" r="4.5" fill="#000"/><g transform="${T}" fill="#000" stroke="#000" stroke-width="19">${A}/>${B}/></g></mask><mask id="${i}a" maskUnits="userSpaceOnUse" x="-40" y="-40" width="80" height="80"><rect x="-40" y="-40" width="80" height="80" fill="#fff"/><rect x="-0.5" y="6" width="11" height="14" fill="#000"/></mask><mask id="${i}b" maskUnits="userSpaceOnUse" x="-40" y="-40" width="80" height="80"><rect x="-40" y="-40" width="80" height="80" fill="#fff"/><rect x="-1" y="-19.5" width="12" height="13" fill="#000"/></mask></defs><g mask="url(#${i}m)"><rect x="6" y="36" width="118" height="86" rx="18" fill="${body}"/><rect x="40" y="19" width="46" height="26" rx="8" fill="${body}"/></g><circle cx="50" cy="82" r="18" fill="none" stroke="${body}" stroke-width="5"/><circle cx="50" cy="82" r="5" fill="${link}"/><g transform="${T}" fill="none" stroke="${link}" stroke-width="8"><g mask="url(#${i}a)">${A}/></g><g mask="url(#${i}b)">${B}/></g></g></svg>`}
+const KEY='gearlink-mobile-v3';
+const pics=g=>{const p=S.photos['g'+g.id];return !p?[]:Array.isArray(p)?p:[p]};
+const syncOwn=()=>GEAR.forEach(g=>{if(g.owner==='You')g.ver=!!(S.trust.nin&&S.trust.live)});
+const prevHtml=a=>a&&a.length?`<div class="thumbs">${a.map(u=>`<img src="${u}" alt="Photo preview">`).join('')}</div>`:'<span class="muted small">No photos yet</span>';
+const modeSw=()=>`<div class="pad"><div class="brandbar">${logoMark(28)}<span class="wm">Gear<b>Link</b></span></div><div class="mode" role="group" aria-label="Mode"><button class="${S.mode==='rent'?'on':''}" data-a="mode" data-v="rent">Renting</button><button class="${S.mode==='lend'?'on':''}" data-a="mode" data-v="lend">Lending</button></div></div>`;
+function gotPhotos(arr){if(!arr.length)return;const t=S.photoTarget;
+ if(t==='user'){S.user.photo=arr[0];const a=$('pAv');if(a){a.style.backgroundImage="url('"+arr[0]+"')";a.textContent=''}render()}
+ else if(t==='new'){S.draftPhotos=S.draftPhotos.concat(arr).slice(0,5);const p=$('lPrev');if(p)p.innerHTML=prevHtml(S.draftPhotos)}
+ else if(t&&t[0]==='g'){const id=t.slice(2);S.photos['g'+id]=pics(gearById(+id)).concat(arr).slice(0,5);render();toast(arr.length+(arr.length>1?' photos saved':' photo saved'))}
+ save()}
+const ART={Cameras:'<rect x="14" y="36" width="82" height="54" rx="8"/><circle cx="55" cy="63" r="18"/><circle cx="55" cy="63" r="8"/><path d="M34 36l6-10h30l6 10"/>',Lenses:'<circle cx="55" cy="55" r="42"/><circle cx="55" cy="55" r="28"/><circle cx="55" cy="55" r="12"/>',Lighting:'<circle cx="55" cy="55" r="16"/><path d="M55 8v16M55 86v16M8 55h16M86 55h16M22 22l11 11M77 77l11 11M88 22L77 33M33 77L22 88"/>',Audio:'<rect x="42" y="10" width="26" height="50" rx="13"/><path d="M28 48a27 27 0 0054 0M55 75v22M40 97h30"/>',Drones:'<rect x="40" y="46" width="30" height="18" rx="6"/><path d="M40 50L18 32M70 50l22-18M40 60L18 78M70 60l22 18"/><circle cx="14" cy="28" r="9"/><circle cx="96" cy="28" r="9"/><circle cx="14" cy="82" r="9"/><circle cx="96" cy="82" r="9"/>',Support:'<path d="M55 12v52M30 64h50"/><rect x="42" y="64" width="26" height="30" rx="5"/><circle cx="55" cy="12" r="6"/>',Accessories:'<rect x="28" y="12" width="54" height="86" rx="7"/><path d="M40 12v14M52 12v14M64 12v14"/><rect x="38" y="46" width="34" height="30" rx="4"/>'};
+const gearArt=c=>`<svg class="heroArt" viewBox="0 0 110 110" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ART[c]||ART.Cameras}</svg>`;
+function readPhoto(file,cb){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const m=720,k=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.8))};im.onerror=()=>{toast('That file is not a usable image');cb(null)};im.src=r.result};r.onerror=()=>{toast('Could not read that file');cb(null)};r.readAsDataURL(file)}
+function save(){if(!S.authed)return;try{localStorage.setItem(KEY+':'+S.acct,JSON.stringify({seen:S.seen,mode:S.mode,requests:S.requests,nextR:S.nextR,region:S.region,cur:S.cur,pro:S.pro,nextB:S.nextB,nextG:S.nextG,nextD:S.nextD,trust:S.trust,cart:S.cart,bookings:S.bookings,threads:S.threads,user:S.user,photos:S.photos,mine:GEAR.filter(g=>g.owner==='You')}))}catch(e){}}
+const EMAIL=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;async function hashPw(em,salt,p){const t=salt+':'+em+':'+p;try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){let h=5381;for(const c of t)h=((h<<5)+h+c.charCodeAt(0))>>>0;return 'f'+h}}
+const newSalt=()=>{try{return Array.from(crypto.getRandomValues(new Uint8Array(8))).map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return String(Math.random()).slice(2)}};
+function enter(acct){S.acct=acct;S.authed=true;try{localStorage.setItem(KEY+':session',acct)}catch(e){}
+ try{const d=JSON.parse(localStorage.getItem(KEY+':'+acct)||'null');if(d){
+  ['region','cur','pro','nextB','nextG','nextD','mode','requests','nextR','trust','bookings','threads','user','photos'].forEach(k=>{if(d[k]!==undefined)S[k]=d[k]});
+  if(d.cart)Object.assign(S.cart,d.cart);const today=iso(new Date());if(S.cart.start<=today)S.cart.start=addDays(today,3);
+  (d.mine||[]).forEach(g=>{if(!GEAR.some(x=>x.id===g.id))GEAR.unshift(g)})}}catch(e){}
+ S.user.email=acct;syncOwn();S.stack=[];S.route=S.mode==='lend'?'mygear':'home'}
+function load(){let a='';try{a=localStorage.getItem(KEY+':session')||''}catch(e){}if(EMAIL.test(a))enter(a)}
+const aerr=t=>{const e=$('aE');if(e)e.textContent=t};
+V.auth=()=>{const a=S.auth,head=`<div class="brandbar" style="padding-top:28px">${logoMark(34)}<span class="wm" style="font-size:26px">Gear<b>Link</b></span></div>`,err='<p class="small" id="aE" style="color:var(--bad);min-height:22px;margin-top:8px"></p>';let b;
+ if(a.stage==='email')b=`<h1 class="big" style="margin-top:26px">Sign in or create your account</h1><p class="muted" style="margin-bottom:16px">Everyone signs in with an email address and a passcode.</p><label class="l" for="aM">Email address</label><input class="inp" id="aM" type="email" inputmode="email" placeholder="you@example.com" autocomplete="email" autocapitalize="none">${err}<button class="btn" data-a="authEmail">Continue</button><p class="muted tiny" style="margin-top:14px;text-align:center">By continuing you agree to the GearLink terms and privacy policy.</p>`;
+ else if(a.stage==='pass')b=`<h1 class="big" style="margin-top:26px">Welcome back</h1><p class="muted">${esc(a.email)}</p><label class="l" for="aPw">Passcode</label><input class="inp" id="aPw" type="password" autocomplete="current-password">${err}<button class="btn" data-a="authLogin">Sign in</button><div class="row" style="margin-top:10px"><button class="btn sm g grow" data-a="forgot">Forgot passcode?</button><button class="btn sm g grow" data-a="authBack">Change email</button></div>`;
+ else b=`<h1 class="big" style="margin-top:26px">Create your account</h1><p class="muted" style="margin-bottom:6px">${esc(a.email)}</p><label class="l" for="aN">Full name</label><input class="inp" id="aN" placeholder="Your name" autocomplete="name"><label class="l" for="aPw">Choose a passcode (6 characters or more)</label><input class="inp" id="aPw" type="password" autocomplete="new-password"><label class="l" for="aPw2">Repeat passcode</label><input class="inp" id="aPw2" type="password" autocomplete="new-password">${err}<button class="btn" data-a="authCreate">Create account</button><button class="btn sm g" style="width:100%;margin-top:10px" data-a="authBack">Change email</button>`;
+ return `<div class="pad">${head}${b}</div>`};
+(function(){let drag=null,moved=false;
+ document.addEventListener('pointerdown',e=>{const k=e.target.closest('#knob');if(!k)return;drag={x:e.clientX,max:$('slide').clientWidth-k.offsetWidth-12,dx:0};moved=false;try{k.setPointerCapture(e.pointerId)}catch(x){}});
+ document.addEventListener('pointermove',e=>{if(!drag)return;const dx=Math.max(0,Math.min(drag.max,e.clientX-drag.x));if(dx>4)moved=true;drag.dx=dx;$('knob').style.transform='translateX('+dx+'px)'});
+ const end=()=>{if(!drag)return;const k=$('knob'),ok=drag.dx>drag.max*.7;drag=null;if(ok){A.start()}else{k.style.transition='transform .2s';k.style.transform='';setTimeout(()=>{k.style.transition=''},250);if(!moved)toast('Swipe the camera icon right to start')}};
+ document.addEventListener('pointerup',end);document.addEventListener('pointercancel',end);
+ document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.id==='knob'){e.preventDefault();A.start()}})})();
+V.mygear=()=>{const mine=GEAR.filter(g=>g.owner==='You');
+ return modeSw()+`<div class="pad"><div class="hdr"><h1 style="font-size:30px;font-weight:400">My gear</h1></div><p class="muted small" style="margin-top:6px">Renters see the photos and details you add here.</p><div style="margin-top:12px">${mine.length?mine.map(g=>{const p=pics(g);return `<article class="gc" style="flex-direction:column;cursor:default"><div class="row"><div class="gt ${p[0]?'ph':''}" ${p[0]?`style="background-image:url('${p[0]}')"`:''}>${p[0]?'':g.code}</div><div class="gb"><h3>${esc(g.name)}</h3><p class="muted small">${esc(g.region)} · ${M(g.price)} / day</p><div class="tags"><span class="tag ${g.ver?'ok':'warn'}">${g.ver?'Live':'Pending ID check'}</span><span class="tag">${p.length} ${p.length===1?'photo':'photos'}</span></div></div></div><div class="row" style="flex-wrap:wrap;margin-top:10px"><button class="btn sm g" data-a="photo" data-v="g:${g.id}">${ic('camera')}Add photos</button>${p.length?`<button class="btn sm g" data-a="rmPhoto" data-v="${g.id}">Remove last</button>`:''}<button class="btn sm g" data-a="gear" data-v="${g.id}">View as renter</button><button class="btn sm g" data-a="simReq" data-v="${g.id}">Demo request</button></div></article>`}).join(''):`<div class="panel" style="text-align:center"><h3>List your first item</h3><p class="muted small" style="margin-bottom:10px">Add photos and a price. Renters see your listing exactly as you set it up.</p><button class="btn sm" data-a="go" data-v="listgear">List gear</button></div>`}</div></div>`};
+V.requests=()=>{const l=S.requests.slice().reverse();
+ return modeSw()+`<div class="pad"><div class="hdr"><h1 style="font-size:30px;font-weight:400">Requests</h1></div><div style="margin-top:12px">${l.length?l.map(r=>{const g=gearById(r.gid),st=r.status,end=addDays(r.start,r.days-1);
+ const act=st==='New'?`<div class="row" style="margin-top:8px"><button class="btn sm grow" data-a="reqAdv" data-v="${r.id}">Accept</button><button class="btn sm g grow" data-a="reqNo" data-v="${r.id}">Decline</button></div>`:st==='Accepted'?`<p class="muted small" style="margin-top:8px">Meet at a hub, compare the gear with your photos, then scan the renter's code.</p><button class="btn" data-a="reqAdv" data-v="${r.id}">Scan renter code to hand over</button>`:st==='With renter'?`<button class="btn" style="margin-top:8px" data-a="reqAdv" data-v="${r.id}">Mark returned</button>`:st==='Returned'?'<div class="note ok" style="margin-top:8px">Returned. Your payout was added to Earnings.</div>':'';
+ return `<div class="bc" style="cursor:default"><div class="row"><h3 class="grow">${esc(g?g.name:'Gear')}</h3><span class="tag ${st==='Returned'?'ok':st==='Declined'?'bad':'or'}">${st}</span></div><p class="muted small">${esc(r.renter)} · ${fmtD(r.start)} to ${fmtD(end)} · ${r.days} ${r.days>1?'days':'day'}</p><div class="kv"><span>Rental</span><span>${M(r.gross)}</span></div><div class="kv"><span>You receive (after 10% fee)</span><span>${M(r.gross-r.fee)}</span></div>${act}</div>`}).join(''):`<div class="panel" style="text-align:center"><h3>No requests yet</h3><p class="muted small">When a renter asks for your gear it shows up here. To try it, open My gear and tap Demo request.</p></div>`}</div></div>`};
+const TABS=['home','crew','bookings','me','mygear','requests','owner'];
+function renderNav(){const n=$('nav');n.hidden=!TABS.includes(S.route);if(n.hidden)return;
+ const b=(r,i,l,k)=>`<button class="nb ${S.route===r?'on':''}" data-a="tab" data-v="${r}" aria-label="${l}">${ic(i)}<span>${l}${k?` <i class="cnt2">${k}</i>`:''}</span></button>`;
+ if(S.mode==='lend'){const nw=S.requests.filter(r=>r.status==='New').length;n.innerHTML=b('mygear','box','My gear')+b('requests','chat','Requests',nw)+`<button class="fab" data-a="go" data-v="listgear" aria-label="List gear">${ic('plus')}</button>`+b('owner','receipt','Earnings')+b('me','user','Profile')}
+ else n.innerHTML=b('home','home','Home')+b('crew','users','Hire crew')+`<button class="fab" data-a="go" data-v="bundle" aria-label="Production bundle">${ic('plus')}${S.cart.items.length?`<i class="cnt">${S.cart.items.length}</i>`:''}</button>`+b('bookings','box','Bookings')+b('me','user','Profile')}
+function render(){if(!S.authed&&S.route!=='splash'&&S.route!=='auth')S.route='splash';const sc=$('screen'),key=S.route+':'+S.param,y=key===S.lastKey?sc.scrollTop:0,cm=$('cm'),keep=cm?{v:cm.value,f:document.activeElement===cm}:null;
+ sc.innerHTML=(V[S.route]||V.home)(S.param);sc.scrollTop=y;S.lastKey=key;const n=$('cm');if(keep&&n){n.value=keep.v;if(keep.f)n.focus()}renderNav();$('offBar').hidden=!S.offline;save()}
+function go(r,p){if(S.route!=='splash')S.stack.push({route:S.route,param:S.param});S.route=r;S.param=p===undefined?null:p;render()}
+function back(){const p=S.stack.pop();if(p){S.route=p.route;S.param=p.param}else{S.route='home';S.param=null}render()}
+let tt;function toast(t){const e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,2600)}
+function sheet(h){$('sheet').innerHTML='<div class="grab"></div>'+h;$('layer').hidden=false}
+function closeSheet(){$('layer').hidden=true}
+function thread(key,name,role){let t=S.threads.find(x=>x.key===key);if(!t){t={id:S.threads.length+1,key,name,role,last3:String(100+(key.length*37)%900).slice(0,3),unread:0,msgs:[{me:0,text:'Hi, thanks for getting in touch. How can I help?'}]};S.threads.push(t)}go('chat',t.id)}
+function addItem(it,label){const dup=S.cart.items.some(x=>x.k===it.k&&x.id===it.id&&it.k!=='rescue');if(dup){toast('Already in your bundle');return}S.cart.items.push(it);toast((label||'Added')+' to bundle');render()}
+const A={
+start(){S.route=S.authed?'home':'auth';render()},
+authEmail(){const em=$('aM').value.trim().toLowerCase();if(!EMAIL.test(em)){aerr('Enter a valid email address, like you@example.com.');return}
+ let known=false;try{known=!!localStorage.getItem(KEY+':cred:'+em)}catch(e){}
+ S.auth={stage:known?'pass':'create',email:em,fails:0,until:0};render()},
+async authLogin(){const a=S.auth,now=Date.now();if(a.until>now){aerr('Too many tries. Wait '+Math.ceil((a.until-now)/1000)+' seconds and try again.');return}
+ let c=null;try{c=JSON.parse(localStorage.getItem(KEY+':cred:'+a.email)||'null')}catch(e){}
+ if(!c){aerr('This account is not on this device. Change email to create one.');return}
+ if(await hashPw(a.email,c.salt,$('aPw').value)!==c.h){a.fails++;if(a.fails>=5){a.until=Date.now()+30000;a.fails=0;aerr('Too many tries. Wait 30 seconds and try again.')}else aerr('Wrong passcode. Try again.');return}
+ enter(a.email);render();toast('Welcome back')},
+async authCreate(){const a=S.auth,n=$('aN').value.trim(),p=$('aPw').value;if(!n){aerr('Enter your name.');return}if(p.length<6){aerr('Use a passcode with at least 6 characters.');return}if(p!==$('aPw2').value){aerr('The two passcodes do not match.');return}
+ const salt=newSalt(),h=await hashPw(a.email,salt,p);try{localStorage.setItem(KEY+':cred:'+a.email,JSON.stringify({salt,h}))}catch(e){}
+ enter(a.email);S.user.name=n;render();toast('Account created')},
+forgot(){sheet('<h2>Forgot your passcode?</h2><p class="muted">This version has no server, so it cannot email you a reset. You can erase this account from this device and start again. Its saved bookings, gear and photos will be deleted.</p><div class="row" style="margin-top:14px"><button class="btn g" data-a="closeS">Cancel</button><button class="btn" data-a="eraseAcct">Erase and start over</button></div>')},
+eraseAcct(){const em=S.auth.email;try{localStorage.removeItem(KEY+':'+em);localStorage.removeItem(KEY+':cred:'+em)}catch(e){}closeSheet();S.auth={stage:'email',email:'',fails:0,until:0};render();toast('Account erased on this device')},
+authBack(){S.auth={stage:'email',email:'',fails:0,until:0};render()},
+signout(){save();try{localStorage.removeItem(KEY+':session')}catch(e){}S.authed=false;location.reload()},go(v){go(v)},back,tab(v){S.stack=[];S.route=v;S.param=null;render()},
+gear(v){go('gear',v)},crewp(v){go('crewp',v)},booking(v){go('booking',v)},track(v){go('track',v)},receipt(v){go('receipt',v)},chat(v){go('chat',v)},
+cat(v){S.cat=v;render()},role(v){S.role=v;render()},sub(v){S.sub=v;render()},
+regionSheet(){sheet('<h2>Choose region</h2>'+REGIONS.map(r=>`<button class="opt ${S.region===r?'on':''}" data-a="setRegion" data-v="${r}"><span class="grow"><b>${r}</b></span></button>`).join(''))},
+setRegion(v){S.region=v;closeSheet();render()},mapPick(v){S.region=v;S.stack=[];S.route='home';render();toast('Showing '+v)},
+pickDate(v){S.cart.start=v;render();toast('Shoot starts '+fmtD(v))},
+addGear(v){if(gearById(+v).owner==='You'){toast("You can't rent your own gear");return}addItem({k:'gear',id:+v},'Gear added')},addCrew(v){addItem({k:'crew',id:+v},'Crew added')},addAddon(v){addItem({k:'addon',id:+v},'Add-on added')},
+findOp(v){S.role=v;S.stack.push({route:S.route,param:S.param});S.route='crew';render()},
+msgOwner(v){const g=gearById(+v);thread('o:'+g.owner,g.owner,'Owner')},msgCrew(v){const c=crewById(+v);thread('c:'+c.id,c.name,c.role)},
+rm(v){S.cart.items.splice(+v,1);render()},days(v){S.cart.days=Math.min(14,Math.max(1,S.cart.days+ +v));render()},
+prep(){S.cart.prep=!S.cart.prep;render()},ins(){S.cart.ins=!S.cart.ins;render()},transport(v){S.cart.transport=v;render()},
+cur(v){S.cur=v;render()},offline(){S.offline=!S.offline;render();toast(S.offline?'Offline mode on':'Back online')},pro(){S.pro=!S.pro;render()},
+tracker(v){const b=bookingById(+v);b.tracker=!b.tracker;render();toast(b.tracker?'Tracker paired':'Tracker unpaired')},
+clearCart(){S.cart.items=[];render();toast('Cart cleared')},
+photo(v){S.photoTarget=v;const i=$('fileIn');i.value='';i.multiple=v!=='user';i.click()},
+editProfile(){const u=S.user;sheet(`<h2>Edit profile</h2><div class="avp" id="pAv" ${u.photo?`style="background-image:url('${u.photo}')"`:''}>${u.photo?'':(u.name?esc(u.name[0].toUpperCase()):ic('user'))}</div><button class="btn sm g" style="margin:0 auto" data-a="photo" data-v="user">${ic('camera')}Choose photo</button><label class="l" for="pN">Full name</label><input class="inp" id="pN" value="${esc(u.name)}" placeholder="Your name" autocomplete="name"><label class="l" for="pM">Email (your sign-in)</label><input class="inp" id="pM" value="${esc(u.email||'')}" readonly><label class="l" for="pP">Phone number (for mobile money and masked calls)</label><input class="inp" id="pP" inputmode="tel" value="${esc(u.phone||'')}" placeholder="0772 123 456" autocomplete="tel"><p class="note bad" id="pE" hidden style="margin-top:10px"></p><button class="btn" style="margin-top:14px" data-a="saveProfile">Save profile</button>`)},
+saveProfile(){const n=$('pN').value.trim(),p=$('pP').value.trim(),raw=p.replace(/[\s\-+]/g,''),e=$('pE');if(!n){e.hidden=false;e.textContent='Enter your name.';return}if(p&&!/^(0|256)?7\d{8}$/.test(raw)){e.hidden=false;e.textContent='Enter a valid mobile number, like 0772 123 456.';return}S.user.name=n;S.user.phone=p;closeSheet();render();toast('Profile saved')},
+reset(){try{localStorage.removeItem(KEY+':'+S.acct);localStorage.removeItem(KEY+':session')}catch(e){}S.authed=false;location.reload()},
+mode(v){S.mode=v;S.stack=[];S.param=null;S.route=v==='lend'?'mygear':'home';render()},
+manageGear(){S.mode='lend';S.stack=[];S.param=null;S.route='mygear';render()},
+rmPhoto(v){const k='g'+v,p=pics(gearById(+v));if(p.length){S.photos[k]=p.slice(0,-1);render()}},
+simReq(v){const g=gearById(+v);if(!g.ver){toast('Finish ID verification first: Profile, then Trust');return}const names=['Moses T.','Aisha N.','Peter O.'],k=S.requests.length,days=1+k%3,start=addDays(iso(new Date()),2+k),gross=rentalFor(g.price,start,days).net;S.requests.push({id:S.nextR++,gid:g.id,renter:names[k%3],start,days,gross,fee:Math.round(gross*.1),status:'New'});render();toast('New request from '+names[k%3])},
+reqAdv(v){const r=S.requests.find(x=>x.id===+v),g=gearById(r.gid);if(r.status==='New')r.status='Accepted';else if(r.status==='Accepted')r.status='With renter';else if(r.status==='With renter'){r.status='Returned';g.earn=(g.earn||0)+r.gross-r.fee;g.bk=(g.bk||0)+1;g.util=Math.min(100,(g.util||0)+r.days*8)}render()},
+reqNo(v){S.requests.find(x=>x.id===+v).status='Declined';render()},
+rto(){toast('Concept only. No financing is offered in this prototype.')},
+rescue(){S.rescue={needs:[],stage:'pick'};rescueSheet()},
+need(v){const n=S.rescue.needs,i=n.indexOf(v);i<0?n.push(v):n.splice(i,1);rescueSheet()},
+broadcast(){if(!S.rescue.needs.length){toast('Pick what you need first');return}if(S.offline){toast('Reconnect to broadcast');return}S.rescue.stage='sent';rescueSheet();setTimeout(()=>{if(S.rescue.stage==='sent'){S.rescue.stage='results';if(!$('layer').hidden)rescueSheet()}},1800)},
+accept(v){const r=[['Kato Photo Hire',3.2,14],['Nile Rentals',6.8,22],['Studio Nakawa',8.9,27]][+v],need=S.rescue.needs.join(', ');S.cart.items.push({k:'rescue',name:'Rush: '+need+' ('+r[0]+')',price:Math.round(30000*1.3*S.rescue.needs.length),owner:r[0]});closeSheet();toast('Rescue item added to bundle');render()},
+checkout(){if(!S.cart.items.length){toast('Add gear or crew first');return}if(!S.cart.phone&&S.user.phone)S.cart.phone=S.user.phone;S.otp=null;sheet(checkoutHtml())},
+signContract(){if(!$('cAgree').checked){$('cErr').textContent='Tick the box to agree to the contract.';return}S.cart.signed=true;sheet(checkoutHtml())},
+payM(v){S.cart.pay=v;sheet(checkoutHtml())},permit1(){S.cart.permit1=!S.cart.permit1;sheet(checkoutHtml())},permit2(){S.cart.permit2=!S.cart.permit2;sheet(checkoutHtml())},
+curC(v){S.cur=v;sheet(checkoutHtml())},closeS(){closeSheet()},
+pay(){const c=S.cart,e=$('cErr'),T=totals(),ph=($('cPhone')?$('cPhone').value:'').replace(/[\s\-+]/g,'');
+ if(S.offline)return e.textContent='You are offline. Reconnect to pay.';
+ const bl=issues().filter(x=>x.sev==='block');if(bl.length)return e.textContent=bl[0].text;
+ if(!c.signed)return e.textContent='Sign the rental contract first.';
+ const drone=c.items.some(i=>i.k==='gear'&&gearById(i.id).cat==='Drones');
+ if(drone&&!(c.permit1&&c.permit2))return e.textContent='Complete the drone flight checklist first.';
+ if(c.pay!=='Card'&&!/^(0|256)?7\d{8}$/.test(ph))return e.textContent='Enter a valid mobile money number, like 0772 123 456.';
+ const items=c.items.map(it=>{const r=resolve(it);return{k:it.k,id:it.id,name:r.name,owner:r.owner,type:r.type,serial:r.g?r.g.serial:null,tracker:!!(r.g&&r.g.tracker)}});
+ const id=S.nextB++,b={id,items,start:c.start,days:c.days,total:T.total,sub:T.sub,vat:T.vat,dep:T.depDue,depWaived:T.waived,gearDay:T.gday,hasGear:items.some(i=>i.type==='gear'),stage:0,scanPre:false,scanPost:false,scan:{pre:[],post:[]},tracker:false,late:0,transport:c.transport,payees:payees(T),pay:c.pay,invoice:'INV-'+(2026000+id),pin:String(1000+Math.floor(Math.random()*9000)),people:c.items.map(it=>resolve(it).key),dispute:null,shootRegion:shootRegion(),title:items[0].name+(items.length>1?' + '+(items.length-1)+' more':'')};
+ S.bookings.push(b);S.cart.items=[];S.cart.signed=false;S.cart.permit1=S.cart.permit2=false;S.cart.ins=false;S.cart.prep=false;S.cart.transport='hub';S.otp=null;
+ sheet(`<h2>Booking placed</h2><div class="note ok">${M(b.total)} is held in escrow. Approve the ${esc(b.pay)} prompt on your phone to finish payment.</div><p class="muted small">Invoice ${b.invoice} is ready. Next step: scan the gear together at handover.</p><div class="row" style="margin-top:14px"><button class="btn g" data-a="closeS">Close</button><button class="btn" data-a="openB" data-v="${id}">View booking</button></div>`);render()},
+openB(v){closeSheet();S.stack=[];S.route='bookings';go('booking',+v)},
+scan(v){const[id,ph]=v.split(':');scanSheet(+id,ph)},
+cap(v){const[id,ph,i]=v.split(':'),b=bookingById(+id);b.scan[ph][+i]=true;scanSheet(+id,ph)},
+saveScan(v){const[id,ph]=v.split(':'),b=bookingById(+id);if(ph==='pre'){b.scanPre=true;b.stage=1}else b.scanPost=true;closeSheet();render();toast('Condition report saved')},
+qrOut(v){const b=bookingById(+v);b.stage=2;render();toast('Handover confirmed by both sides')},
+qrIn(v){const b=bookingById(+v);b.stage=3;render();toast('Return confirmed. Deposit released')},
+late(v){const b=bookingById(+v);b.late+=1;render()},
+crewStep(v){const b=bookingById(+v);b.stage+=1;render()},
+dispute(v){const b=bookingById(+v);if(b.dispute){toast('Case '+b.dispute+' is under review by 3 community mediators (demo)');return}sheet(`<h2>Open a dispute</h2><label class="l" for="dR">Reason</label><select class="inp" id="dR"><option>Damage found at return</option><option>Gear not as described</option><option>Late or missed handover</option><option>Payment issue</option></select><p class="muted small" style="margin-top:10px">Your before and after condition scans are attached as evidence. Three community mediators review each case.</p><button class="btn" style="margin-top:12px" data-a="fileD" data-v="${b.id}">Submit case</button>`)},
+fileD(v){const b=bookingById(+v);b.dispute='DS-'+(S.nextD++);closeSheet();render();toast('Case '+b.dispute+' opened')},
+call(v){const t=S.threads.find(x=>x.id===+v);sheet(confirmed(t)?`<h2>Masked call</h2><p>Connecting you to ${esc(t.name)} through GearLink. They will see ${mask({last3:'000'})}, not your number.</p><button class="btn g" style="margin-top:12px" data-a="closeS">End call</button>`:`<h2>Call locked</h2><p class="muted">Phone calls unlock once a booking with ${esc(t.name)} is confirmed. Use chat until then.</p><button class="btn g" style="margin-top:12px" data-a="closeS">Close</button>`)},
+send(v){const t=S.threads.find(x=>x.id===+v),el=$('cm'),s=el.value.trim();if(!s)return;if(S.offline){toast('Offline. Message not sent');return}t.msgs.push({me:1,text:s});render();setTimeout(()=>{t.msgs.push({me:0,text:'Thanks. I will confirm availability and get back to you shortly.'});if(S.route==='chat'&&+S.param===t.id)render()},1200)},
+nin(){sheet('<h2>Scanning ID</h2><p class="muted">Reading your National ID card…</p>');setTimeout(()=>{S.trust.nin=true;syncOwn();S.trust.ninMask='CM••••••••A7 (demo)';closeSheet();render();toast('National ID verified')},1400)},
+live(){sheet('<h2>Face check</h2><p class="muted">Blink, then turn your head left…</p>');setTimeout(()=>{S.trust.live=true;syncOwn();closeSheet();render();toast('Face matched to ID')},1600)},
+kin(){sheet(`<h2>Next of kin</h2><p class="muted small">Add someone who can vouch for you. They are only contacted if there is a dispute.</p><label class="l" for="kP">Guarantor mobile number</label><input class="inp" id="kP" inputmode="tel" placeholder="0772 123 456" value="${esc(S.trust.kinPhone||'')}"><p class="note bad" id="kE" hidden style="margin-top:10px"></p><button class="btn" style="margin-top:12px" data-a="kinSave">Save guarantor</button>`)},
+kinSave(){const raw=$('kP').value.replace(/[\s\-+]/g,'');if(!/^(0|256)?7\d{8}$/.test(raw)){$('kE').hidden=false;$('kE').textContent='Enter a valid mobile number.';return}S.trust.kinPhone=$('kP').value.trim();S.trust.kin=true;closeSheet();render();toast('Guarantor saved')},
+vouch(){if(S.trust.vouches>=3){toast('You have the maximum vouches');return}S.trust.vouches++;render();toast('A community member vouched for you (demo)')},
+submitGear(){const n=$('lN').value.trim(),p=parseInt($('lP').value,10),d=parseInt($('lD').value,10),s=$('lS').value.trim(),e=$('lE');const fail=t=>{e.hidden=false;e.textContent=t};
+ if(!n)return fail('Enter the gear name.');if(!(p>0))return fail('Enter a daily price above zero.');if(!(d>=0))return fail('Enter a deposit, or 0 for none.');if(!s)return fail('Enter the serial number.');
+ if(BLACKLIST.includes(s.toUpperCase()))return fail('This serial number is on the theft registry. The listing is blocked.');
+ if(GEAR.some(g=>g.serial.toUpperCase()===s.toUpperCase()))return fail('This serial number is already registered to another listing.');
+ const cat=$('lC').value,id=S.nextG++,g=G(id,n,cat,$('lR').value,'You',p,d,5,0,{ver:false,serial:s,highRisk:($('lH').checked||cat==='Drones')?1:0,earn:0,bk:0,util:0});
+ if($('lM').value)g.mount=$('lM').value;if($('lMe').value)g.media=$('lMe').value;if($('lB').value.trim())g.battery=$('lB').value.trim();
+ GEAR.unshift(g);syncOwn();if(S.draftPhotos.length){S.photos['g'+id]=S.draftPhotos.slice();S.draftPhotos=[]}S.region='All Uganda';S.cat='All';S.stack=[];S.mode='lend';S.route='mygear';render();toast(g.ver?'Listing is live':'Listing saved. Finish ID check to go live')}};
+function rescueSheet(){const r=S.rescue,opts=['Battery','Lens','Light','Microphone','Camera body','Memory card'];let h='<h2>Shoot Rescue</h2>';
+ if(r.stage==='pick')h+=`<p class="muted small">Mid-shoot and something failed? We alert verified owners within 10 km of ${esc(shootRegion())}.</p><div class="chips" style="flex-wrap:wrap;overflow:visible">${opts.map(o=>`<button class="chip ${r.needs.includes(o)?'on':''}" data-a="need" data-v="${o}">${o}</button>`).join('')}</div><button class="btn" style="margin-top:12px" data-a="broadcast">Broadcast SOS</button>`;
+ else if(r.stage==='sent')h+='<div class="note">Broadcasting to verified owners within 10 km…</div>';
+ else h+='<p class="muted small">Demo responders. Rush rates are 30% above normal.</p>'+[['Kato Photo Hire',3.2,14],['Nile Rentals',6.8,22],['Studio Nakawa',8.9,27]].map((x,i)=>`<div class="tile"><div class="row"><div class="grow"><b style="font-weight:500">${x[0]}</b><p class="muted tiny">${x[1]} km · about ${x[2]} min</p></div><button class="btn sm" data-a="accept" data-v="${i}">Accept</button></div></div>`).join('');
+ sheet(h)}
+function scanSheet(id,ph){const b=bookingById(id),st=['Front','Back','Left side','Right side','Top','Lens glass and serial plate'],d=b.scan[ph],all=st.every((_,i)=>d[i]);
+ sheet(`<h2>${ph==='pre'?'Condition scan before rental':'Return condition scan'}</h2><p class="muted small">Guided 360° check. In the real app each step uses your camera and is compared with the owner's listing photos. Tap to simulate.</p>${st.map((s,i)=>`<div class="kv"><span style="color:var(--fg)">${s}</span>${d[i]?'<span class="tag ok">Captured</span>':`<button class="btn sm g" data-a="cap" data-v="${id}:${ph}:${i}">Capture</button>`}</div>`).join('')}${all?`<div class="note ok" style="margin-top:10px">${ph==='post'?'Compared with the before scan: no new damage found.':'Baseline saved for both sides.'}</div><button class="btn" data-a="saveScan" data-v="${id}:${ph}">Save report</button>`:''}`)}
+function checkoutHtml(){const c=S.cart,T=totals(),py=payees(T),drone=c.items.some(i=>i.k==='gear'&&gearById(i.id).cat==='Drones'),pm=(k,l)=>`<button class="opt ${c.pay===k?'on':''}" data-a="payM" data-v="${k}"><span class="grow"><b>${l}</b></span></button>`;
+ return `<h2>Checkout</h2><div class="row" style="margin-bottom:8px"><span class="grow muted small">Show prices in</span><button class="chip ${S.cur==='UGX'?'on':''}" data-a="curC" data-v="UGX">UGX</button><button class="chip ${S.cur==='USD'?'on':''}" data-a="curC" data-v="USD">USD</button></div>
+${T.lines.map(l=>`<div class="kv"><span>${esc(l.r.name)}</span><span>${M(l.amt)}</span></div>`).join('')}${T.ins?`<div class="kv"><span>Cover</span><span>${M(T.ins)}</span></div>`:''}${T.ship?`<div class="kv"><span>Delivery</span><span>${M(T.ship)}</span></div>`:''}<div class="kv"><span>Refundable deposit</span><span>${T.waived?'Waived (Pro)':M(T.dep)}</span></div><div class="kv t"><span>Total</span><span>${M(T.total)}</span></div>
+<h3 style="font-weight:500;margin:14px 0 4px">Split payout</h3>${py.map(p=>`<div class="kv"><span>${esc(p.name)}</span><span>${M(p.net)}</span></div>`).join('')}<p class="muted tiny">After a 10% GearLink fee. VAT 18% is included in prices.</p>
+<h3 style="font-weight:500;margin:14px 0 4px">Rental contract</h3>${c.signed?'<div class="note ok">Contract signed.</div>':`<p class="muted small">Renting means you agree to look after the gear, return it on time and cover loss or damage. The full text is saved with your booking.</p><label class="check"><input type="checkbox" id="cAgree"> I agree to the rental contract</label><button class="btn sm g" data-a="signContract">Sign contract</button>`}
+${drone?`<h3 style="font-weight:500;margin:14px 0 4px">Drone flight checklist</h3><button class="opt ${c.permit1?'on':''}" data-a="permit1"><span class="grow"><b>UCAA permit or approval in hand</b></span></button><button class="opt ${c.permit2?'on':''}" data-a="permit2"><span class="grow"><b>No-fly zones checked for the location</b></span></button>`:''}
+<h3 style="font-weight:500;margin:14px 0 6px">Pay with</h3>${pm('MTN MoMo','MTN MoMo')}${pm('Airtel Money','Airtel Money')}${pm('Card','Visa or Mastercard (international crews and NGOs)')}
+${c.pay==='Card'?'<p class="muted small">Opens a secure card page. Not shown in this demo.</p>':'<label class="l" for="cPhone">Mobile money number</label><input class="inp" id="cPhone" inputmode="tel" placeholder="0772 123 456" value="'+esc(c.phone)+'">'}
+<div class="note ok" style="margin-top:12px"><b style="font-weight:500;display:flex;align-items:center;gap:6px">${ic('lock')} Pay safely in GearLink</b><span style="display:block;margin-top:4px">Your money is held in escrow and released only after safe return or job completion. We never ask for your mobile money PIN. Never pay outside the app.</span></div><p class="muted small" id="cErr" style="color:var(--bad);min-height:20px"></p><button class="btn" data-a="pay">Pay ${M(T.total)} into escrow</button>`}
+document.addEventListener('click',e=>{if(e.target.id==='layer'){closeSheet();return}const t=e.target.closest('[data-a]');if(!t)return;const f=A[t.dataset.a];if(f)f(t.dataset.v,t)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('layer').hidden)closeSheet();if(e.key==='Enter'){const m={aM:'authEmail',aN:'authCreate',aPw:S.auth.stage==='pass'?'authLogin':'authCreate',aPw2:'authCreate'}[e.target.id];if(m)A[m]()}if(e.key==='Enter'&&e.target.matches&&e.target.matches('[role=button][data-a]'))e.target.click()});
+document.addEventListener('input',e=>{const id=e.target.id;if(id==='q'){S.q=e.target.value;$('list').innerHTML=homeList()}else if(id==='cPhone')S.cart.phone=e.target.value});
+document.addEventListener('change',e=>{if(e.target.id==='sd'&&e.target.value){S.cart.start=e.target.value;render()}
+ if(e.target.id==='fileIn'){const fs=Array.prototype.slice.call(e.target.files||[],0,5);if(!fs.length)return;const out=[];let n=0;fs.forEach((f,i)=>readPhoto(f,d=>{out[i]=d;if(++n===fs.length)gotPhotos(out.filter(Boolean))}))}});
+load();render();
+</script>
+</body>
+</html>
