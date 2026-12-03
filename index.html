@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#141414">
+<meta name="description" content="GearLink: rent camera gear and hire creatives across Uganda.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>GearLink</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap">
+<style>
+/* Layout: phone-shaped app on desktop, full-bleed on phones. Charcoal surfaces, single orange accent. */
+:root{--bg:#141414;--card:#1F1F1F;--card2:#2A2A2A;--line:#363636;--fg:#F4F1EC;--muted:#A19B92;--or:#E8772E;--ink:#1B0E04;--ok:#5CD08F;--warn:#F2B35C;--bad:#FF7B6E;--gl:max(16px,env(safe-area-inset-left,0px));--gr:max(16px,env(safe-area-inset-right,0px));--f:'Outfit',system-ui,-apple-system,'Segoe UI',sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--f);font-size:15px;line-height:1.45}
+h1,h2,h3,p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+.phone{position:relative;display:flex;flex-direction:column;height:100%;background:var(--bg);overflow:hidden}
+@media(min-width:600px){body{display:flex;align-items:center;justify-content:center;background:#8E8A85}.phone{width:392px;height:min(836px,94%);border:9px solid #070707;border-radius:48px;box-shadow:0 20px 50px rgba(0,0,0,.35)}}
+.screen{flex:1;min-height:0;overflow-y:auto;padding-bottom:18px}
+.pad{padding-left:var(--gl);padding-right:var(--gr)}
+.ic{width:20px;height:20px;flex:none}
+.muted{color:var(--muted)}.small{font-size:13px}.tiny{font-size:12px}
+.off{background:var(--warn);color:var(--ink);font-size:12px;text-align:center;padding:4px var(--gr) 4px var(--gl);font-weight:500}
+.hdr{display:flex;align-items:center;gap:12px;padding-top:14px}
+.av{width:44px;height:44px;border-radius:50%;background:var(--card2);display:flex;align-items:center;justify-content:center;color:var(--or)}
+.who{flex:1;min-width:0}.who b{font-weight:500;display:block}
+.loc{color:var(--or);display:flex;align-items:center;gap:2px;font-size:14px}.loc .ic{width:16px;height:16px}
+.ibtn{position:relative;width:44px;height:44px;border-radius:50%;background:var(--card2);display:flex;align-items:center;justify-content:center;flex:none}
+.ibtn .dot{position:absolute;top:10px;right:11px;width:8px;height:8px;border-radius:50%;background:var(--or)}
+.big{font-size:30px;font-weight:400;line-height:1.1;margin:18px 0 14px;text-wrap:balance}
+.search{display:flex;align-items:center;gap:8px;background:var(--card);border-radius:16px;padding:0 14px;height:48px;color:var(--muted)}
+.search input{flex:1;background:none;border:0;outline:0;min-width:0}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 4px}
+.quick button{background:var(--card);border-radius:16px;padding:12px 4px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px}
+.quick .ic{color:var(--or)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 4px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;background:var(--card);border-radius:999px;padding:7px 14px;font-size:13px}
+.chip.on{background:var(--or);color:var(--ink);font-weight:500}
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:18px 0 10px}.sec h2{font-size:20px;font-weight:400}
+.gc{background:var(--card);border-radius:20px;padding:12px;display:flex;gap:12px;margin-bottom:12px;cursor:pointer}
+.gt{width:72px;height:72px;border-radius:14px;background:var(--card2);color:var(--or);display:flex;align-items:center;justify-content:center;font-weight:600;letter-spacing:.08em;flex:none}
+.gb{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.gb h3{font-size:16px;font-weight:500}
+.price{font-weight:500;font-size:16px}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:var(--card2);color:var(--muted)}
+.tag.or{background:var(--or);color:var(--ink);font-weight:500}.tag.ok{background:#17301F;color:var(--ok)}.tag.warn{background:#3A2B10;color:var(--warn)}.tag.bad{background:#3B1C18;color:var(--bad)}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--or);color:var(--ink);font-weight:500;border-radius:16px;height:50px;padding:0 18px;width:100%}
+.btn.sm{height:38px;width:auto;font-size:14px;border-radius:12px;padding:0 14px}
+.btn.g{background:var(--card2);color:var(--fg)}
+.btn.o{background:none;border:1px solid var(--or);color:var(--or)}
+.btn[disabled]{opacity:.45}
+.row{display:flex;gap:10px;align-items:center}.row>*{min-width:0}.grow{flex:1}
+.bar{display:flex;align-items:center;gap:12px;padding:14px var(--gr) 8px var(--gl)}.bar b{flex:1;text-align:center;font-weight:500;margin-right:44px}
+.panel{background:var(--card);border-radius:20px;padding:14px;margin-bottom:12px}
+.panel h3{font-size:16px;font-weight:500;margin-bottom:8px}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:6px 0;font-size:14px;border-top:1px solid var(--line)}.kv:first-of-type{border-top:0}.kv span:first-child{color:var(--muted)}
+.kv.t{font-weight:500;font-size:16px}.kv.t span:first-child{color:var(--fg)}
+.hero{height:170px;border-radius:0 0 28px 28px;background:linear-gradient(160deg,#6b3414,#2a1a10 60%,#1b1b1b);display:flex;align-items:flex-end;padding:16px var(--gr) 16px var(--gl);position:relative}
+.hero .code{position:absolute;right:20px;top:60px;font-size:54px;font-weight:600;color:rgba(232,119,46,.35);letter-spacing:.08em}
+.hero h1{font-size:26px;font-weight:400;line-height:1.1;position:relative}
+.heroNav{position:absolute;top:12px;left:var(--gl);right:var(--gr);display:flex;justify-content:space-between}
+.sticky{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px var(--gr) 12px var(--gl);display:flex;gap:12px;align-items:center}
+.days{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}
+.day{flex:none;width:46px;border-radius:12px;background:var(--card2);padding:6px 0;text-align:center;font-size:12px}
+.day b{display:block;font-size:16px;font-weight:500}
+.day.bk{opacity:.35;text-decoration:line-through}.day.sel{background:var(--or);color:var(--ink)}
+.note{border-radius:14px;padding:10px 12px;font-size:13px;margin-bottom:10px;background:var(--card2)}
+.note.warn{background:#3A2B10;color:var(--warn)}.note.bad{background:#3B1C18;color:var(--bad)}.note.ok{background:#17301F;color:var(--ok)}
+.note .btn{margin-top:8px}
+.stepper{display:flex;align-items:center;gap:14px}.stepper button{width:38px;height:38px;border-radius:12px;background:var(--card2);font-size:20px}
+.sw{width:46px;height:26px;border-radius:999px;background:var(--card2);position:relative;flex:none}.sw:after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--muted)}
+.sw.on{background:var(--or)}.sw.on:after{left:23px;background:var(--ink)}
+.opt{display:flex;gap:10px;align-items:center;background:var(--card2);border-radius:14px;padding:11px 12px;margin-bottom:8px;width:100%;text-align:left}
+.opt.on{outline:2px solid var(--or)}.opt .grow b{font-weight:500;display:block;font-size:14px}
+.inp{width:100%;background:var(--card2);border:0;border-radius:12px;padding:11px 12px;outline:0}
+.inp:focus{outline:2px solid var(--or)}
+label.l{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
+.prog{display:flex;justify-content:space-between;position:relative;margin:12px 0 2px}
+.prog:before{content:"";position:absolute;left:12%;right:12%;top:5px;border-top:2px dashed var(--line)}
+.st{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;width:25%;text-align:center;color:var(--muted)}
+.st i{width:12px;height:12px;border-radius:50%;background:var(--card2);border:2px solid var(--line)}
+.st.d i{background:var(--or);border-color:var(--or)}.st.d{color:var(--fg)}
+.bc{background:var(--card);border-radius:22px;padding:16px;margin-bottom:12px;cursor:pointer}
+.bc.done{background:var(--or);color:var(--ink)}.bc.done .muted{color:#4a2a10}.bc.done .st,.bc.done .st.d{color:var(--ink)}.bc.done .st i{background:var(--ink);border-color:var(--ink)}
+.bc h3{font-weight:400;font-size:19px}
+.nav{margin:0 var(--gr) 8px var(--gl);background:var(--card);border-radius:24px;display:grid;grid-template-columns:1fr 1fr 70px 1fr 1fr;align-items:center;padding:6px 4px}
+.nb{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--muted);padding:6px 0}.nb.on{color:var(--or)}
+.fab{width:56px;height:56px;border-radius:50%;background:var(--or);color:var(--ink);display:flex;align-items:center;justify-content:center;margin:-26px auto 0;position:relative;border:5px solid var(--bg)}
+.fab .cnt{position:absolute;top:-6px;right:-6px;background:var(--fg);color:var(--ink);font-size:11px;font-style:normal;min-width:18px;height:18px;border-radius:9px;display:flex;align-items:center;justify-content:center}
+.layer{position:absolute;inset:0;background:rgba(0,0,0,.62);display:flex;align-items:flex-end;z-index:30}
+.sheet{background:var(--card);width:100%;max-height:90%;overflow-y:auto;border-radius:26px 26px 0 0;padding:10px var(--gr) 22px var(--gl)}
+.sheet h2{font-weight:400;font-size:22px;margin-bottom:8px}
+.grab{width:40px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 12px}
+.toast{position:absolute;left:var(--gl);right:var(--gr);bottom:92px;background:var(--fg);color:var(--ink);border-radius:14px;padding:10px 14px;font-size:14px;z-index:40;text-align:center}
+.splash{display:flex;flex-direction:column;min-height:100%}
+.splash .art{flex:1;min-height:320px}
+.dots{display:flex;gap:5px;margin:8px 0 14px}.dots i{width:7px;height:7px;border-radius:50%;background:var(--line)}.dots i.on{width:20px;border-radius:4px;background:var(--or)}
+.splash h1{font-size:36px;font-weight:400;line-height:1.05}
+.slide{display:flex;align-items:center;background:var(--card);border-radius:999px;padding:6px;width:100%;margin:18px 0 20px}
+.slide .knob{width:52px;height:52px;border-radius:50%;background:var(--or);color:var(--ink);display:flex;align-items:center;justify-content:center}
+.slide .sl{flex:1;text-align:center;font-size:14px}.slide .ch{color:var(--muted);display:flex;padding-right:14px}
+.ring{position:relative;width:120px;height:120px;margin:0 auto}.ring b{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:30px;font-weight:500}.ring b small{font-size:12px;font-weight:400;color:var(--muted)}
+.bar2{height:8px;border-radius:4px;background:var(--card2);overflow:hidden;margin-top:4px}.bar2 i{display:block;height:100%;background:var(--or)}
+.msg{max-width:80%;padding:9px 12px;border-radius:16px;margin-bottom:8px;font-size:14px;background:var(--card2)}.msg.me{background:var(--or);color:var(--ink);margin-left:auto}
+.pin{font-weight:600;letter-spacing:.14em;background:var(--card2);padding:2px 10px;border-radius:8px;color:var(--or)}
+.tile{background:var(--card2);border-radius:14px;padding:10px;margin-bottom:8px}
+.qr{background:#fff;border-radius:14px;padding:10px;width:170px;margin:8px auto}.qr svg{display:block;width:100%;height:auto}
+.hero.ph{background-size:cover;background-position:center}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.4),rgba(0,0,0,.05) 40%,rgba(20,20,20,.88))}
+.hero h1{max-width:60%}
+.heroArt{position:absolute;right:20px;top:56px;width:104px;height:104px;color:rgba(232,119,46,.6)}
+.camBtn{position:absolute;right:var(--gr);bottom:14px;z-index:2;width:auto}
+.gt.ph{background-size:cover;background-position:center}
+.avp{width:84px;height:84px;border-radius:50%;background:var(--card2) center/cover;display:flex;align-items:center;justify-content:center;color:var(--or);margin:0 auto 8px;font-size:30px;font-weight:500}
+.slide{position:relative;overflow:hidden}.knob{touch-action:none;cursor:grab;position:relative;z-index:2}.slide .sl{pointer-events:none}
+.segs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px}.seg{background:var(--card);border-radius:18px;padding:14px;text-align:left;display:flex;flex-direction:column;gap:6px;min-width:0}.seg b{font-weight:500;font-size:16px}.seg span{font-size:12px;color:var(--muted)}.seg.on{background:var(--or);color:var(--ink)}.seg.on span{color:#4a2a10}.seg .ic{width:24px;height:24px}
+.hero{overflow:hidden}.hero .shade{pointer-events:none}.hero h1{pointer-events:none}
+.gal{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.gal::-webkit-scrollbar{display:none}.gal img{flex:none;width:100%;height:100%;object-fit:cover;scroll-snap-align:start}
+.mode{display:flex;background:var(--card);border-radius:999px;padding:4px;margin-top:12px}.mode button{flex:1;padding:8px;border-radius:999px;font-size:14px;color:var(--muted)}.mode button.on{background:var(--or);color:var(--ink);font-weight:500}
+.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.thumbs img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px}
+.cnt2{font-style:normal;background:var(--or);color:var(--ink);border-radius:8px;padding:0 5px;font-size:11px}
+.wm{font-weight:600;font-size:22px;letter-spacing:-.01em;color:var(--fg);line-height:1}.wm b{color:var(--or);font-weight:600}.wm.big{font-size:44px}.brandbar{display:flex;align-items:center;gap:9px;padding-top:12px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+html{padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}
+</style>
+<style>
+.lb{position:absolute;inset:0;background:#000;z-index:50;display:flex;flex-direction:column}
+.lb .top{display:flex;justify-content:space-between;align-items:center;padding:14px var(--gr) 8px var(--gl);color:#fff}
+.lb .track{flex:1;min-height:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.lb .track::-webkit-scrollbar{display:none}
+.lb .track div{flex:none;width:100%;height:100%;scroll-snap-align:center;display:flex;align-items:center;justify-content:center}
+.lb img{max-width:100%;max-height:100%;object-fit:contain}
+.protect{display:flex;gap:10px;background:#17301F;color:#BFEBD0;border-radius:14px;padding:10px 12px;font-size:13px;margin:10px 0;align-items:flex-start}
+.protect .ic{color:var(--ok);flex:none;margin-top:1px}.protect b{color:var(--ok);font-weight:500}
+.protect.hard{background:#2b1b10;color:#F2D3B8}.protect.hard .ic,.protect.hard b{color:var(--or)}
+.protect .x{margin-left:auto;color:inherit;opacity:.7;flex:none}
+.phs{display:flex;gap:8px}.phs select{width:96px;flex:none}
+.thumbs2{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.th{position:relative}.th img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;display:block}
+.th button{position:absolute;top:4px;right:4px;width:26px;height:26px;border-radius:50%;background:rgba(0,0,0,.7);color:#fff;display:flex;align-items:center;justify-content:center}.th .ic{width:14px;height:14px}
+.addph{aspect-ratio:1;border:1px dashed var(--line);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--muted);font-size:12px;width:100%}
+.qchips{display:flex;gap:8px;overflow-x:auto;padding:6px var(--gr) 6px var(--gl);scrollbar-width:none}.qchips::-webkit-scrollbar{display:none}
+.qchips button{flex:none;background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:13px}
+.chat{display:flex;flex-direction:column;min-height:100%}.msgs{flex:1;padding:8px var(--gr) 8px var(--gl)}
+.msg.sys{background:#1d2a33;color:#BFD9EA;max-width:92%;font-size:13px;margin-left:auto;margin-right:auto;text-align:center}
+.msg small{display:block;opacity:.65;font-size:11px;margin-top:2px}
+.compose{display:flex;gap:8px;padding:8px var(--gr) 10px var(--gl);align-items:center}
+.cbox{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line)}
+.mapbox{background:var(--card);border-radius:20px;padding:8px}.mapbox svg{display:block;width:100%;height:auto}
+.stars{display:flex;gap:4px}.stars button{font-size:28px;line-height:1;color:var(--line)}.stars button.on{color:var(--or)}
+.vid{width:100%;aspect-ratio:1;border-radius:16px;background:#000;object-fit:cover;display:block}
+details.faq{background:var(--card);border-radius:16px;padding:12px 14px;margin-bottom:8px}
+details.faq summary{cursor:pointer;font-weight:500;list-style:none;display:flex;justify-content:space-between;gap:8px}details.faq summary::-webkit-details-marker{display:none}
+details.faq p{margin-top:8px;color:var(--muted);font-size:14px}
+.pe{display:inline-flex;align-items:center;gap:8px;text-align:left;max-width:100%}.pe .av{width:34px;height:34px;font-size:14px;flex:none}.pe b{font-weight:500;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.avc{background:var(--card2) center/cover;display:flex;align-items:center;justify-content:center;color:var(--or);font-weight:500;border-radius:50%}
+.gal img{cursor:zoom-in}.gal{background:#111}
+.gcnt{position:absolute;left:var(--gl);bottom:14px;z-index:2;background:rgba(0,0,0,.6);border-radius:999px;padding:3px 10px;font-size:12px}
+.cc{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+select.inp{appearance:none;-webkit-appearance:none}
+.badge{display:inline-flex;align-items:center;gap:4px}
+.unread{width:9px;height:9px;border-radius:50%;background:var(--or);flex:none}
+.tl{display:flex;flex-direction:column;gap:8px;margin-top:6px}.tl div{display:flex;gap:10px;align-items:center;font-size:14px}.tl i{width:12px;height:12px;border-radius:50%;background:var(--card2);border:2px solid var(--line);flex:none}.tl .d i{background:var(--or);border-color:var(--or)}.tl .d{color:var(--fg)}.tl div{color:var(--muted)}
+.codebig{font-size:34px;font-weight:600;letter-spacing:.22em;text-align:center;color:var(--or);margin:4px 0}
+.hero.ph .heroNav{z-index:3}
+</style>
+
+</head>
+<body>
+<div class="phone" id="phone">
+  <div class="off" id="offBar" hidden>You are offline. Reconnect to see the latest.</div>
+  <div class="screen" id="screen"></div>
+  <nav class="nav" id="nav" hidden></nav>
+  <div class="layer" id="layer" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+  <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Photo"></div>
+  <div class="toast" id="toast" hidden></div>
+  <input type="file" id="fileIn" accept="image/*" multiple hidden>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+/* Supabase connection. The publishable key is safe to expose; Row Level Security protects the data. */
+const SUPABASE_URL='https://ndzjhphucfqkpccrbpwq.supabase.co';
+const SUPABASE_KEY='sb_publishable_z1bChHsD8xP4ZzCea_NfEA_158KRG5v';
+let sb=null;try{sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY)}catch(e){console.warn('Supabase not loaded',e)}
+</script>
+<script>
+/* ===== GearLink: constants ===== */
+const REG=['Kampala','Entebbe','Jinja','Mbarara','Gulu','Mbale','Fort Portal','Arua','Masaka','Lira','Soroti','Hoima','Kabale','Kasese','Moroto'];
+const HUB={Kampala:[32.58,.35],Entebbe:[32.46,.06],Jinja:[33.20,.43],Mbarara:[30.65,-.61],Gulu:[32.30,2.77],Mbale:[34.17,1.08],'Fort Portal':[30.27,.67],Arua:[30.91,3.02],Masaka:[31.73,-.33],Lira:[32.90,2.25],Soroti:[33.61,1.71],Hoima:[31.35,1.43],Kabale:[29.99,-1.25],Kasese:[30.08,.18],Moroto:[34.67,2.53]};
+const OUT=[[30.72,3.5],[31.2,3.78],[31.8,3.8],[32.1,3.55],[32.2,3.6],[32.9,3.88],[33.55,3.78],[33.98,4.22],[34.4,4.4],[34.47,3.8],[34.2,3.5],[34,3],[33.95,2.5],[34.05,1.9],[34.45,1.45],[34.8,1.3],[34.98,1.1],[34.6,.55],[34.1,.4],[33.9,.12],[33.9,-1],[31.8,-1],[30.8,-1.05],[30.47,-1.06],[30.1,-1.15],[29.93,-1.3],[29.58,-1.39],[29.65,-1.1],[29.72,-.9],[29.63,-.45],[29.73,-.12],[29.88,.15],[30.05,.35],[30.15,.6],[30.5,.95],[30.6,1.25],[30.75,1.55],[31,1.95],[30.95,2.3],[30.75,2.5],[30.72,2.9]];
+const LAKE=[[31.82,-.38],[32.2,-.12],[32.45,.08],[32.8,.12],[33.15,.28],[33.4,.22],[33.9,.12],[33.9,-1],[31.8,-1],[31.78,-.7]];
+const CATS=['Cameras','Lenses','Lighting','Audio','Drones','Support','Accessories'];
+const ROLES=['Videographer','Photographer','DP','Drone Pilot','Sound Recordist','Gaffer','Editor','Colorist','Grip','Live-stream crew'];
+const CODES=[['+256','Uganda'],['+254','Kenya'],['+255','Tanzania'],['+250','Rwanda'],['+211','South Sudan'],['+243','DR Congo'],['+257','Burundi'],['+251','Ethiopia'],['+44','UK'],['+1','US / Canada'],['+971','UAE'],['+91','India']];
+const REL=['Parent','Spouse / partner','Brother / sister','Child','Relative','Friend'];
+const DBK='gearlink-db-v4',SESK='gearlink-session-v4';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const P={home:'M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10',users:'M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8M22 21v-2a4 4 0 00-3-3.9M16 3.1a4 4 0 010 7.8',plus:'M12 5v14M5 12h14',box:'M21 8l-9-5-9 5v8l9 5 9-5V8zM3 8l9 5 9-5M12 13v8',user:'M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 11a4 4 0 100-8 4 4 0 000 8',search:'M11 19a8 8 0 100-16 8 8 0 000 16M21 21l-4.3-4.3',back:'M15 18l-6-6 6-6',chat:'M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z',phone:'M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2',lock:'M5 11h14v10H5zM8 11V7a4 4 0 118 0v4',shield:'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10zM9 12l2 2 4-4',map:'M1 6v16l7-4 8 4 7-4V2l-7 4-8-4zM8 2v16M16 6v16',camera:'M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2zM12 17a4 4 0 100-8 4 4 0 000 8',check:'M20 6L9 17l-5-5',star:'M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.3-6.2 3.3L7 14.2 2 9.3l6.9-1z',warn:'M12 9v4M12 17h.01M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z',chev:'M9 6l6 6-6 6',down:'M6 9l6 6 6-6',x:'M18 6L6 18M6 6l12 12',pin:'M12 22s7-6.5 7-12a7 7 0 10-14 0c0 5.5 7 12 7 12zM12 12a2.5 2.5 0 100-5 2.5 2.5 0 000 5',list:'M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01',edit:'M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z',help:'M9.1 9a3 3 0 015.8 1c0 2-3 3-3 3M12 17h.01M12 22a10 10 0 100-20 10 10 0 000 20',qr:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v1',send:'M22 2L11 13M22 2l-7 20-4-9-9-4z'};
+const ic=n=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${P[n]}"/></svg>`;
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const parse=s=>new Date(s+'T00:00:00');
+const today=()=>iso(new Date());
+const addDays=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return iso(d)};
+const fmtD=s=>parse(s).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
+const fmtT=t=>new Date(t).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+const M=n=>'UGX '+Math.round(n).toLocaleString('en-US');
+let LID=0;
+function logoMark(h,body,link){body=body||'#F4F1EC';link=link||'#E8772E';const i='lg'+(++LID),T='translate(122 96) rotate(-45) scale(1.1)';
+ const A='<rect x="-26" y="-13" width="52" height="26" rx="13"',B='<rect x="5" y="-26" width="26" height="52" rx="13"';
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 174 148" height="${h}" role="img" aria-label="GearLink logo" style="display:block;flex:none"><defs><mask id="${i}m" maskUnits="userSpaceOnUse" x="0" y="0" width="174" height="148"><rect width="174" height="148" fill="#fff"/><circle cx="50" cy="82" r="28" fill="#000"/><circle cx="24" cy="54" r="4.5" fill="#000"/><g transform="${T}" fill="#000" stroke="#000" stroke-width="19">${A}/>${B}/></g></mask><mask id="${i}a" maskUnits="userSpaceOnUse" x="-40" y="-40" width="80" height="80"><rect x="-40" y="-40" width="80" height="80" fill="#fff"/><rect x="-0.5" y="6" width="11" height="14" fill="#000"/></mask><mask id="${i}b" maskUnits="userSpaceOnUse" x="-40" y="-40" width="80" height="80"><rect x="-40" y="-40" width="80" height="80" fill="#fff"/><rect x="-1" y="-19.5" width="12" height="13" fill="#000"/></mask></defs><g mask="url(#${i}m)"><rect x="6" y="36" width="118" height="86" rx="18" fill="${body}"/><rect x="40" y="19" width="46" height="26" rx="8" fill="${body}"/></g><circle cx="50" cy="82" r="18" fill="none" stroke="${body}" stroke-width="5"/><circle cx="50" cy="82" r="5" fill="${link}"/><g transform="${T}" fill="none" stroke="${link}" stroke-width="8"><g mask="url(#${i}a)">${A}/></g><g mask="url(#${i}b)">${B}/></g></g></svg>`}
+
+/* ===== Shared database (mirrors the tables to create in Supabase) ===== */
+let DB;
+function loadDB(){let d=null;try{d=JSON.parse(localStorage.getItem(DBK))}catch(e){}DB=d||{};['users','listings','bookings','threads'].forEach(k=>DB[k]=DB[k]||{});DB.vouches=DB.vouches||[];DB.reviews=DB.reviews||[];DB.reports=DB.reports||[];DB.seq=Object.assign({u:0,l:0,b:0,t:0},DB.seq||{})}
+function saveDB(){try{localStorage.setItem(DBK,JSON.stringify(DB));return true}catch(e){toast('Storage is full on this device. Remove a photo and try again.');return false}}
+const nid=k=>++DB.seq[k];
+const usr=id=>DB.users[id],lst=id=>DB.listings[id],bkg=id=>DB.bookings[id];
+const me=()=>DB.users[S.me];
+const S={route:'splash',mode:'rent',param:null,stack:[],me:null,region:'All Uganda',cat:'All',role:'All',q:'',act:'rent',draft:null,req:null,target:'',hideBanner:false,auth:{stage:'email',email:'',fails:0,until:0},gps:null,cam:null};
+
+/* ===== Profile completeness ===== */
+const miss=u=>{const m=[];if(!u.name)m.push('Full name');if(!u.phone)m.push('Phone number');if(!u.photo)m.push('Profile photo');if(!u.ninMask)m.push('National ID number');if(!u.idPhoto)m.push('ID photo');if(!u.kin||!u.kin.name||!u.kin.phone)m.push('Next of kin');return m};
+const full=u=>!!u&&!miss(u).length;
+const NIN=/^C[MF][0-9A-Z]{12}$/;
+const EMAIL=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+function normPhone(code,raw){let d=String(raw||'').replace(/[^\d]/g,'');const c=code.replace('+','');if(d.startsWith(c)&&d.length>c.length+6)d=d.slice(c.length);d=d.replace(/^0+/,'');
+ if(code==='+256'){if(!/^[37]\d{8}$/.test(d))return null}else if(d.length<6||d.length>12)return null;return code+d}
+const showPhone=p=>{if(!p)return '';if(p.startsWith('+256')&&p.length===13)return `+256 ${p.slice(4,7)} ${p.slice(7,10)} ${p.slice(10)}`;return p};
+async function hashPw(em,salt,p){const t=salt+':'+em+':'+p;try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){let h=5381;for(const c of t)h=((h<<5)+h+c.charCodeAt(0))>>>0;return 'f'+h}}
+const newSalt=()=>Array.from(crypto.getRandomValues(new Uint8Array(8))).map(x=>x.toString(16).padStart(2,'0')).join('');
+const userByEmail=e=>Object.values(DB.users).find(u=>u.email===e);
+
+/* ===== Ratings, availability, bookings ===== */
+function ratingOf(uid){const r=DB.reviews.filter(x=>x.to===uid);return{n:r.length,avg:r.length?r.reduce((a,x)=>a+x.stars,0)/r.length:0}}
+const vouchesOf=uid=>DB.vouches.filter(v=>v.to===uid).length;
+const doneWith=(a,b)=>Object.values(DB.bookings).some(x=>x.status==='returned'&&((x.renter===a&&x.owner===b)||(x.renter===b&&x.owner===a)));
+const linked=(a,b)=>Object.values(DB.bookings).some(x=>['accepted','handed','returned'].includes(x.status)&&((x.renter===a&&x.owner===b)||(x.renter===b&&x.owner===a)));
+const bEnd=b=>b.status==='handed'&&b.end<today()?today():b.end;
+function busyNow(l){const t=today();return Object.values(DB.bookings).find(b=>b.listing===l.id&&(b.status==='handed'||(b.status==='accepted'&&b.start<=t&&t<=b.end)))||null}
+function clash(l,start,days){const end=addDays(start,days-1);return Object.values(DB.bookings).find(b=>b.listing===l.id&&['accepted','handed'].includes(b.status)&&b.start<=end&&bEnd(b)>=start)||null}
+function bookedOn(l,d){return Object.values(DB.bookings).some(b=>b.listing===l.id&&['accepted','handed'].includes(b.status)&&b.start<=d&&bEnd(b)>=d)}
+function availTag(l){if(l.paused)return '<span class="tag">Paused by owner</span>';const b=busyNow(l);return b?'<span class="tag warn">Not available at the moment</span>':'<span class="tag ok">Available</span>'}
+const lcnt=uid=>Object.values(DB.listings).filter(l=>l.owner===uid).length;
+const statusLbl={requested:'Requested',accepted:'Accepted',handed:'With renter',returned:'Returned',declined:'Declined',cancelled:'Cancelled'};
+function say(tid,text,from){const t=DB.threads[tid];if(!t)return;t.msgs.push({from:from||0,text,t:Date.now()})}
+function threadFor(a,b,lid){let t=Object.values(DB.threads).find(x=>((x.a===a&&x.b===b)||(x.a===b&&x.b===a))&&(x.listing||0)===(lid||0));if(!t){const id=nid('t');t=DB.threads[id]={id,a,b,listing:lid||0,msgs:[],read:{}}}return t}
+const unreadOf=t=>{const r=(t.read||{})[S.me]||0;return t.msgs.slice(r).filter(m=>m.from!==S.me).length};
+const myThreads=()=>Object.values(DB.threads).filter(t=>t.a===S.me||t.b===S.me).sort((x,y)=>((y.msgs.slice(-1)[0]||{}).t||0)-((x.msgs.slice(-1)[0]||{}).t||0));
+const unreadAll=()=>myThreads().reduce((n,t)=>n+unreadOf(t),0);
+const pendingReq=()=>Object.values(DB.bookings).filter(b=>b.owner===S.me&&b.status==='requested').length;
+const BAD=/(\+?\d[\d\s\-().]{7,}\d)|whats?\s?app|telegram|signal app|call me|text me|dm me|send (me )?money|pay (me )?(outside|direct|first|before)|mobile money me|momo me/i;
+
+/* ===== Photos: resize, bake a small GearLink logo into the bottom-right ===== */
+let WMI;function wmImage(){return WMI||(WMI=new Promise(r=>{const s=logoMark(148).replace('height="148"','width="174" height="148"');const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s)}))}
+async function stamp(x,w,h){const i=await wmImage();if(!i)return;const tw=Math.max(56,Math.round(w*.15)),th=Math.round(tw*148/174),m=Math.round(w*.025);x.save();x.globalAlpha=.92;x.shadowColor='rgba(0,0,0,.6)';x.shadowBlur=Math.round(tw*.09);x.drawImage(i,w-tw-m,h-th-m,tw,th);x.restore()}
+function readPhoto(file,max,wm){return new Promise((res,rej)=>{const fr=new FileReader();fr.onerror=rej;fr.onload=()=>{const im=new Image();im.onerror=rej;im.onload=async()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);const x=c.getContext('2d');x.drawImage(im,0,0,c.width,c.height);if(wm)await stamp(x,c.width,c.height);res(c.toDataURL('image/jpeg',.74))};im.src=fr.result};fr.readAsDataURL(file)})}
+
+/* ===== UI plumbing ===== */
+const V={},A={};
+const TABS=['home','creatives','activity','me','mine','requests','inbox'];
+function toast(t){const e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>{e.hidden=true},2800)}
+function sheet(h){$('sheet').innerHTML='<div class="grab"></div>'+h;$('layer').hidden=false}
+function closeSheet(){stopCam();$('layer').hidden=true;$('sheet').innerHTML=''}
+function go(r,p){S.stack.push([S.route,S.param,$('screen').scrollTop]);S.route=r;S.param=p;render();$('screen').scrollTop=0}
+function back(){const x=S.stack.pop();if(x){S.route=x[0];S.param=x[1];render();$('screen').scrollTop=x[2]}else root('home')}
+function root(r,p){S.stack=[];S.route=r;S.param=p;render();$('screen').scrollTop=0}
+function render(){if(!S.me&&!['splash','auth'].includes(S.route))S.route='auth';const f=V[S.route];$('screen').innerHTML=f?f(S.param):'';renderNav();if(S.route==='chat'){const s=$('screen');s.scrollTop=s.scrollHeight}}
+function renderNav(){const n=$('nav');n.hidden=!TABS.includes(S.route);if(n.hidden)return;const pr=pendingReq();
+ const b=(r,i,l,k)=>`<button class="nb ${S.route===r?'on':''}" data-a="tab" data-v="${r}" aria-label="${l}">${ic(i)}<span>${l}${k?` <i class="cnt2">${k}</i>`:''}</span></button>`,f=`<button class="fab" data-a="addMenu" aria-label="List something">${ic('plus')}</button>`;
+ n.innerHTML=S.mode==='lend'?b('mine','box','My listings')+b('requests','list','Requests',pr)+f+b('inbox','chat','Messages',unreadAll())+b('me','user','Profile'):b('home','home','Home')+b('creatives','users','Creatives')+f+b('activity','box','Bookings')+b('me','user','Profile')}
+const bar=(t,r)=>`<div class="bar"><button class="ibtn" data-a="back" aria-label="Back">${ic('back')}</button><b>${t}</b>${r||''}</div>`;
+const avatar=(u,s)=>{s=s||44;return `<div class="avc" style="width:${s}px;height:${s}px;font-size:${Math.round(s*.4)}px;${u&&u.photo?`background-image:url('${u.photo}')`:''}">${u&&u.photo?'':esc((u&&u.name||'?').trim().charAt(0).toUpperCase())}</div>`};
+const person=(id,extra)=>{const u=usr(id);if(!u)return '';return `<button class="pe" data-a="person" data-v="${id}">${avatar(u,34)}<span><b>${esc(u.name||'Member')}</b>${extra?`<span class="muted tiny" style="display:block">${extra}</span>`:''}</span></button>`};
+const stars=r=>r.n?`${ic('star').replace('class="ic"','class="ic" style="width:14px;height:14px;color:var(--or);fill:var(--or)"')} ${r.avg.toFixed(1)} <span class="muted">(${r.n})</span>`:'<span class="muted">No reviews yet</span>';
+const PROTECT_SHORT='Rent, pay and hand over inside GearLink and you are protected. If you move to WhatsApp, calls or outside payments, GearLink can\'t follow up or help.';
+const protect=(c)=>`<div class="protect ${c||''}">${ic('shield')}<div><b>You are protected on GearLink.</b> ${PROTECT_SHORT}</div></div>`;
+
+/* ===== Splash + sign in ===== */
+V.splash=()=>`<div class="splash"><div class="art" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;background:radial-gradient(circle at 50% 42%,#2b1a10,#141414 68%)">${logoMark(150)}<div class="wm big">Gear<b>Link</b></div></div>
+<div class="pad"><p class="muted" style="text-align:center;margin-top:8px">Rent camera gear and hire creatives anywhere in Uganda. Every member is registered.</p>
+<div class="slide" id="slide"><button class="knob" id="knob" aria-label="Swipe right to get started">${ic('camera')}</button><span class="sl">Swipe to get started</span><span class="ch">${ic('chev')}${ic('chev')}</span></div></div></div>`;
+V.auth=()=>{const a=S.auth,head=`<div class="brandbar" style="padding-top:28px">${logoMark(34)}<span class="wm" style="font-size:26px">Gear<b>Link</b></span></div>`,err='<p class="small" id="aE" style="color:var(--bad);min-height:22px;margin-top:8px"></p>';let b;
+ if(a.stage==='email')b=`<h1 class="big" style="margin-top:26px">Sign in or create your account</h1><p class="muted" style="margin-bottom:16px">Everyone signs in with an email address and a passcode.</p><label class="l" for="aM">Email address</label><input class="inp" id="aM" type="email" inputmode="email" placeholder="you@example.com" autocomplete="email" autocapitalize="none">${err}<button class="btn" data-a="authEmail">Continue</button><p class="muted tiny" style="margin-top:14px;text-align:center">By continuing you agree to the GearLink terms and privacy policy.</p>`;
+ else if(a.stage==='pass')b=`<h1 class="big" style="margin-top:26px">Welcome back</h1><p class="muted">${esc(a.email)}</p><label class="l" for="aPw">Passcode</label><input class="inp" id="aPw" type="password" autocomplete="current-password">${err}<button class="btn" data-a="authLogin">Sign in</button><div class="row" style="margin-top:10px"><button class="btn sm g grow" data-a="forgot">Forgot passcode?</button><button class="btn sm g grow" data-a="authBack">Change email</button></div><button class="btn sm g" style="width:100%;margin-top:10px" data-a="toCreate">New here? Create account</button>`;
+ else if(a.stage==='forgot')b=`<h1 class="big" style="margin-top:26px">Reset your passcode</h1><p class="muted" style="margin-bottom:6px">${esc(a.email)}</p><p class="small muted">We will email you a link. Open it on this phone and choose a new passcode.</p>${err}<button class="btn" data-a="authReset">Email me the reset link</button><button class="btn sm g" style="width:100%;margin-top:10px" data-a="authBack">Back to sign in</button>`;
+ else if(a.stage==='newpw')b=`<h1 class="big" style="margin-top:26px">Choose a new passcode</h1><label class="l" for="aPw">New passcode (6 characters or more)</label><input class="inp" id="aPw" type="password" autocomplete="new-password">${err}<button class="btn" data-a="authSetNew">Save passcode</button>`;
+ else b=`<h1 class="big" style="margin-top:26px">Create your account</h1><p class="muted" style="margin-bottom:6px">${esc(a.email)}</p><label class="l" for="aN">Full name (as on your National ID)</label><input class="inp" id="aN" placeholder="Your name" autocomplete="name"><label class="l" for="aPw">Choose a passcode (6 characters or more)</label><input class="inp" id="aPw" type="password" autocomplete="new-password"><label class="l" for="aPw2">Repeat passcode</label><input class="inp" id="aPw2" type="password" autocomplete="new-password">${err}<button class="btn" data-a="authCreate">Create account</button><button class="btn sm g" style="width:100%;margin-top:10px" data-a="authBack">Change email</button>`;
+ return `<div class="pad">${head}${b}</div>`};
+
+/* ===== Full registration: phone with country code, National ID, next of kin ===== */
+V.reg=()=>{const u=me(),k=u.kin||{},pc=u.phone?(CODES.map(c=>c[0]).sort((a,b)=>b.length-a.length).find(c=>u.phone.startsWith(c))||'+256'):'+256',pn=u.phone?u.phone.slice(pc.length):'',kc=k.phone?(CODES.map(c=>c[0]).sort((a,b)=>b.length-a.length).find(c=>k.phone.startsWith(c))||'+256'):'+256',kn=k.phone?k.phone.slice(kc.length):'';
+ const sel=(id,v)=>`<select class="inp" id="${id}">${CODES.map(c=>`<option value="${c[0]}" ${c[0]===v?'selected':''}>${c[0]}</option>`).join('')}</select>`;
+ const m=miss(u);
+ return bar('Registration')+`<div class="pad"><p class="muted small" style="margin:0 0 10px">${m.length?`Still needed: ${m.join(', ')}. You can browse now, but you must be fully registered to message lenders, book gear or list anything.`:'You are fully registered.'}</p>
+ <div class="panel"><h3>1. About you</h3><div class="row" style="margin-bottom:6px">${avatar(u,64)}<button class="btn sm g" data-a="photo" data-v="avatar">${ic('camera')} ${u.photo?'Change photo':'Add profile photo'}</button></div>
+ <label class="l" for="rN">Full name</label><input class="inp" id="rN" value="${esc(u.name)}" autocomplete="name">
+ <label class="l" for="rPc">Phone number (country code, then number)</label><div class="phs">${sel('rPc',pc)}<input class="inp" id="rP" inputmode="tel" placeholder="7XX XXX XXX" value="${esc(pn)}"></div>
+ <p class="muted tiny" style="margin-top:4px">Uganda numbers: +256 then 9 digits, for example +256 772 123 456. Other countries are accepted too.</p>
+ <label class="l" for="rR">Home region</label><select class="inp" id="rR">${REG.map(r=>`<option ${u.region===r?'selected':''}>${r}</option>`).join('')}</select></div>
+ <div class="panel"><h3>2. National ID</h3><p class="muted small" style="margin-bottom:6px">Lenders and renters meet in person, so everyone shows a real ID. Your ID number is never shown to other members.</p>
+ <label class="l" for="rNin">National ID number (NIN, 14 characters)</label><input class="inp" id="rNin" autocapitalize="characters" maxlength="14" placeholder="CM00000000000X" value="${u.ninMask?'':''}">${u.ninMask?`<p class="muted tiny" style="margin-top:4px">On file: ${esc(u.ninMask)}. Type it again only to change it.</p>`:''}
+ <label class="l" for="rIdn">Name exactly as printed on the ID</label><input class="inp" id="rIdn" value="${esc(u.idName||'')}">
+ <div class="row" style="margin-top:10px">${u.idPhoto?`<img src="${u.idPhoto}" alt="ID" style="width:84px;height:56px;object-fit:cover;border-radius:8px">`:''}<button class="btn sm g" data-a="photo" data-v="id">${ic('camera')} ${u.idPhoto?'Retake ID photo':'Add photo of your ID'}</button></div></div>
+ <div class="panel"><h3>3. Next of kin</h3><p class="muted small" style="margin-bottom:6px">Someone we can reach if there is an emergency or a dispute. They are only contacted by GearLink.</p>
+ <label class="l" for="rKn">Full name</label><input class="inp" id="rKn" value="${esc(k.name||'')}"><label class="l" for="rKr">Relationship</label><select class="inp" id="rKr">${REL.map(r=>`<option ${k.rel===r?'selected':''}>${r}</option>`).join('')}</select>
+ <label class="l" for="rKp">Phone</label><div class="phs">${sel('rKc',kc)}<input class="inp" id="rKp" inputmode="tel" placeholder="7XX XXX XXX" value="${esc(kn)}"></div></div>
+ <p class="small" id="rE" style="color:var(--bad);min-height:20px"></p><button class="btn" data-a="saveReg">Save registration</button></div>`};
+
+/* ===== Home: gear ===== */
+function card(l){const p=l.photos[0];return `<article class="gc" role="button" tabindex="0" data-a="open" data-v="${l.id}"><div class="gt ${p?'ph':''}" ${p?`style="background-image:url('${p}')"`:''}>${p?'':ic(l.kind==='creative'?'user':'camera')}</div><div class="gb"><h3>${esc(l.title)}</h3><p class="muted small">${l.place?esc(l.place)+', ':''}${esc(l.region)}</p><div class="tags">${availTag(l)}<span class="tag">${esc(l.kind==='creative'?l.role:l.cat)}</span>${l.owner===S.me?'<span class="tag or">Yours</span>':''}</div><p class="price">${M(l.price)} <span class="muted small" style="font-weight:300">/ day</span></p></div></article>`}
+function pick(kind){const q=S.q.trim().toLowerCase();return Object.values(DB.listings).filter(l=>l.kind===kind&&(S.region==='All Uganda'||l.region===S.region)&&(kind==='gear'?(S.cat==='All'||l.cat===S.cat):(S.role==='All'||l.role===S.role))&&(!q||(l.title+' '+l.desc+' '+(l.role||'')+' '+(l.place||'')).toLowerCase().includes(q))).sort((a,b)=>b.id-a.id)}
+function listHtml(kind){const l=pick(kind);if(l.length)return l.map(card).join('');
+ const none=Object.values(DB.listings).filter(x=>x.kind===kind).length===0;
+ return `<div class="panel" style="text-align:center"><h3>${none?(kind==='gear'?'No gear listed yet':'No creatives listed yet'):'Nothing matches'}</h3><p class="muted small">${none?(kind==='gear'?'Be the first lender in your region. Listing takes two minutes.':'Be the first creative to offer a service. Listing takes two minutes.'):'Try another region or clear the search.'}</p>${none?`<button class="btn sm" style="margin:10px auto 0" data-a="newListing" data-v="${kind}">${kind==='gear'?'List your gear':'Offer your service'}</button>`:''}</div>`}
+const modeSw=()=>`<div class="pad"><div class="brandbar">${logoMark(28)}<span class="wm">Gear<b>Link</b></span></div><div class="mode" role="group" aria-label="Mode"><button class="${S.mode==='rent'?'on':''}" data-a="mode" data-v="rent">Renting</button><button class="${S.mode==='lend'?'on':''}" data-a="mode" data-v="lend">Lending</button></div></div>`;
+function head(){const u=me(),un=unreadAll();return modeSw()+`<div class="pad"><div class="hdr"><button class="ibtn" data-a="tab" data-v="me" aria-label="Profile" style="padding:0;overflow:hidden;color:var(--or)">${u.photo?avatar(u,44):ic('user')}</button><div class="who"><b>Hi ${esc((u.name||'there').split(' ')[0])},</b><button class="loc" data-a="regionSheet" aria-label="Choose location, now ${esc(S.region)}">${esc(S.region)} ${ic('down')}</button></div><button class="ibtn" data-a="inbox" aria-label="Messages">${ic('chat')}${un?'<i class="dot"></i>':''}</button></div></div>`}
+function banner(){if(S.hideBanner)return '';const u=me(),m=miss(u);return (m.length?`<div class="note warn">Finish registration to message lenders, book gear or list yours. Missing: ${m.join(', ')}.<button class="btn sm" data-a="go" data-v="reg">Complete registration</button></div>`:'')+`<div class="protect">${ic('shield')}<div><b>You are protected on GearLink.</b> Keep chats, bookings and handovers inside the app. If you go to WhatsApp, calls or outside payments, GearLink can't follow up or help.</div><button class="x" data-a="hideBanner" aria-label="Dismiss">${ic('x')}</button></div>`}
+const seg=w=>`<div class="segs"><button class="seg ${w==='home'?'on':''}" data-a="tab" data-v="home">${ic('camera')}<b>Rent gear</b><span>Cameras, lenses, lights, drones</span></button><button class="seg ${w==='creatives'?'on':''}" data-a="tab" data-v="creatives">${ic('users')}<b>Hire a creative</b><span>Videographers, pilots, editors</span></button></div>`;
+const tiles=`<div class="quick"><button data-a="map">${ic('map')}Uganda map</button><button data-a="gmap" data-v="me">${ic('pin')}Near me</button><button data-a="protectInfo">${ic('shield')}Protected</button><button data-a="go" data-v="faq">${ic('help')}FAQ</button></div>`;
+V.home=()=>head()+`<div class="pad"><h1 class="big">What do you need<br>for your shoot?</h1>${seg('home')}<label class="search">${ic('search')}<input id="q" placeholder="Search gear" value="${esc(S.q)}" aria-label="Search gear"></label>${tiles}${banner()}
+<div class="chips" role="group" aria-label="Category">${['All'].concat(CATS).map(c=>`<button class="chip ${S.cat===c?'on':''}" data-a="setCat" data-v="${c}">${c}</button>`).join('')}</div>
+<div class="sec"><h2>Gear near you</h2></div><div id="list">${listHtml('gear')}</div></div>`;
+V.creatives=()=>head()+`<div class="pad"><h1 class="big">What do you need<br>for your shoot?</h1>${seg('creatives')}<label class="search">${ic('search')}<input id="q" placeholder="Search creatives and services" value="${esc(S.q)}" aria-label="Search creatives"></label>${tiles}${banner()}
+<div class="chips" role="group" aria-label="Role">${['All'].concat(ROLES).map(c=>`<button class="chip ${S.role===c?'on':''}" data-a="setRole" data-v="${c}">${c}</button>`).join('')}</div>
+<div class="sec"><h2>Creative services</h2></div><div id="list">${listHtml('creative')}</div></div>`;
+V.mine=()=>{const ls=Object.values(DB.listings).filter(l=>l.owner===S.me),g=ls.filter(l=>l.kind==='gear'),c=ls.filter(l=>l.kind==='creative');
+ return modeSw()+`<div class="pad"><div class="hdr"><h1 style="font-size:30px;font-weight:400" class="grow">My listings</h1></div><p class="muted small" style="margin:6px 0 12px">Renters see the photos and details you add here. Only you can add or remove photos.</p>
+ <div class="panel"><h3>Equipment (${g.length})</h3>${g.length?g.map(rowL).join(''):'<p class="muted small">Nothing listed yet.</p>'}<button class="btn sm" style="margin-top:10px" data-a="newListing" data-v="gear">${ic('plus')} List equipment</button></div>
+ <div class="panel"><h3>My creative services (${c.length})</h3>${c.length?c.map(rowL).join(''):'<p class="muted small">No services offered yet.</p>'}<button class="btn sm" style="margin-top:10px" data-a="newListing" data-v="creative">${ic('plus')} Offer a service</button></div>${protect()}</div>`};
+V.requests=()=>{const all=Object.values(DB.bookings).filter(b=>b.owner===S.me).sort((x,y)=>y.id-x.id);
+ return modeSw()+`<div class="pad"><div class="hdr"><h1 style="font-size:30px;font-weight:400">Requests</h1></div><div style="margin-top:12px">${all.length?all.map(bCard).join(''):`<div class="panel" style="text-align:center"><h3>No requests yet</h3><p class="muted small">When someone requests your gear or service it appears here.</p></div>`}</div></div>`};
+/* ===== Uganda map ===== */
+V.map=()=>{const K=50,X=lng=>((lng-29.4)*K).toFixed(1),Y=lat=>((4.55-lat)*K).toFixed(1),path=a=>a.map((p,i)=>(i?'L':'M')+X(p[0])+' '+Y(p[1])).join('')+'Z';
+ const cnt={};Object.values(DB.listings).forEach(l=>{cnt[l.region]=(cnt[l.region]||0)+1});
+ let dots=REG.map(r=>{const h=HUB[r],n=cnt[r]||0;return `<g data-a="mapPick" data-v="${r}" style="cursor:pointer" role="button" aria-label="${r}, ${n} listings"><circle cx="${X(h[0])}" cy="${Y(h[1])}" r="${n?9+Math.min(n,9):6}" fill="${n?'#E8772E':'#5a5a5a'}" opacity=".95"/>${n?`<text x="${X(h[0])}" y="${(+Y(h[1])+4).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="600" fill="#1B0E04">${n}</text>`:''}<text x="${(+X(h[0])+(n?13:9)+Math.min(n,9)*0).toFixed(1)}" y="${(+Y(h[1])+4).toFixed(1)}" font-size="10" fill="#F4F1EC">${r}</text></g>`}).join('');
+ const g=S.gps?`<circle cx="${X(S.gps[1])}" cy="${Y(S.gps[0])}" r="6" fill="#5CD08F" stroke="#fff" stroke-width="2"/>`:'';
+ const lk=(x,y,t)=>`<text x="${x}" y="${y}" font-size="9" fill="#6f8aa3" font-style="italic">${t}</text>`;
+ return bar('Uganda map')+`<div class="pad"><p class="muted small" style="margin:0 0 10px">Orange dots show where gear and creatives are listed. Tap a town to see what is there.</p><div class="mapbox"><svg viewBox="0 0 300 310" role="img" aria-label="Map of Uganda with listing counts per town"><path d="${path(OUT)}" fill="#262626" stroke="#E8772E" stroke-width="1.5" stroke-linejoin="round"/><path d="${path(LAKE)}" fill="#1f3040" stroke="#2f4b63" stroke-width="1"/>${lk(188,214,'Lake Victoria')}${dots}${g}</svg></div>
+ <p class="muted tiny" style="margin-top:8px">Simplified outline for finding your way around, not for navigation. Open exact pickup spots from each listing.</p>
+ <button class="btn g" style="margin-top:10px" data-a="locate">${ic('pin')} Show my location</button></div>`};
+
+/* ===== Listing detail ===== */
+const BIG=(n,s)=>ic(n).replace('class="ic"',`class="ic" style="width:${s}px;height:${s}px"`);
+const mapsUrl=l=>'https://www.google.com/maps/search/?api=1&query='+(l.lat!=null?l.lat+','+l.lng:encodeURIComponent([l.place,l.region,'Uganda'].filter(Boolean).join(', ')));
+V.item=id=>{const l=lst(id);if(!l)return bar('Listing')+'<div class="pad"><p class="muted">This listing is no longer available.</p></div>';
+ const mine=l.owner===S.me,c=l.kind==='creative',busy=busyNow(l),r=ratingOf(l.owner);
+ const hero=`<div class="hero ph" style="height:260px;border-radius:0 0 28px 28px;background:#1b1b1b">${l.photos.length?`<div class="gal">${l.photos.map((p,i)=>`<img src="${p}" alt="${esc(l.title)}, photo ${i+1} of ${l.photos.length}" data-a="lb" data-v="${l.id}:${i}">`).join('')}</div><span class="gcnt">${l.photos.length} ${l.photos.length===1?'photo':'photos'} · tap to view</span>`:`<div style="position:absolute;inset:0;display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center;color:rgba(232,119,46,.55)">${BIG(c?'user':'camera',84)}<span class="small muted">${mine?'Add photos so renters can see it':'The owner has not added photos yet'}</span></div>`}<div class="heroNav"><button class="ibtn" data-a="back" aria-label="Back" style="background:rgba(0,0,0,.55)">${ic('back')}</button></div>${mine?`<button class="btn sm camBtn" data-a="photo" data-v="l:${l.id}">${ic('camera')} Add photos</button>`:''}</div>`;
+ const days=[];for(let i=0;i<14;i++){const d=addDays(today(),i);days.push(`<div class="day ${bookedOn(l,d)?'bk':''}"><span>${parse(d).toLocaleDateString('en-GB',{weekday:'short'})}</span><b>${parse(d).getDate()}</b></div>`)}
+ const st=l.paused?`<div class="note">Paused by the owner. It cannot be booked right now.</div>`:busy?`<div class="note warn"><b>Not available at the moment.</b> ${c?'Booked':'With a renter'} until ${fmtD(bEnd(busy))}. You can still request later dates.</div>`:'<div class="note ok"><b>Available now.</b> Pick your dates and send a request.</div>';
+ return hero+`<div class="pad"><div class="row" style="margin-top:14px;align-items:flex-start"><div class="grow"><h1 style="font-size:24px;font-weight:400;line-height:1.15">${esc(l.title)}</h1><div class="tags" style="margin-top:6px">${availTag(l)}<span class="tag">${esc(c?l.role:l.cat)}</span><span class="tag">${c?'Creative':'Equipment'}</span></div></div><div style="text-align:right"><div class="price" style="font-size:20px">${M(l.price)}</div><span class="muted small">per day</span></div></div>
+ <div class="panel" style="margin-top:14px"><div class="row">${person(l.owner,stars(r))}<span class="grow"></span>${mine?'':`<span class="tag ok badge">${ic('check').replace('class="ic"','class="ic" style="width:12px;height:12px"')} ID on file</span>`}</div></div>
+ ${st}<div class="panel"><h3>Next 14 days</h3><div class="days">${days.join('')}</div><p class="muted tiny">Struck-through days are already booked.</p></div>
+ <div class="panel"><h3>${c?'Where to find them':'Pickup location'}</h3><div class="row">${ic('pin')}<div class="grow"><b style="font-weight:500">${esc(l.place||'Location not given')}</b><br><span class="muted small">${esc(l.region)}, Uganda</span></div><button class="btn sm" data-a="gmap" data-v="l:${l.id}">Live map</button></div></div>
+ ${l.desc?`<div class="panel"><h3>${c?'Services and kit they bring':'What is included'}</h3><p class="small" style="white-space:pre-wrap">${esc(l.desc)}</p></div>`:''}
+ <div class="panel"><div class="kv"><span>Price per day</span><span>${M(l.price)}</span></div>${c?'':`<div class="kv"><span>Deposit (agreed at handover)</span><span>${l.dep?M(l.dep):'None'}</span></div><div class="kv"><span>Serial number</span><span>${mine?esc(l.serial||'Not added'):(l.serial?'On file':'Not added')}</span></div>`}</div>
+ ${protect()}</div>
+ <div class="sticky">${mine?`<button class="btn g grow" data-a="editListing" data-v="${l.id}">${ic('edit')} Edit</button><button class="btn grow" data-a="togglePause" data-v="${l.id}">${l.paused?'Resume listing':'Pause listing'}</button>`:`<button class="btn g grow" data-a="msgItem" data-v="${l.id}">${ic('chat')} Message</button><button class="btn grow" data-a="reqOpen" data-v="${l.id}" ${l.paused?'disabled':''}>Request booking</button>`}</div>`};
+function reqSheet(){const q=S.req,l=lst(q.id),c=l.kind==='creative',tot=l.price*q.days,cl=clash(l,q.start,q.days);
+ sheet(`<h2>${c?'Request this creative':'Request this gear'}</h2><p class="muted small" style="margin-bottom:8px">${esc(l.title)}</p><label class="l" for="rqD" style="margin-top:0">Start date</label><input class="inp" type="date" id="rqD" min="${today()}" value="${q.start}"><label class="l">Number of days</label><div class="stepper"><button data-a="rqDays" data-v="-1" aria-label="Fewer days">-</button><b>${q.days}</b><button data-a="rqDays" data-v="1" aria-label="More days">+</button><span class="muted small">${fmtD(q.start)} to ${fmtD(addDays(q.start,q.days-1))}</span></div>
+ <label class="l" for="rqN">Message to ${c?'the creative':'the lender'} (what you will shoot, pickup time)</label><textarea class="inp" id="rqN" rows="2" maxlength="300">${esc(q.note)}</textarea>
+ ${cl?`<div class="note bad" style="margin-top:10px">Already booked until ${fmtD(bEnd(cl))}. Choose later dates.</div>`:''}
+ <div class="panel" style="margin:12px 0 8px"><div class="kv"><span>${M(l.price)} x ${q.days} ${q.days>1?'days':'day'}</span><span>${M(tot)}</span></div>${c?'':`<div class="kv"><span>Deposit (agreed at handover)</span><span>${l.dep?M(l.dep):'None'}</span></div>`}<div class="kv t"><span>Total rental</span><span>${M(tot)}</span></div></div>
+ <p class="muted tiny" style="margin-bottom:8px">Nothing is charged by sending a request. Pay only at the handover, after the code is scanned, and never send money in advance.</p><button class="btn" data-a="rqSend" ${cl?'disabled':''}>Send request</button>`)}
+
+/* ===== Create / edit a listing ===== */
+const newDraft=(kind,l)=>l?{id:l.id,kind:l.kind,title:l.title,cat:l.cat||'Cameras',role:l.role||'Videographer',region:l.region,place:l.place||'',lat:l.lat==null?null:l.lat,lng:l.lng==null?null:l.lng,price:l.price,dep:l.dep||'',serial:l.serial||'',desc:l.desc||'',photos:l.photos.slice()}:{id:0,kind,title:'',cat:'Cameras',role:'Videographer',region:me().region||'Kampala',place:'',lat:null,lng:null,price:'',dep:'',serial:'',desc:'',photos:[]};
+function readForm(){const d=S.draft;if(!d||!$('fT'))return;const v=i=>$(i)?$(i).value:'';d.title=v('fT').trim();d.region=v('fR')||d.region;d.place=v('fPl').trim();d.price=v('fP');d.desc=v('fD');if(d.kind==='creative')d.role=v('fC')||d.role;else{d.cat=v('fC')||d.cat;d.dep=v('fDp');d.serial=v('fS').trim()}}
+V.form=()=>{const d=S.draft,c=d.kind==='creative',o=a=>a.map(x=>`<option ${x===(c?d.role:d.cat)?'selected':''}>${x}</option>`).join('');
+ return bar(d.id?'Edit listing':(c?'Offer a service':'List your gear'))+`<div class="pad"><div class="panel"><label class="l" for="fT" style="margin-top:0">${c?'Service title':'Gear name'}</label><input class="inp" id="fT" maxlength="70" placeholder="${c?'Wedding videography, full day':'Sony FX3 cinema camera'}" value="${esc(d.title)}">
+ <label class="l" for="fC">${c?'Your role':'Category'}</label><select class="inp" id="fC">${o(c?ROLES:CATS)}</select>
+ <label class="l" for="fR">Region</label><select class="inp" id="fR">${REG.map(r=>`<option ${r===d.region?'selected':''}>${r}</option>`).join('')}</select>
+ <label class="l" for="fPl">${c?'Where you work from (area or landmark)':'Pickup spot (area or landmark)'}</label><input class="inp" id="fPl" maxlength="80" placeholder="Ntinda, near Capital Shoppers" value="${esc(d.place)}">
+ <div class="row" style="margin-top:8px"><button class="btn sm g" data-a="gps">${ic('pin')} ${d.lat!=null?'Update GPS pin':'Add GPS pin'}</button><span class="muted tiny grow" id="gpsMsg">${d.lat!=null?'Pin saved. Renters can open it in Maps.':'Optional. Helps people find the exact spot.'}</span></div>
+ <label class="l" for="fP">Price per day (UGX)</label><input class="inp" id="fP" type="number" inputmode="numeric" min="1000" placeholder="90000" value="${esc(d.price)}">
+ ${c?'':`<label class="l" for="fDp">Deposit (UGX, optional)</label><input class="inp" id="fDp" type="number" inputmode="numeric" min="0" placeholder="450000" value="${esc(d.dep)}"><label class="l" for="fS">Serial number (only you can see it)</label><input class="inp" id="fS" maxlength="40" placeholder="Printed on the body" value="${esc(d.serial)}">`}
+ <label class="l" for="fD">${c?'What you offer and the kit you bring':'What is included (body, battery, charger, bag...)'}</label><textarea class="inp" id="fD" rows="4" maxlength="600">${esc(d.desc)}</textarea></div>
+ <div class="panel"><h3>Photos <span class="muted small" style="font-weight:300">(${d.photos.length}/6, only you can add or remove)</span></h3><div class="thumbs2">${d.photos.map((p,i)=>`<div class="th"><img src="${p}" alt="Photo ${i+1}"><button data-a="dropPh" data-v="${i}" aria-label="Remove photo ${i+1}">${ic('x')}</button></div>`).join('')}${d.photos.length<6?`<button class="addph" data-a="photo" data-v="draft">${ic('camera')}Add</button>`:''}</div><p class="muted tiny" style="margin-top:8px">A small GearLink logo is added to the bottom-right of every photo.</p></div>
+ <p class="small" id="fE" style="color:var(--bad);min-height:20px"></p><button class="btn" data-a="saveListing">${d.id?'Save changes':'Publish listing'}</button>${d.id?`<button class="btn g" style="margin-top:10px" data-a="delAsk" data-v="${d.id}">Delete listing</button>`:''}</div>`};
+
+/* ===== Activity: rentals and requests ===== */
+function bCard(b){const l=lst(b.listing)||{title:b.title,photos:[]},isO=b.owner===S.me,o=isO?b.renter:b.owner;
+ return `<div class="bc" role="button" tabindex="0" data-a="bk" data-v="${b.id}"><div class="row"><h3 class="grow">${esc(l.title)}</h3><span class="tag ${b.status==='returned'?'ok':['declined','cancelled'].includes(b.status)?'bad':'or'}">${statusLbl[b.status]}</span></div><p class="muted small">${isO?'Renter':'Owner'}: ${esc((usr(o)||{}).name||'Member')} · ${fmtD(b.start)} to ${fmtD(b.end)}</p><div class="kv"><span>Rental</span><span>${M(b.price*b.days)}</span></div>${isO&&b.status==='requested'?'<p class="small" style="color:var(--or)">Waiting for your answer</p>':''}${isO&&b.status==='accepted'?'<p class="small" style="color:var(--or)">Ready for handover. Scan the renter code.</p>':''}</div>`}
+V.activity=()=>{const all=Object.values(DB.bookings).filter(b=>b.renter===S.me).sort((x,y)=>y.id-x.id);
+ return modeSw()+`<div class="pad"><div class="hdr"><h1 style="font-size:30px;font-weight:400">Bookings</h1></div><div style="margin-top:12px">${all.length?all.map(bCard).join(''):`<div class="panel" style="text-align:center"><h3>No bookings yet</h3><p class="muted small">Find gear or a creative and send a booking request.</p></div>`}</div></div>`};
+V.bk=id=>{const b=bkg(id);if(!b)return bar('Booking')+'<div class="pad"><p class="muted">Booking not found.</p></div>';const l=lst(b.listing)||{title:b.title,kind:'gear',photos:[]},isO=b.owner===S.me,c=l.kind==='creative',o=isO?b.renter:b.owner,ord=['requested','accepted','handed','returned'],ix=ord.indexOf(b.status),lab=['Requested','Accepted',c?'Job started':'Handed over',c?'Completed':'Returned'];
+ const tl=ord.map((s,i)=>`<div class="${i<=ix?'d':''}"><i></i>${lab[i]}</div>`).join('');
+ const rv=DB.reviews.some(x=>x.booking===b.id&&x.from===S.me);
+ let act='';
+ if(b.status==='requested')act=isO?`<div class="row"><button class="btn grow" data-a="bkAccept" data-v="${b.id}">Accept</button><button class="btn g grow" data-a="bkDecline" data-v="${b.id}">Decline</button></div>`:`<button class="btn g" data-a="bkCancel" data-v="${b.id}">Cancel request</button>`;
+ if(b.status==='accepted')act=isO?`<button class="btn" data-a="scan" data-v="${b.id}">${ic('qr')} Scan renter code to ${c?'start the job':'hand over'}</button><button class="btn g" style="margin-top:10px" data-a="bkCancel" data-v="${b.id}">Cancel booking</button>`:`<div class="panel" style="text-align:center"><h3>Your handover code</h3><p class="muted small">Show this to the ${c?'creative':'lender'} when you meet. They scan it to confirm the ${c?'job start':'handover'}.</p><div class="qr" id="qrBox" data-t="GL1:${b.id}:${b.code}"></div><div class="codebig">${b.code}</div></div><button class="btn g" data-a="bkCancel" data-v="${b.id}">Cancel booking</button>`;
+ if(b.status==='handed')act=isO?`<button class="btn" data-a="retAsk" data-v="${b.id}">${c?'Mark job completed':'Mark returned'}</button>`:`<div class="note ok">${c?'Job in progress.':'The gear is with you.'} It is due ${fmtD(b.end)}. The lender will mark it returned when it is back.</div>`;
+ if(b.status==='returned')act=rv?'<div class="note ok">Thanks, your review is saved.</div>':`<div class="panel"><h3>Rate ${esc((usr(o)||{}).name||'them')}</h3><div class="stars" role="group" aria-label="Rating">${[1,2,3,4,5].map(n=>`<button data-a="rate" data-v="${b.id}:${n}" aria-label="${n} stars">★</button>`).join('')}</div><p class="muted tiny" style="margin-top:6px">Tap a star. Then you can vouch for them from their profile.</p></div>`;
+ return bar('Booking')+`<div class="pad"><div class="panel"><h3>${esc(l.title)}</h3><div class="row">${person(o,isO?'Renter':'Owner')}</div><div class="kv" style="margin-top:8px"><span>Dates</span><span>${fmtD(b.start)} to ${fmtD(b.end)}</span></div><div class="kv"><span>Rental</span><span>${M(b.price*b.days)}</span></div>${b.dep?`<div class="kv"><span>Deposit (at handover)</span><span>${M(b.dep)}</span></div>`:''}${b.note?`<div class="kv"><span>Note</span><span style="text-align:right">${esc(b.note)}</span></div>`:''}</div>
+ ${['declined','cancelled'].includes(b.status)?`<div class="note bad">This booking was ${b.status}.</div>`:`<div class="panel"><h3>Progress</h3><div class="tl">${tl}</div></div>`}${act}
+ <div class="row" style="margin-top:10px"><button class="btn g grow sm" data-a="msgBk" data-v="${b.id}">${ic('chat')} Message</button><button class="btn g grow sm" data-a="reportBk" data-v="${b.id}">${ic('warn')} Report a problem</button></div>${protect()}</div>`};
+
+/* ===== Messages ===== */
+V.inbox=()=>{const t=myThreads();return bar('Messages')+`<div class="pad">${protect()}${t.length?t.map(x=>{const o=usr(x.a===S.me?x.b:x.a),l=lst(x.listing),m=x.msgs.slice(-1)[0],u=unreadOf(x);return `<div class="gc" role="button" tabindex="0" data-a="chat" data-v="${x.id}">${avatar(o,48)}<div class="gb"><div class="row"><h3 class="grow">${esc(o?o.name:'Member')}</h3>${u?'<i class="unread"></i>':''}</div><p class="muted small">${l?esc(l.title):'Direct message'}</p><p class="small" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${m?esc(m.text):'No messages yet'}</p></div></div>`}).join(''):`<div class="panel" style="text-align:center"><h3>No messages yet</h3><p class="muted small">Open any listing and tap Message to ask the owner a question.</p></div>`}</div>`};
+function quick(t){const l=lst(t.listing),owner=!!l&&l.owner===S.me;
+ if(owner)return['Yes, it is available.','Sorry, it is booked for those dates.','Please send a booking request in the app to hold it.',l&&l.place?'Pickup is at '+l.place+'.':'I will confirm the pickup spot.','Please bring your National ID to the handover.','Thanks, see you then!'];
+ return['Is it available?','What is included?','Can I see more photos?','Can I pick it up tomorrow?','Is the price negotiable?','Can I book for 3 days?']}
+V.chat=id=>{const t=DB.threads[id];if(!t)return bar('Chat')+'';const o=usr(t.a===S.me?t.b:t.a),l=lst(t.listing);t.read=t.read||{};t.read[S.me]=t.msgs.length;saveDB();
+ return `<div class="chat"><div class="bar"><button class="ibtn" data-a="back" aria-label="Back">${ic('back')}</button><div class="grow" style="text-align:center">${person(o.id,l?esc(l.title):'')}</div><span style="width:44px"></span></div><div class="pad"><div class="protect hard">${ic('shield')}<div><b>Stay protected.</b> Keep chat, payment and handover inside GearLink. If you use WhatsApp, calls or outside payments, GearLink can't follow up or help if something goes wrong.</div></div></div>
+ <div class="msgs">${t.msgs.length?'':`<p class="muted small" style="text-align:center;margin:20px 0">Say hello. Tap a quick reply below or type your own.</p>`}${t.msgs.map(m=>`<div class="msg ${m.from===0?'sys':m.from===S.me?'me':''}">${esc(m.text)}<small>${fmtT(m.t)}</small></div>`).join('')}</div>
+ <div class="cbox"><div class="qchips" role="group" aria-label="Quick replies">${quick(t).map(q=>`<button data-a="qr" data-v="${esc(q)}">${esc(q)}</button>`).join('')}</div><p class="small" id="chE" style="color:var(--bad);padding:0 var(--gr) 0 var(--gl)"></p><div class="compose"><input class="inp" id="chIn" placeholder="Type a message" maxlength="400" aria-label="Message"><button class="ibtn" style="background:var(--or);color:var(--ink)" data-a="send" aria-label="Send">${ic('send')}</button></div></div></div>`};
+
+/* ===== Me, help ===== */
+const rowL=l=>`<div class="row" style="padding:8px 0;border-top:1px solid var(--line)"><div class="grow" role="button" tabindex="0" data-a="open" data-v="${l.id}"><b style="font-weight:500;display:block">${esc(l.title)}</b><span class="muted small">${M(l.price)} / day · ${l.photos.length} photo${l.photos.length===1?'':'s'}</span></div>${availTag(l)}<button class="btn sm g" data-a="editListing" data-v="${l.id}" aria-label="Edit ${esc(l.title)}">${ic('edit')}</button></div>`;
+V.me=()=>{const u=me(),m=miss(u),r=ratingOf(u.id),ls=Object.values(DB.listings).filter(l=>l.owner===u.id),g=ls.filter(l=>l.kind==='gear'),c=ls.filter(l=>l.kind==='creative'),vs=vouchesOf(u.id);
+ const ck=(ok,t)=>`<div class="kv"><span>${t}</span><span style="color:${ok?'var(--ok)':'var(--warn)'}">${ok?'Done':'Needed'}</span></div>`;
+ return `<div class="pad"><div class="hdr"><h1 style="font-size:30px;font-weight:400" class="grow">Me</h1><button class="ibtn" data-a="inbox" aria-label="Messages">${ic('chat')}${unreadAll()?'<i class="dot"></i>':''}</button></div>
+ <div class="panel" style="text-align:center;margin-top:12px"><button data-a="photo" data-v="avatar" aria-label="Change profile photo" style="display:block;margin:0 auto 8px">${avatar(u,84)}</button><h2 style="font-weight:400;font-size:22px">${esc(u.name||'Your name')}</h2><p class="muted small">${esc(u.region||'Uganda')} · ${stars(r)}</p><button class="btn sm g" style="margin:10px auto 0" data-a="photo" data-v="avatar">${ic('camera')} ${u.photo?'Change profile photo':'Add profile photo'}</button><div class="tags" style="justify-content:center;margin-top:8px">${full(u)?'<span class="tag ok">Fully registered</span>':'<span class="tag warn">Registration incomplete</span>'}${vs?`<span class="tag or">${vs} vouch${vs>1?'es':''}</span>`:''}</div></div>
+ <div class="panel"><h3>Contact</h3><div class="kv"><span>Phone</span><span>${u.phone?esc(showPhone(u.phone)):'Not added'}</span></div><div class="kv"><span>Email</span><span>${esc(u.email)}</span></div><p class="muted tiny" style="margin-top:6px">Only shown to people you have an accepted booking with.</p></div>
+ <div class="panel"><h3>Registration</h3>${ck(!!u.name,'Full name')}${ck(!!u.phone,'Phone with country code')}${ck(!!u.photo,'Profile photo')}${ck(!!(u.ninMask&&u.idPhoto),'National ID '+(u.ninMask?'('+esc(u.ninMask)+')':''))}${ck(!!(u.kin&&u.kin.phone),'Next of kin')}<button class="btn ${m.length?'':'g'}" style="margin-top:10px" data-a="go" data-v="reg">${m.length?'Complete registration':'Edit registration'}</button></div>
+ <div class="panel"><h3>Peer vouching</h3><p class="small muted">A vouch is one member saying: "I dealt with this person face to face and they were honest." You can only vouch for someone after a booking between you has been completed, so vouches cannot be bought or faked. Three vouches earn a community badge. You have ${vs}.</p></div>
+ <div class="panel"><h3>My equipment (${g.length})</h3>${g.length?g.map(rowL).join(''):'<p class="muted small">Nothing listed.</p>'}<button class="btn sm" style="margin-top:10px" data-a="newListing" data-v="gear">${ic('plus')} List equipment</button></div>
+ <div class="panel"><h3>My services as a creative (${c.length})</h3>${c.length?c.map(rowL).join(''):'<p class="muted small">No services offered.</p>'}<button class="btn sm" style="margin-top:10px" data-a="newListing" data-v="creative">${ic('plus')} Offer a service</button></div>
+ ${protect()}<button class="btn g" data-a="go" data-v="faq">${ic('help')} Help and frequently asked questions</button><button class="btn g" style="margin-top:10px" data-a="signOut">Sign out</button></div>`};
+const FAQ=[['How do I rent gear?','Open a listing, check the dates and tap Request booking. The lender accepts or declines. When you meet, you show your handover code and the lender scans it. The gear then shows as not available until it is returned.'],['Why must I register with a National ID?','Gear changes hands in person. Everyone gives a phone number with country code, a National ID number and photo, and a next of kin, so that every member is a real, reachable person. Other members never see your ID number.'],['What is peer vouching?','A vouch is one member saying "I dealt with this person face to face and they were honest." You can only vouch after a booking between you is completed, so vouches cannot be bought or faked. Open someone\'s name to vouch for them.'],['How does the handover code work?','When a booking is accepted the renter gets a QR code and a 6-digit code. The lender taps "Scan renter code" and scans it (or types the digits). That confirms the handover, and the listing shows as not available.'],['Can I chat or pay outside GearLink?','Please don\'t. Bookings, chats and handovers inside GearLink are protected and recorded. If you move to WhatsApp, calls or outside payments, GearLink cannot follow up or help. Never send money before the handover is confirmed.'],['What if gear is damaged or not returned?','Open the booking and tap Report a problem. For bookings made in the app, GearLink uses the National ID and next-of-kin details on file to follow up. For deals made outside the app we cannot.'],['How do I hire a creative?','Open the Creatives tab, pick a region and role, and request them the same way as gear. They scan your code on the day to start the job.'],['Who can add photos to a listing?','Only the owner of the listing. Photos are shown in full when tapped and carry a small GearLink logo in the corner.'],['Why does a listing say "Not available at the moment"?','It is booked or already with a renter. The next 14 days are shown on the listing, so you can request dates that are free.'],['I forgot my passcode.','On the sign-in screen tap Forgot passcode and enter your National ID number and your next of kin\'s phone number to set a new one.']];
+V.faq=()=>bar('Help and FAQs')+`<div class="pad">${protect()}${FAQ.map(f=>`<details class="faq"><summary>${f[0]}<span class="muted">+</span></summary><p>${f[1]}</p></details>`).join('')}
+ <div class="panel" style="margin-top:12px"><h3>Quick replies for chats</h3><p class="muted small" style="margin-bottom:6px">Renters: "Is it available?", "What is included?", "Can I see more photos?", "Can I pick it up tomorrow?"</p><p class="muted small">Lenders: "Yes, it is available.", "Sorry, it is booked for those dates.", "Please send a booking request in the app to hold it.", "Please bring your National ID to the handover."</p><p class="muted tiny" style="margin-top:6px">These appear as one-tap buttons above the message box in every chat.</p></div></div>`;
+
+/* ===== Helpers ===== */
+const val=id=>($(id)?$(id).value:'');
+const setE=(t,id)=>{const e=$(id||'aE');if(e)e.textContent=t};
+function needFull(why){const u=me();if(full(u))return false;sheet(`<h2>Complete your registration</h2><p class="muted small" style="margin-bottom:8px">To ${why}, GearLink needs you fully registered, so every member is a real, reachable person.</p><div class="note warn">Still needed: ${miss(u).join(', ')}</div><button class="btn" data-a="regGo">Complete registration</button><button class="btn g" style="margin-top:10px" data-a="close">Not now</button>`);return true}
+function loadScript(u){return new Promise((res,rej)=>{if(loadScript.c[u])return res();const s=document.createElement('script');s.src=u;s.onload=()=>{loadScript.c[u]=1;res()};s.onerror=rej;document.head.appendChild(s)})}loadScript.c={};
+async function drawQR(el,t){try{await loadScript('https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js');const q=qrcode(0,'M');q.addData(t);q.make();el.innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true})}catch(e){el.innerHTML='<p class="small" style="color:#111;text-align:center;padding:20px 0">QR needs a connection. Read the code below aloud.</p>'}}
+function afterRender(){const q=$('qrBox');if(q)drawQR(q,q.dataset.t)}
+const _render=render;render=function(){_render();afterRender()};
+function session(id){}
+/* Load the signed-in member's profile from Supabase into the local DB cache. The app keys users by a number (profiles.num). */
+async function hydrate(au){const[p,v]=await Promise.all([sb.from('profiles').select('*').eq('id',au.id).single(),sb.from('profile_private').select('*').eq('id',au.id).maybeSingle()]);
+ if(p.error)throw p.error;const r=p.data,x=v.data||{},old=DB.users[r.num]||{};
+ DB.users[r.num]=Object.assign(old,{id:r.num,uuid:r.id,email:au.email,name:r.name,phone:r.phone||'',region:r.region||'Kampala',created:Date.parse(r.created_at),ninMask:x.nin_mask||undefined,ninHash:x.nin_hash||undefined,idName:x.id_name||old.idName,kin:x.kin_phone?{name:x.kin_name,rel:x.kin_rel,phone:x.kin_phone}:undefined});
+ saveDB();return r.num}
+function enter(id){S.me=id;session(id);S.auth={stage:'email',email:'',fails:0,until:0};S.mode='rent';root('home')}
+
+/* ===== Camera / scanning ===== */
+function stopCam(){const c=S.cam;S.cam=null;if(!c)return;clearInterval(c.t);try{c.s.getTracks().forEach(t=>t.stop())}catch(e){}}
+async function startCam(){const v=$('vid'),m=$('camMsg');if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){m.textContent='Camera not available here. Type the code instead.';v.hidden=true;return}
+ try{const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});if($('layer').hidden){s.getTracks().forEach(t=>t.stop());return}v.srcObject=s;await v.play();m.textContent='Point the camera at the renter\'s QR code.';
+  let det=null;if('BarcodeDetector' in window){try{det=new BarcodeDetector({formats:['qr_code']})}catch(e){}}
+  if(!det)await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jsQR/1.4.0/jsQR.min.js').catch(()=>{});
+  const cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});
+  const t=setInterval(async()=>{if(!v.videoWidth)return;let txt='';try{if(det){const r=await det.detect(v);if(r[0])txt=r[0].rawValue}else if(window.jsQR){cv.width=v.videoWidth;cv.height=v.videoHeight;cx.drawImage(v,0,0);const im=cx.getImageData(0,0,cv.width,cv.height),r=jsQR(im.data,im.width,im.height);if(r)txt=r.data}}catch(e){}if(txt&&S.cam){const ok=handover(S.scanB,txt);if(ok!==false)return}},350);
+  S.cam={s,t}}catch(e){m.textContent='Camera blocked or unavailable. Type the 6-digit code instead.';v.hidden=true}}
+function handover(bid,raw){const b=bkg(bid);if(!b||b.owner!==S.me)return false;const m=String(raw).trim().match(/^GL1:(\d+):(\d{6})$/),code=m?m[2]:String(raw).trim();if(m&&+m[1]!==b.id){setE('That code is for a different booking.','cdE');return false}
+ if(b.status!=='accepted'){setE(b.status==='handed'?'Already handed over.':'This booking is not ready for handover.','cdE');return false}
+ if(code!==b.code){setE('Code does not match. Ask the renter to open the booking and show the code again.','cdE');return false}
+ const l=lst(b.listing);b.status='handed';b.handedAt=Date.now();const t=threadFor(b.renter,b.owner,b.listing);say(t.id,'Handover confirmed by code. '+(l?l.title:'The item')+' is now with the renter until '+fmtD(b.end)+'.');saveDB();closeSheet();toast(l&&l.kind==='creative'?'Job started. Code verified.':'Handed over. Code verified. Listing now shows as not available.');render();return true}
+
+/* ===== Actions ===== */
+Object.assign(A,{
+close:closeSheet,back,
+go:v=>go(v),
+regGo:()=>{closeSheet();go('reg')},
+tab:v=>{S.stack=[];S.route=v;render();$('screen').scrollTop=0},
+mode:v=>{S.mode=v;root(v==='lend'?'mine':'home')},
+regionSheet:()=>sheet(`<h2>Choose location</h2><button class="btn g" style="margin-bottom:10px" data-a="gmap" data-v="me">${ic('pin')} Live Google Map near me</button><button class="opt ${S.region==='All Uganda'?'on':''}" data-a="pickRegion" data-v="All Uganda"><span class="grow"><b>All Uganda</b></span></button>`+REG.map(r=>`<div class="row"><button class="opt grow ${S.region===r?'on':''}" data-a="pickRegion" data-v="${r}"><span class="grow"><b>${r}</b></span></button><button class="ibtn" data-a="gmap" data-v="r:${r}" aria-label="${r} on Google Maps" style="margin-bottom:8px">${ic('map')}</button></div>`).join('')),
+pickRegion:v=>{S.region=v;closeSheet();render()},
+protectInfo:()=>sheet(`<h2>How GearLink protects you</h2>${protect()}<ul class="small muted" style="padding-left:18px;margin:8px 0 12px"><li>Every member is registered with a phone, National ID and next of kin.</li><li>Handover is confirmed by scanning the renter's code.</li><li>Reports are kept with the booking and the ID details on file.</li></ul><button class="btn" data-a="close">Got it</button>`),
+async gmap(v){if(v==='me'){sheet('<h2>Finding your location...</h2>');const p=await new Promise(r=>{if(!navigator.geolocation)return r(null);navigator.geolocation.getCurrentPosition(x=>r([x.coords.latitude,x.coords.longitude]),()=>r(null),{timeout:8000,maximumAge:60000})});if(p){S.gps=p;return gsheet('Near you',p[0].toFixed(5)+','+p[1].toFixed(5))}return gsheet('Uganda','Uganda',1)}
+ if(v.startsWith('r:')){const r=v.slice(2);return gsheet(r,r+', Uganda')}
+ if(v.startsWith('l:')){const l=lst(+v.slice(2));if(l)return gsheet(l.place||l.region,l.lat!=null?l.lat+','+l.lng:[l.place,l.region,'Uganda'].filter(Boolean).join(', '))}},
+hideBanner:()=>{S.hideBanner=true;render()},
+setRegion:v=>{S.region=v;render()},setCat:v=>{S.cat=v;render()},setRole:v=>{S.role=v;render()},
+act:v=>{S.act=v;render()},
+inbox:()=>go('inbox'),
+map:()=>go('map'),
+mapPick:v=>{S.region=v;S.stack=[];S.route='home';render();toast('Showing '+v)},
+locate:()=>{if(!navigator.geolocation)return toast('Location is not available on this device.');navigator.geolocation.getCurrentPosition(p=>{S.gps=[p.coords.latitude,p.coords.longitude];render()},()=>toast('Location blocked. Allow it in your browser to see your position.'),{timeout:8000})},
+open:v=>go('item',+v),bk:v=>go('bk',+v),chat:v=>go('chat',+v),
+addMenu:()=>sheet(`<h2>What would you like to list?</h2><button class="opt" data-a="newListing" data-v="gear"><span class="grow"><b>Equipment</b><span class="muted small">Cameras, lenses, lights, audio, drones</span></span>${ic('chev')}</button><button class="opt" data-a="newListing" data-v="creative"><span class="grow"><b>A creative service</b><span class="muted small">Videography, photography, editing, drone piloting</span></span>${ic('chev')}</button><p class="muted tiny">One account can do both. Equipment and services are kept in separate slots.</p>`),
+newListing:v=>{closeSheet();if(needFull('list equipment or offer a service'))return;S.draft=newDraft(v);go('form')},
+editListing:v=>{const l=lst(+v);if(!l||l.owner!==S.me)return toast('Only the owner can edit this listing.');S.draft=newDraft(l.kind,l);go('form')},
+togglePause:v=>{const l=lst(+v);if(!l||l.owner!==S.me)return;l.paused=!l.paused;saveDB();toast(l.paused?'Listing paused':'Listing is live again');render()},
+delAsk:v=>sheet(`<h2>Delete this listing?</h2><p class="muted small">Active bookings stay on record. This cannot be undone.</p><button class="btn" style="background:var(--bad)" data-a="delDo" data-v="${v}">Delete</button><button class="btn g" style="margin-top:10px" data-a="close">Keep it</button>`),
+delDo:v=>{const l=lst(+v);if(!l||l.owner!==S.me)return;const act=Object.values(DB.bookings).some(b=>b.listing===l.id&&['accepted','handed'].includes(b.status));if(act){closeSheet();return toast('You have an active booking on this. Finish it first.')}delete DB.listings[l.id];saveDB();closeSheet();S.stack=[];root('me');toast('Listing deleted')},
+photo:v=>{S.target=v;if(v.startsWith('l:')){const l=lst(+v.slice(2));if(!l||l.owner!==S.me)return toast('Only the owner can add photos.')}if(v==='draft')readForm();const f=$('fileIn');f.value='';if(v==='id'||v==='avatar'||v==='draft'||v.startsWith('l:'))f.click()},
+gps:()=>{readForm();const m=$('gpsMsg');if(!navigator.geolocation){m.textContent='GPS is not available on this device.';return}m.textContent='Finding you...';navigator.geolocation.getCurrentPosition(p=>{S.draft.lat=+p.coords.latitude.toFixed(5);S.draft.lng=+p.coords.longitude.toFixed(5);go2form()},()=>{m.textContent='Location blocked. Allow it in your browser, or just type the landmark.'},{timeout:9000})},
+dropPh:v=>{readForm();S.draft.photos.splice(+v,1);go2form()},
+saveListing:()=>{readForm();const d=S.draft,c=d.kind==='creative',price=+d.price;if(!full(me()))return needFull('publish a listing');
+ if(d.title.length<3)return setE('Add a title.','fE');if(!d.place)return setE('Add the pickup spot or area so people can find you.','fE');if(!(price>=1000))return setE('Enter a price per day.','fE');if(d.photos.length<1)return setE('Add at least one photo.','fE');
+ let l;if(d.id){l=lst(d.id);if(!l||l.owner!==S.me)return setE('Only the owner can edit this.','fE')}else{const id=nid('l');l=DB.listings[id]={id,owner:S.me,kind:d.kind,created:Date.now(),photos:[]}}
+ Object.assign(l,{title:d.title,region:d.region,place:d.place,lat:d.lat,lng:d.lng,price,desc:d.desc,photos:d.photos.slice()});if(c)l.role=d.role;else{l.cat=d.cat;l.dep=+d.dep||0;l.serial=d.serial}
+ if(!saveDB())return;S.draft=null;S.stack.pop();S.route='item';S.param=l.id;render();toast(d.id?'Changes saved':'Listing published')},
+lb:v=>{const[i,n]=v.split(':'),l=lst(+i);if(!l)return;const lb=$('lb');lb.innerHTML=`<div class="top"><span class="small">${esc(l.title)}</span><button class="ibtn" data-a="lbx" aria-label="Close photo" style="background:rgba(255,255,255,.15)">${ic('x')}</button></div><div class="track" id="lbT">${l.photos.map((p,k)=>`<div><img src="${p}" alt="${esc(l.title)}, photo ${k+1}"></div>`).join('')}</div><p class="small" style="text-align:center;color:#bbb;padding:8px 0 14px">${l.photos.length>1?'Swipe for more photos':'Full photo'}</p>`;lb.hidden=false;const t=$('lbT');t.scrollLeft=t.clientWidth*(+n)},
+lbx:()=>{$('lb').hidden=true;$('lb').innerHTML=''},
+person:v=>{const u=usr(+v);if(!u)return;const id=u.id,r=ratingOf(id),vs=vouchesOf(id),self=id===S.me,lk=self||linked(S.me,id),done=Object.values(DB.bookings).filter(b=>b.status==='returned'&&(b.owner===id||b.renter===id)).length,can=!self&&doneWith(S.me,id)&&!DB.vouches.some(x=>x.from===S.me&&x.to===id);
+ sheet(`<div style="text-align:center">${avatar(u,84).replace('class="avc"','class="avc" style="margin:0 auto"').replace('style="margin:0 auto" style="','style="margin:0 auto;')}<h2 style="margin:8px 0 2px">${esc(u.name)}</h2><p class="muted small">${esc(u.region||'Uganda')} · Member since ${new Date(u.created).toLocaleDateString('en-GB',{month:'short',year:'numeric'})}</p><p class="small">${stars(r)}</p></div>
+ <div class="tags" style="justify-content:center;margin:10px 0">${u.ninMask&&u.idPhoto?'<span class="tag ok">National ID on file</span>':'<span class="tag warn">No ID yet</span>'}${u.kin&&u.kin.phone?'<span class="tag ok">Next of kin on file</span>':''}${u.phone?'<span class="tag ok">Phone added</span>':''}${vs?`<span class="tag or">${vs} vouch${vs>1?'es':''}</span>`:''}${full(u)?'<span class="tag ok">Fully registered</span>':'<span class="tag warn">Not fully registered</span>'}</div>
+ <div class="panel"><div class="kv"><span>Listings</span><span>${lcnt(id)}</span></div><div class="kv"><span>Completed rentals</span><span>${done}</span></div><div class="kv"><span>Phone</span><span>${lk&&u.phone?esc(showPhone(u.phone)):'Shown after a booking is accepted'}</span></div><div class="kv"><span>Name on ID</span><span>${u.idName?esc(u.idName):'Not added'}</span></div></div>
+ ${can?`<p class="muted tiny" style="margin-bottom:6px">A vouch says: "I dealt with this person face to face and they were honest."</p><button class="btn" data-a="vouch" data-v="${id}">Vouch for ${esc(u.name.split(' ')[0])}</button>`:''}
+ ${self?'':`<div class="row" style="margin-top:8px"><button class="btn g grow sm" data-a="dm" data-v="${id}">${ic('chat')} Message</button><button class="btn g grow sm" data-a="reportU" data-v="${id}">${ic('warn')} Report</button></div>`}<button class="btn g" style="margin-top:10px" data-a="close">Close</button>`)},
+vouch:v=>{if(DB.vouches.some(x=>x.from===S.me&&x.to===+v))return;DB.vouches.push({from:S.me,to:+v,t:Date.now()});saveDB();closeSheet();toast('Vouch saved')},
+reportU:v=>sheet(`<h2>Report this member</h2>${['Asked me to pay or chat outside GearLink','Fake or unclear ID','Did not return gear','Rude or unsafe','Something else'].map(r=>`<button class="opt" data-a="reportDo" data-v="u:${v}:${r}"><span class="grow"><b>${r}</b></span></button>`).join('')}`),
+reportBk:v=>sheet(`<h2>Report a problem</h2>${['Gear damaged','Gear not returned','Item not as described','No-show','Asked for payment outside GearLink'].map(r=>`<button class="opt" data-a="reportDo" data-v="b:${v}:${r}"><span class="grow"><b>${r}</b></span></button>`).join('')}<p class="muted tiny">Reports are kept with the booking and the ID details on file.</p>`),
+reportDo:v=>{const[k,id,...r]=v.split(':');DB.reports.push({by:S.me,kind:k,ref:+id,reason:r.join(':'),t:Date.now()});saveDB();closeSheet();toast('Report saved. Thank you.')},
+dm:v=>{closeSheet();openChat(+v,0)},
+msgItem:v=>{const l=lst(+v);if(!l)return;if(l.owner===S.me)return toast('This is your own listing.');openChat(l.owner,l.id)},
+msgBk:v=>{const b=bkg(+v);if(!b)return;openChat(b.owner===S.me?b.renter:b.owner,b.listing)},
+ack:()=>{me().ackChat=true;saveDB();const p=S.pending;closeSheet();if(p)openChat(p[0],p[1])},
+qr:(v)=>{$('chIn').value=v;A.send()},
+send:()=>{const i=$('chIn'),tx=i.value.trim();if(!tx)return;if(BAD.test(tx))return setE('Please keep phone numbers, WhatsApp and outside payments out of chat. GearLink can only protect and help with what happens inside the app.','chE');const t=DB.threads[S.param];say(t.id,tx,S.me);
+ const l=lst(t.listing);if(l&&S.me===t.a&&/availab|free\b|still there/i.test(tx)){const b=busyNow(l);say(t.id,l.paused?'GearLink check: this listing is paused by the owner.':b?'GearLink check: "'+l.title+'" is not available at the moment. It is booked until '+fmtD(bEnd(b))+'.':'GearLink check: "'+l.title+'" shows as available now. Send a booking request to hold your dates.')}
+ saveDB();render()},
+/* booking flow */
+reqOpen:v=>{const l=lst(+v);if(!l||l.owner===S.me)return;if(needFull('request a booking'))return;let s=today();for(let i=0;i<60&&bookedOn(l,s);i++)s=addDays(s,1);S.req={id:l.id,start:s,days:1,note:''};reqSheet()},
+rqDays:v=>{S.req.note=val('rqN');S.req.start=val('rqD')||S.req.start;S.req.days=Math.max(1,Math.min(30,S.req.days+ +v));reqSheet()},
+rqSend:()=>{const q=S.req,l=lst(q.id);q.start=val('rqD')||q.start;q.note=val('rqN').trim();if(q.start<today())return toast('Pick today or a later date.');if(clash(l,q.start,q.days))return reqSheet();if(BAD.test(q.note))return toast('Keep contact details out of the note. Use chat inside GearLink.');
+ const id=nid('b'),b=DB.bookings[id]={id,listing:l.id,title:l.title,renter:S.me,owner:l.owner,start:q.start,days:q.days,end:addDays(q.start,q.days-1),price:l.price,dep:l.dep||0,note:q.note,status:'requested',code:String(Math.floor(100000+Math.random()*900000)),created:Date.now()};
+ const t=threadFor(S.me,l.owner,l.id);say(t.id,'Booking request: '+fmtD(b.start)+' to '+fmtD(b.end)+' ('+b.days+(b.days>1?' days':' day')+'). '+(q.note||''),S.me);saveDB();closeSheet();S.act='rent';go('bk',id);toast('Request sent')},
+bkAccept:v=>{const b=bkg(+v),l=lst(b.listing);if(b.owner!==S.me)return;const c=clash(l,b.start,b.days);if(c)return toast('Those dates clash with another booking.');b.status='accepted';const t=threadFor(b.renter,b.owner,b.listing);say(t.id,'Request accepted. The renter now has a handover code. Meet, then scan it to confirm.');saveDB();toast('Accepted');render()},
+bkDecline:v=>{const b=bkg(+v);if(b.owner!==S.me)return;b.status='declined';say(threadFor(b.renter,b.owner,b.listing).id,'Request declined.');saveDB();render()},
+bkCancel:v=>{const b=bkg(+v);if(b.renter!==S.me&&b.owner!==S.me)return;if(!['requested','accepted'].includes(b.status))return;b.status='cancelled';say(threadFor(b.renter,b.owner,b.listing).id,'Booking cancelled.');saveDB();render()},
+scan:v=>{S.scanB=+v;sheet(`<h2>Scan renter code</h2><p class="muted small" style="margin-bottom:8px">Ask the renter to open this booking and show their QR code. Check their National ID matches their profile, then scan.</p><video class="vid" id="vid" playsinline muted></video><p class="small muted" id="camMsg" style="margin:6px 0">Starting camera...</p><label class="l" for="cd">Or type the 6-digit code</label><input class="inp" id="cd" inputmode="numeric" maxlength="6" placeholder="000000" autocomplete="off"><p class="small" id="cdE" style="color:var(--bad);min-height:20px"></p><button class="btn" data-a="codeOk">Confirm handover</button>`);startCam()},
+codeOk:()=>{const c=val('cd').trim();if(!/^\d{6}$/.test(c))return setE('Enter the 6 digits.','cdE');handover(S.scanB,c)},
+retAsk:v=>sheet(`<h2>Confirm return</h2><p class="muted small" style="margin-bottom:10px">Check everything is back and in the condition you agreed.</p><button class="btn" data-a="retDo" data-v="${v}">Yes, mark as returned</button><button class="btn g" style="margin-top:10px" data-a="close">Not yet</button>`),
+retDo:v=>{const b=bkg(+v);if(b.owner!==S.me||b.status!=='handed')return;b.status='returned';b.doneAt=Date.now();say(threadFor(b.renter,b.owner,b.listing).id,'Returned. The listing is available again. Please leave a review.');saveDB();closeSheet();toast('Marked returned. Listing is available again.');render()},
+rate:v=>{const[i,n]=v.split(':').map(Number),b=bkg(i);if(DB.reviews.some(x=>x.booking===i&&x.from===S.me))return;DB.reviews.push({booking:i,from:S.me,to:b.owner===S.me?b.renter:b.owner,stars:n,t:Date.now()});saveDB();render()},
+/* photos */
+async onPhotos(files){const t=S.target;try{if(t==='avatar'){me().photo=await readPhoto(files[0],320,false)}else if(t==='id'){me().idPhoto=await readPhoto(files[0],900,false)}else if(t==='draft'||t.startsWith('l:')){let l=t==='draft'?null:lst(+t.slice(2));if(l&&l.owner!==S.me)return toast('Only the owner can add photos.');const arr=t==='draft'?S.draft.photos:l.photos;for(const f of Array.from(files)){if(arr.length>=6)break;arr.push(await readPhoto(f,1280,true))}}
+  if(!saveDB()){if(t==='draft')S.draft.photos.pop();return}
+  if(t==='draft')go2form();else{const sc=$('screen').scrollTop,keep={};$('screen').querySelectorAll('input[id],select[id],textarea[id]').forEach(x=>{keep[x.id]=x.value});render();Object.keys(keep).forEach(k=>{if($(k)&&$(k).type!=='file')$(k).value=keep[k]});$('screen').scrollTop=sc}}catch(e){toast('Could not read that photo. Try another.')}},
+/* auth */
+start:()=>{S.route=S.me?'home':'auth';render()},
+authBack:()=>{S.auth.stage='email';render()},forgot:()=>{S.auth.stage='forgot';render()},
+authEmail:()=>{const e=val('aM').trim().toLowerCase();if(!EMAIL.test(e))return setE('Enter a valid email address.');S.auth.email=e;S.auth.stage='pass';render()},
+async authLogin(){const a=S.auth;if(Date.now()<a.until)return setE('Too many tries. Wait '+Math.ceil((a.until-Date.now())/1000)+' seconds.');const pw=val('aPw');if(!pw)return setE('Enter your passcode.');setE('Signing in...');
+ const{data,error}=await sb.auth.signInWithPassword({email:a.email,password:pw});
+ if(error){if(/confirm/i.test(error.message))return setE('Please confirm your email first. Check your inbox.');a.fails++;if(a.fails>=5){a.until=Date.now()+30000;a.fails=0}return setE('Wrong email or passcode. New here? Tap Create account.')}
+ try{enter(await hydrate(data.user))}catch(e){setE('Signed in, but your profile could not load. Check your connection and try again.')}},
+toCreate:()=>{S.auth.stage='create';render()},
+async authCreate(){const a=S.auth,n=val('aN').trim(),p=val('aPw');if(n.length<3)return setE('Enter your full name.');if(p.length<6)return setE('Passcode must be 6 characters or more.');if(p!==val('aPw2'))return setE('Passcodes do not match.');setE('Creating your account...');
+ const{data,error}=await sb.auth.signUp({email:a.email,password:p,options:{data:{name:n}}});
+ if(error)return setE(/registered|exists/i.test(error.message)?'That email already has an account. Go back and sign in.':error.message);
+ if(!data.session)return setE('Almost done. Open the confirmation link we emailed you, then sign in.');
+ try{const id=await hydrate(data.user);DB.users[id].name=n;enter(id);go('reg');toast('Account created. Now finish your registration.')}catch(e){setE('Account created, but your profile could not load. Try signing in.')}},
+async authReset(){const a=S.auth;setE('Sending...');const{error}=await sb.auth.resetPasswordForEmail(a.email,{redirectTo:location.origin+location.pathname});if(error)return setE(error.message);a.stage='pass';render();toast('If that email has an account, a reset link is on its way.')},
+async authSetNew(){const p=val('aPw');if(p.length<6)return setE('New passcode must be 6 characters or more.');const{data,error}=await sb.auth.updateUser({password:p});if(error)return setE(error.message);history.replaceState(null,'',location.pathname);try{enter(await hydrate(data.user))}catch(e){S.auth={stage:'pass',email:'',fails:0,until:0};render()}toast('Passcode updated.')},
+signOut:()=>{try{sb.auth.signOut()}catch(e){}S.me=null;session(null);S.stack=[];S.route='auth';S.auth={stage:'email',email:'',fails:0,until:0};render()},
+async saveReg(){const u=me(),name=val('rN').trim(),ph=normPhone(val('rPc'),val('rP')),kn=val('rKn').trim(),kp=normPhone(val('rKc'),val('rKp')),nin=val('rNin').trim().toUpperCase(),idn=val('rIdn').trim();
+ if(name.length<3)return setE('Enter your full name.','rE');if(!ph)return setE(val('rPc')==='+256'?'Uganda numbers are +256 followed by 9 digits starting with 7 or 3.':'Enter a valid phone number.','rE');
+ if(Object.values(DB.users).some(x=>x.id!==u.id&&x.phone===ph))return setE('That phone number is already registered to another account.','rE');
+ let nh=u.ninHash,nm=u.ninMask;if(nin||!u.ninMask){if(!NIN.test(nin))return setE('National ID numbers are 14 characters, starting with CM or CF.','rE');nh=await hashPw('nin','gearlink-nin',nin);if(Object.values(DB.users).some(x=>x.id!==u.id&&x.ninHash===nh))return setE('That National ID is already registered to another account.','rE');nm=nin.slice(0,2)+'••••••••'+nin.slice(-3)}
+ if(idn.length<3)return setE('Enter your name exactly as on the ID.','rE');if(kn.length<3)return setE('Enter your next of kin\'s name.','rE');if(!kp)return setE('Enter a valid phone number for your next of kin.','rE');if(kp===ph)return setE('Next of kin needs a different phone number from yours.','rE');
+ setE('Saving...','rE');
+ {const a=await sb.from('profiles').update({name,phone:ph,region:val('rR')}).eq('id',u.uuid);if(a.error)return setE(a.error.code==='23505'?'That phone number is already registered to another account.':'Could not save: '+a.error.message,'rE');
+ const b=await sb.from('profile_private').update({nin_mask:nm,nin_hash:nh,id_name:idn,kin_name:kn,kin_rel:val('rKr'),kin_phone:kp}).eq('id',u.uuid);if(b.error)return setE(b.error.code==='23505'?'That National ID is already registered to another account.':'Could not save: '+b.error.message,'rE')}
+ Object.assign(u,{name,phone:ph,region:val('rR'),ninHash:nh,ninMask:nm,idName:idn,kin:{name:kn,rel:val('rKr'),phone:kp}});if(!saveDB())return;const m=miss(u);if(m.length)return setE('Almost there. Still needed: '+m.join(', ')+'.','rE');toast('You are fully registered');back()}
+});
+function gsheet(title,q,blocked){const e=encodeURIComponent(q);sheet(`<h2>${esc(title)}</h2>${blocked?'<div class="note warn">Location is blocked in this browser. Showing Uganda instead.</div>':''}<iframe title="Google Maps: ${esc(title)}" src="https://www.google.com/maps?q=${e}&z=14&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" style="width:100%;height:300px;border:0;border-radius:16px;background:#222"></iframe><div class="row" style="margin-top:10px"><a class="btn sm g grow" href="https://www.google.com/maps/search/?api=1&query=${e}" target="_blank" rel="noopener">Open in Google Maps</a><a class="btn sm grow" href="https://www.google.com/maps/dir/?api=1&destination=${e}" target="_blank" rel="noopener">Directions</a></div><p class="muted tiny" style="margin-top:8px">Live Google Maps. If the map stays blank, use Open in Google Maps.</p>`)}
+function go2form(){const sc=$('screen').scrollTop;render();$('screen').scrollTop=sc}
+function openChat(other,lid){const u=me();if(needFull('message members'))return;if(!u.ackChat){S.pending=[other,lid];sheet(`<h2>Before you chat</h2><div class="protect hard">${ic('shield')}<div><b>You are protected on GearLink.</b> ${PROTECT_SHORT}</div></div><ul class="small muted" style="padding-left:18px;margin:8px 0 12px"><li>Keep chat, booking and handover in the app.</li><li>Never send money before the handover code is scanned.</li><li>Phone numbers and outside payment requests are blocked in chat.</li></ul><button class="btn" data-a="ack">I understand</button>`);return}
+ const t=threadFor(S.me,other,lid);if(S.me===t.b&&t.a!==S.me){}saveDB();go('chat',t.id)}
+
+/* ===== Events and start ===== */
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(t&&A[t.dataset.a]){A[t.dataset.a](t.dataset.v,t,e);return}if(e.target.id==='layer')closeSheet()});
+document.addEventListener('keydown',e=>{const t=e.target;if((e.key==='Enter'||e.key===' ')&&t.matches&&t.matches('[role=button][data-a]')){e.preventDefault();t.click();return}
+ if(e.key==='Enter'){if(t.id==='chIn'){e.preventDefault();A.send()}else if(t.id==='aM')A.authEmail();else if(t.id==='aPw'&&S.auth.stage==='pass')A.authLogin();else if(t.id==='aPw'&&S.auth.stage==='newpw')A.authSetNew();else if(t.id==='aPw2')A.authCreate();else if(t.id==='cd')A.codeOk()}
+ if(e.key==='Escape'){if(!$('lb').hidden)A.lbx();else if(!$('layer').hidden)closeSheet()}});
+document.addEventListener('input',e=>{if(e.target.id==='q'){S.q=e.target.value;const l=$('list');if(l)l.innerHTML=listHtml(S.route==='creatives'?'creative':'gear')}});
+$('fileIn').addEventListener('change',e=>{const f=e.target.files;if(f&&f.length)A.onPhotos(f)});
+window.addEventListener('storage',e=>{if(e.key===DBK){loadDB();if(S.me&&!usr(S.me)){S.me=null}if(!['form','reg','auth','splash'].includes(S.route)&&$('layer').hidden)render()}});
+window.addEventListener('online',()=>{$('offBar').hidden=true});window.addEventListener('offline',()=>{$('offBar').hidden=false});
+(function(){let drag=null,moved=false;
+ document.addEventListener('pointerdown',e=>{const k=e.target.closest('#knob');if(!k)return;drag={x:e.clientX,max:$('slide').clientWidth-k.offsetWidth-12,dx:0};moved=false;try{k.setPointerCapture(e.pointerId)}catch(x){}});
+ document.addEventListener('pointermove',e=>{if(!drag)return;const dx=Math.max(0,Math.min(drag.max,e.clientX-drag.x));if(dx>4)moved=true;drag.dx=dx;$('knob').style.transform='translateX('+dx+'px)'});
+ const end=()=>{if(!drag)return;const k=$('knob'),ok=drag.dx>drag.max*.7;drag=null;if(ok){A.start()}else{k.style.transition='transform .2s';k.style.transform='';setTimeout(()=>{k.style.transition=''},250);if(!moved)toast('Swipe the camera icon right to start')}};
+ document.addEventListener('pointerup',end);document.addEventListener('pointercancel',end);
+ document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.id==='knob'){e.preventDefault();A.start()}})})();
+loadDB();
+if(sb){if(location.hash.includes('type=recovery')){S.route='auth';S.auth.stage='newpw'}
+ sb.auth.onAuthStateChange(ev=>{if(ev==='PASSWORD_RECOVERY'){S.me=null;S.route='auth';S.auth={stage:'newpw',email:'',fails:0,until:0};render()}});
+ sb.auth.getSession().then(async({data})=>{if(S.auth.stage==='newpw')return;if(data.session){try{S.me=await hydrate(data.session.user);S.route='home';render()}catch(e){console.warn(e)}}})}
+if(!navigator.onLine)$('offBar').hidden=false;
+render();
+
+</script>
+</body>
+</html>
