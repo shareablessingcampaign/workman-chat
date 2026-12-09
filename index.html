@@ -199,6 +199,9 @@ select.inp{appearance:none;-webkit-appearance:none}
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="config.js"></script>
+<script>/* Phone view even when the browser is in "Desktop site" mode */
+(function(){try{var fit=function(){var w=window.innerWidth,sw=Math.min(screen.width,screen.height);var coarse=matchMedia('(hover:none)').matches;if(coarse&&w>600&&sw<=600){document.documentElement.style.zoom=(w/sw).toFixed(3)}else document.documentElement.style.zoom=''};fit();addEventListener('resize',fit)}catch(e){}})();
+</script>
 <script>
 /* Supabase connection. The publishable key is safe to expose; Row Level Security protects the data. */
 const SUPABASE_URL='https://ndzjhphucfqkpccrbpwq.supabase.co';
