@@ -1,5 +1,5 @@
 /* GearLink offline shell. Bump VER with every release. */
-const VER='gearlink-v23',SHELL=['./','index.html','config.js','idcheck.js','manifest.webmanifest','favicon.svg','icon-192.png','icon-512.png'];
+const VER='gearlink-v24',SHELL=['./','index.html','config.js','idcheck.js','manifest.webmanifest','favicon.svg','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(VER).then(c=>Promise.allSettled(SHELL.map(u=>c.add(new Request(u,{cache:'reload'}))))))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==VER&&x.startsWith('gearlink-')).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('message',e=>{if(e.data==='skip')self.skipWaiting()});
