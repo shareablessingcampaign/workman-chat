@@ -11,7 +11,7 @@ A single-page web app (PWA) on GitHub Pages, with Supabase for sign-in, database
 | File | Purpose | Safe to run again? |
 |---|---|---|
 | `01-first-install-v2-...` | Creates the tables and rules. **Deletes listings, bookings and chats. Never run it on a live project.** | No |
-| `02` to `09` | ID check, AI report, market and badges, saves, photo storage, security, National ID hashing, Coming soon interest (09) | Yes |
+| `02` to `10` | ID check, AI report, market and badges, saves, photo storage, security, National ID hashing, Coming soon interest (09), Wanted board and condition photos (10) | Yes |
 
 Not in this folder yet: the SQL for notices, payment records, message ticks and admin stats (app versions 14 to 27). Export it from Supabase and add it here as `09-...`.
 
