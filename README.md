@@ -1,0 +1,25 @@
+# GearLink
+
+Rent camera gear, buy and sell gear, and hire creatives or repair technicians in Uganda.
+A single-page web app (PWA) on GitHub Pages, with Supabase for sign-in, database and photo storage.
+
+## Files
+- `index.html`: the whole app. `idcheck.js`: on-device ID pre-check. `sw.js`: offline shell. `config.js`: switches (Google sign-in).
+- `sql/`: the database. Every rule that protects member data lives here, so it can be reviewed and restored.
+
+## Database: run the files in number order, once each
+| File | Purpose | Safe to run again? |
+|---|---|---|
+| `01-first-install-v2-...` | Creates the tables and rules. **Deletes listings, bookings and chats. Never run it on a live project.** | No |
+| `02` to `09` | ID check, AI report, market and badges, saves, photo storage, security, National ID hashing, Coming soon interest (09) | Yes |
+
+Not in this folder yet: the SQL for notices, payment records, message ticks and admin stats (app versions 14 to 27). Export it from Supabase and add it here as `09-...`.
+
+## After each release
+1. Upload the files to the repository with a message that says what changed, for example `v29: server-side National ID hash`.
+2. Run any new file from `sql/` in the Supabase SQL Editor.
+3. Reopen the app from the live link. The version shows in Profile.
+
+## Security notes
+- The `sb_publishable_` key in `index.html` is public by design. Never put a `service_role` key or a Google client secret in this repository.
+- Sign-in, photo and ID rules are enforced in the database, not only in the browser.
