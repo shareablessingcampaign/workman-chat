@@ -23,3 +23,9 @@ Not in this folder yet: the SQL for notices, payment records, message ticks and 
 ## Security notes
 - The `sb_publishable_` key in `index.html` is public by design. Never put a `service_role` key or a Google client secret in this repository.
 - Sign-in, photo and ID rules are enforced in the database, not only in the browser.
+
+## v34
+- Run `sql/12-v34-voice-calls.sql` once in Supabase SQL Editor (creates the `calls` table with security rules).
+- Voice calls: Call button in a chat. Works only while both people have GearLink open. Optional relay for networks that block direct calls: add `turn:{urls:['turn:HOST:3478'],username:'...',credential:'...'}` inside `window.GL` in config.js (use a free-tier relay account; these values are visible to anyone who opens the site).
+- WhatsApp sharing: Gold/Premium turn it on in Settings. It only adds Send on WhatsApp and Share PDF buttons on receipts and quotations.
+- Auto-reply: run `sql/13-v34-auto-reply.sql` once. Members set it in Settings > Quick auto-reply (off by default, 500 characters max).
