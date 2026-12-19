@@ -44,3 +44,13 @@ Not in this folder yet: the SQL for notices, payment records, message ticks and 
 - Calls show Calling..., then Ringing... when the other phone really got it; if not, "not on GearLink right now" with Leave a message (posts a missed-call line in the chat).
 - Pulsing rings round the profile photo while ringing; rings follow the voice during a call.
 - Notices on Home are now small one-line rows.
+
+## v38
+- Stays signed in: the app retries loading your account at start (slow network) and never drops to guest if a saved login exists. App info shows "Saved login on this phone" and recent login events.
+- config.js is NOT in this zip (it holds the relay password). Keep your existing config.js on GitHub.
+
+## v39
+- Run `sql/16-v39-calls-cleanup.sql` once (old call rows delete themselves).
+- Fixes: WhatsApp button false error, receipt date, My badges safety.
+- Settings > Voice calls: optional "Hide my internet address on calls" (uses the relay).
+- config.js is NOT in this zip. Keep your existing config.js on GitHub.
