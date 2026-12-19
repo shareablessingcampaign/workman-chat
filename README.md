@@ -54,3 +54,8 @@ Not in this folder yet: the SQL for notices, payment records, message ticks and 
 - Fixes: WhatsApp button false error, receipt date, My badges safety.
 - Settings > Voice calls: optional "Hide my internet address on calls" (uses the relay).
 - config.js is NOT in this zip. Keep your existing config.js on GitHub.
+
+## v41
+- Call screen: Speaker button (loud speaker on/off, remembered). Talk time is saved in the chat when a call ends.
+- Run `sql/17-v41-auto-reply-skip-call-notes.sql` once (auto-reply ignores the call notes).
+- config.js is NOT in this zip.
