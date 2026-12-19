@@ -29,3 +29,12 @@ Not in this folder yet: the SQL for notices, payment records, message ticks and 
 - Voice calls: Call button in a chat. Works only while both people have GearLink open. Optional relay for networks that block direct calls: add `turn:{urls:['turn:HOST:3478'],username:'...',credential:'...'}` inside `window.GL` in config.js (use a free-tier relay account; these values are visible to anyone who opens the site).
 - WhatsApp sharing: Gold/Premium turn it on in Settings. It only adds Send on WhatsApp and Share PDF buttons on receipts and quotations.
 - Auto-reply: run `sql/13-v34-auto-reply.sql` once. Members set it in Settings > Quick auto-reply (off by default, 500 characters max).
+
+## v35
+- Run `sql/14-v35-guest-browsing.sql` once. Visitors can then browse without an account; GearLink asks them to sign up when they try to book, message, save, list, call or open Bookings/Profile.
+- Guests see only: owner first name, region, photo, badge, rating. Exact addresses are hidden (area only).
+
+## v36
+- Ringtone for incoming calls and a ringback tone for the caller (made with the phone's audio, no files).
+- Relay for blocked networks: create a free account at metered.ca, make an app, then put `turnApp` (your app name) and `turnKey` (your API key) in config.js:
+  `window.GL={google:true,turnApp:'yourappname',turnKey:'YOUR_API_KEY'};`
