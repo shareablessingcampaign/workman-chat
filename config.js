@@ -1,1 +1,2 @@
-window.GL={google:true,turn:{urls:['turn:global.relay.metered.ca:80','turn:global.relay.metered.ca:80?transport=tcp','turn:global.relay.metered.ca:443','turns:global.relay.metered.ca:443?transport=tcp'],username:'a739a8a5ede0257756b98a9d',credential:'L3Z1Yj6GPeqNuD4z'}};
+// GearLink settings. Google sign-in is switched on.
+window.GL={google:true};

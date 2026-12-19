@@ -38,3 +38,9 @@ Not in this folder yet: the SQL for notices, payment records, message ticks and 
 - Ringtone for incoming calls and a ringback tone for the caller (made with the phone's audio, no files).
 - Relay for blocked networks: create a free account at metered.ca, make an app, then put `turnApp` (your app name) and `turnKey` (your API key) in config.js:
   `window.GL={google:true,turnApp:'yourappname',turnKey:'YOUR_API_KEY'};`
+
+## v37
+- Run `sql/15-v37-call-ringing.sql` once (adds the "phone received the call" signal).
+- Calls show Calling..., then Ringing... when the other phone really got it; if not, "not on GearLink right now" with Leave a message (posts a missed-call line in the chat).
+- Pulsing rings round the profile photo while ringing; rings follow the voice during a call.
+- Notices on Home are now small one-line rows.
