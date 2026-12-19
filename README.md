@@ -59,3 +59,9 @@ Not in this folder yet: the SQL for notices, payment records, message ticks and 
 - Call screen: Speaker button (loud speaker on/off, remembered). Talk time is saved in the chat when a call ends.
 - Run `sql/17-v41-auto-reply-skip-call-notes.sql` once (auto-reply ignores the call notes).
 - config.js is NOT in this zip.
+
+## v42
+- Run `sql/18-v42-online-status-and-auto-reply.sql` once.
+- Auto-reply only when the member is not online in the app. Chat bubbles smaller (WhatsApp-like) with call cards (missed / received). Quotations also post a message in chat. Calls keep the screen awake.
+- Speaker button: browsers cannot use the phone earpiece; the button switches between normal and quiet volume.
+- config.js is NOT in this zip.
