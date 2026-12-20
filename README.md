@@ -74,3 +74,9 @@ Chat redesign (photos, booking cards, tick/X), relay privacy automatic (switch r
 
 ## v47
 Me page tidy, sign-out confirm (returns to start screen with Google). No SQL.
+
+## v48
+Chat photo opens profile with listings; booking card/pill opens listing; banner swipe switches Rent/Hire/Buy page. No SQL.
+
+## v49
+Banner auto-slides; only user swipe changes the list.
