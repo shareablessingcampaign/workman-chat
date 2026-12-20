@@ -80,3 +80,9 @@ Chat photo opens profile with listings; booking card/pill opens listing; banner 
 
 ## v49
 Banner auto-slides; only user swipe changes the list.
+
+## v50
+Wanted board edit/reopen. Run sql/19-v50-wanted-edit.sql once.
+
+## v51
+Wanted board shortcut on Home/Creatives/Buy and sell.
