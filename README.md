@@ -92,3 +92,6 @@ Privacy (name on ID hidden) + admin Reports screen. Run sql/20-v52-privacy-and-r
 
 ## v53
 Report alerts. Run sql/21-v53-report-alerts.sql; optional email: sql/21b template (fill values in Supabase only).
+
+## v54
+Admin can email/warn members. Run sql/22-v54-admin-email-members.sql.
