@@ -86,3 +86,9 @@ Wanted board edit/reopen. Run sql/19-v50-wanted-edit.sql once.
 
 ## v51
 Wanted board shortcut on Home/Creatives/Buy and sell.
+
+## v52
+Privacy (name on ID hidden) + admin Reports screen. Run sql/20-v52-privacy-and-reports.sql once.
+
+## v53
+Report alerts. Run sql/21-v53-report-alerts.sql; optional email: sql/21b template (fill values in Supabase only).
