@@ -71,3 +71,6 @@ New gear look: photo hero carousel (img/hero1-3.webp), round category icons, mot
 
 ## v46
 Chat redesign (photos, booking cards, tick/X), relay privacy automatic (switch removed). No SQL.
+
+## v47
+Me page tidy, sign-out confirm (returns to start screen with Google). No SQL.
