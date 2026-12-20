@@ -68,3 +68,6 @@ Not in this folder yet: the SQL for notices, payment records, message ticks and 
 
 ## v43-v45
 New gear look: photo hero carousel (img/hero1-3.webp), round category icons, motion, glowing protection card. No SQL. Replace img/hero*.webp with your own photos (same names) to change the banner.
+
+## v46
+Chat redesign (photos, booking cards, tick/X), relay privacy automatic (switch removed). No SQL.
