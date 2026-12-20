@@ -65,3 +65,6 @@ Not in this folder yet: the SQL for notices, payment records, message ticks and 
 - Auto-reply only when the member is not online in the app. Chat bubbles smaller (WhatsApp-like) with call cards (missed / received). Quotations also post a message in chat. Calls keep the screen awake.
 - Speaker button: browsers cannot use the phone earpiece; the button switches between normal and quiet volume.
 - config.js is NOT in this zip.
+
+## v43
+New gear look: photo hero carousel (img/hero1-3.webp), round category icons, motion, glowing protection card. No SQL. Replace img/hero*.webp with your own photos (same names) to change the banner.
