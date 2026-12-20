@@ -66,5 +66,5 @@ Not in this folder yet: the SQL for notices, payment records, message ticks and 
 - Speaker button: browsers cannot use the phone earpiece; the button switches between normal and quiet volume.
 - config.js is NOT in this zip.
 
-## v43
+## v43-v45
 New gear look: photo hero carousel (img/hero1-3.webp), round category icons, motion, glowing protection card. No SQL. Replace img/hero*.webp with your own photos (same names) to change the banner.
