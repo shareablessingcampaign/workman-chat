@@ -101,3 +101,6 @@ Similar listings (You may also like) + icon purpose restored to any maskable. No
 
 ## v56
 Admin member page: email, phone, checklist, email to finish registration. Run sql/23-v56-admin-member-contact.sql.
+
+## v57
+Badge request before registration + automatic email. Run sql/24-v57-badge-request-auto-email.sql.
