@@ -95,3 +95,9 @@ Report alerts. Run sql/21-v53-report-alerts.sql; optional email: sql/21b templat
 
 ## v54
 Admin can email/warn members. Run sql/22-v54-admin-email-members.sql.
+
+## v55
+Similar listings (You may also like) + icon purpose restored to any maskable. No SQL.
+
+## v56
+Admin member page: email, phone, checklist, email to finish registration. Run sql/23-v56-admin-member-contact.sql.
