@@ -104,3 +104,6 @@ Admin member page: email, phone, checklist, email to finish registration. Run sq
 
 ## v57
 Badge request before registration + automatic email. Run sql/24-v57-badge-request-auto-email.sql.
+
+## v58 - Restrict / blacklist members
+Run `sql/25-v58-restrict-members.sql` once. Admin > Reports shows "Members with reports" (Flagged = more than 3 different reporters). Restrict (reason required) hides the member's listings from others and blocks booking, messaging, listing and Wanted posts; Lift restriction undoes it. Warnings use the existing Email button.
