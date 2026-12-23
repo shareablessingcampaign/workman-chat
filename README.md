@@ -107,3 +107,6 @@ Badge request before registration + automatic email. Run sql/24-v57-badge-reques
 
 ## v58 - Restrict / blacklist members
 Run `sql/25-v58-restrict-members.sql` once. Admin > Reports shows "Members with reports" (Flagged = more than 3 different reporters). Restrict (reason required) hides the member's listings from others and blocks booking, messaging, listing and Wanted posts; Lift restriction undoes it. Warnings use the existing Email button.
+
+## v59 - One chat per person, trust score, vouch feed
+Run `sql/26-v59-trust-and-vouch-feed.sql` once (needs SQL 25 first). Messages: all chats with one person are one conversation, with "About: item" dividers. Trust score 0-100 with levels New / Trusted / Top trusted (new members can still rent anything). Owners can "Ask the community" about a renter; members who completed a booking with them can vouch (Me > Vouch feed). Share my trust card makes a PNG for WhatsApp. Condition photos are advised, not required.
