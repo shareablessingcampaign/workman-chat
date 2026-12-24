@@ -116,3 +116,6 @@ Run `sql/27-v60-status-updates.sql` once. Home shows a row of circles: tap + to 
 
 ## v61 - Animated trust card
 Share my trust card now makes a 6-second 9:16 video (ring draws, photo and tick pop in, numbers count up) plus the still picture. No new SQL.
+
+## v62 - Trust card video fixed (full 6 seconds)
+The card video is now encoded frame by frame (WebCodecs H.264, own MP4 writer), so it is always 6 s, 30 fps, 720x1280. The old recorder is kept only as a fallback. No new SQL.
