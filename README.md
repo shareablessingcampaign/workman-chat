@@ -110,3 +110,6 @@ Run `sql/25-v58-restrict-members.sql` once. Admin > Reports shows "Members with 
 
 ## v59 - One chat per person, trust score, vouch feed
 Run `sql/26-v59-trust-and-vouch-feed.sql` once (needs SQL 25 first). Messages: all chats with one person are one conversation, with "About: item" dividers. Trust score 0-100 with levels New / Trusted / Top trusted (new members can still rent anything). Owners can "Ask the community" about a renter; members who completed a booking with them can vouch (Me > Vouch feed). Share my trust card makes a PNG for WhatsApp. Condition photos are advised, not required.
+
+## v60 - Updates (24-hour status), trust card link and photo
+Run `sql/27-v60-status-updates.sql` once. Home shows a row of circles: tap + to post a photo of a product or service (caption and optional listing link). It disappears after 24 hours. The trust card now carries your profile photo and a link; tapping `?m=<member number>` opens that member's profile in GearLink. Fixed: `sw.js` had become empty since v45 (offline shell restored).
