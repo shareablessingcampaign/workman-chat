@@ -113,3 +113,6 @@ Run `sql/26-v59-trust-and-vouch-feed.sql` once (needs SQL 25 first). Messages: a
 
 ## v60 - Updates (24-hour status), trust card link and photo
 Run `sql/27-v60-status-updates.sql` once. Home shows a row of circles: tap + to post a photo of a product or service (caption and optional listing link). It disappears after 24 hours. The trust card now carries your profile photo and a link; tapping `?m=<member number>` opens that member's profile in GearLink. Fixed: `sw.js` had become empty since v45 (offline shell restored).
+
+## v61 - Animated trust card
+Share my trust card now makes a 6-second 9:16 video (ring draws, photo and tick pop in, numbers count up) plus the still picture. No new SQL.
